@@ -4,6 +4,12 @@ EkaYantra is a visual reasoning task factory and evaluation workspace built for 
 
 The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs 20 of the 25 image families (36 question types) through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. [Results at a glance](#results-at-a-glance) summarises both.
 
+## Start here
+
+- **Read without installing:** download `EkaYantra-submission.zip` from the [v1.0 release](https://github.com/Parva-28/EkaYantra/releases/tag/v1.0), extract it and open `READ-IN-2-MINUTES.html`. Its pages work offline in a browser with no API keys.
+- **Run the app:** follow the [Quickstart](#quickstart) or `docker compose up --build`. The saved studies and sample sets for all 25 image families load on first start.
+- **Check the claims:** see [Results at a glance](#results-at-a-glance), [the requirement audit](submission/REQUIREMENTS-AUDIT.md) and [the problem and solution note](submission/PROBLEM-AND-SOLUTION.md).
+
 ## Quickstart
 
 Requires Python 3.12 and Node.js 22. From this folder:
@@ -144,7 +150,7 @@ Braces in paths denote saved record IDs. Multiple buttons that perform the same 
 | Judge’s Challenge | Choose Network A or B, then **Reveal proof** to see connectivity and available model replies. **Try another pair** changes the case. **Enlarge / Close** inspects a diagram. Playing the challenge uses saved evidence. |
 | Method | **Inspect the benchmark**, study titles and example links open saved records. Expand the excluded-case explanation and follow a model-specific link to its exact task review. **Download hosted evidence / Download judge package** retrieves the relevant study package. **Reload** retries the evidence read. |
 | Models | **Refresh status** reloads backend configuration and recorded checks. Select a verified saved set and choose **Open evaluation and saved runs** to open its experiment. If no eligible set exists, the creation link opens the generator. Refreshing status does not grade an image. |
-| Offline judge review | Extract the release and open `review.html`. Follow the two-reply example, reveal the proof, inspect exclusions, open the holdout or play the MP4. |
+| Offline judge review | Extract the release and open `review.html`. Follow the two-reply example, reveal the proof, inspect exclusions and open the holdout. |
 
 ### Model inventory
 
@@ -205,7 +211,7 @@ A 0/0 entry has no graded denominator. Localhost links above use the presentatio
 ### Handover and next decisions
 
 - **Demonstrated:** real hosted comparison, saved local inference, clean/proof separation, offline scoring and image hash verification. The AI visual audit matched all 16 clean diagrams and all 12 written Yes routes used active links. The reviewer knew the study design.
-- **Previously checked:** the backend test suite, production build, TypeScript and lint pass (see the release notes for the final count). The new-user tour, workspace findings card and Method scorecards were exercised at desktop and phone widths. A fresh backend started on an empty folder loaded all 102 saved experiments from `backend/seed`. The six-check audit covers the network studies, the cross-family study and the difficulty sweep.
+- **Previously checked:** the backend test suite, production build, TypeScript and lint pass (see the release notes for the final count). The new-user tour, workspace findings card and Method scorecards were exercised at desktop and phone widths. A fresh backend started on an empty folder loaded all 107 saved experiments from `backend/seed`. The six-check audit covers the network studies, the cross-family study and the difficulty sweep.
 - **Before submission:** confirm any portal-specific upload limits and accepted frontier models, and rehearse the full site on the presentation machine. Localhost links work only on the machine running the site.
 - **After submission:** prioritize additional independently frozen topologies, report replicated subgroup results, and investigate grounded route explanations. Keep protocol changes versioned. A model’s wrong reply supports a hypothesis about its mistake, not a claim about its internal reasoning.
 
@@ -694,7 +700,7 @@ out of capacity, so the saved results retain errors and missing tasks.
 
 ## Submission evidence and offline review
 
-Extract **EkaYantra-submission.zip** and open **review.html**. Choose **Inspect one failed link and two real replies**, open **Show saved model replies**, then **Reveal proof**. The MP4 at the root walks through this example. The offline review requires only a browser.
+Extract **EkaYantra-submission.zip** and open **review.html**. Choose **Inspect one failed link and two real replies**, open **Show saved model replies**, then **Reveal proof**. The offline review requires only a browser.
 
 On the eight failed-link images, Groq Qwen scored 8/8 and OpenRouter Nemotron scored 3/8. Across all 16 images, both models supplied gradable replies on 14. Open **Matched hosted model results** for the denominators, exclusions and saved runs.
 
@@ -752,7 +758,7 @@ From the `ekayantra` folder, run both the frontend and backend together with per
 docker compose up --build
 ```
 
-Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`; if the keys are already in `backend/.env.local` from local development, pass `--env-file backend/.env.local` instead. Without keys, saved studies, runs and proofs still open, and the investigation screens say that no model is connected. Port 3000 is bound to `127.0.0.1`, so other devices on the network cannot reach the app or spend your provider quota. Verified on 5 December 2026 with Docker Desktop 4.101.0 (engine 29.10.1, WSL2) on Windows 11: both images built, the backend passed its health check, a fresh volume seeded all 102 experiments and 884 images, and every page, the study APIs and the six audit checks responded through the frontend container.
+Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`; if the keys are already in `backend/.env.local` from local development, pass `--env-file backend/.env.local` instead. Without keys, saved studies, runs and proofs still open, and the investigation screens say that no model is connected. Port 3000 is bound to `127.0.0.1`, so other devices on the network cannot reach the app or spend your provider quota. Verified on 5 December 2026 with Docker Desktop 4.101.0 (engine 29.10.1, WSL2) on Windows 11: both images built, the backend passed its health check, a fresh volume seeded all the saved experiments and images (102 and 884 at that time; the sample data now holds 107 and 914), and every page, the study APIs and the six audit checks responded through the frontend container.
 
 ## Folder Guide
 
