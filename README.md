@@ -236,7 +236,7 @@ Limits worth knowing: four tasks per cell is small, the grouping of families int
 
 ### Synthetic generator registry
 
-The dispatch table in `backend/generation.py` currently maps 20 families to 36 family/question combinations. Custom monthly sales, described scenes and reviewed uploads have separate entry points.
+The dispatch table in `backend/generation.py` maps 25 families to 41 family/question combinations. Custom monthly sales, described scenes and reviewed uploads have separate entry points. The saved 20-family model study predates the five technical families below.
 
 | Family ID | Supported question IDs |
 |---|---|
@@ -253,6 +253,11 @@ The dispatch table in `backend/generation.py` currently maps 20 families to 36 f
 | `solar-thermal` | `hottest-panel` |
 | `access-plans` | `access-route` |
 | `river-gauges` | `water-threshold` |
+| `house-blueprints` | `plan-width` |
+| `vehicle-blueprints` | `vehicle-wheelbase` |
+| `circuit-schematics` | `circuit-trace` |
+| `cad-drawings` | `cad-hole` |
+| `inventory-reports` | `inventory-shortage` |
 | `network-diagrams` | `disconnecting-link`, `failover-route`, `minimum-cut`, `reachability`, `shortest-route` |
 | `financial-charts` | `candlestick`, `comparison`, `threshold`, `trend` |
 | `object-scenes` | `counting`, `occlusion`, `relative-position` |

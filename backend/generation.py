@@ -1,5 +1,5 @@
 """Unified generator dispatcher across all 20 visual task families."""
-from .families import applied_visuals, river_gauges
+from .families import applied_visuals, river_gauges, technical_sheets
 from .families.bar_pie import (
     BAR_PIE_ASSUMPTIONS,
     BAR_PIE_QUESTIONS,
@@ -45,6 +45,7 @@ QUESTION = NETWORK_QUESTIONS["reachability"]
 ASSUMPTIONS = NETWORK_ASSUMPTIONS["reachability"]
 
 FAMILY_QUESTION_TYPES = {
+    **{family: (kind,) for family, (_, kind) in technical_sheets.CATALOG.items()},
     **{family: (meta[1],) for family, meta in applied_visuals.CATALOG.items()},
     "river-gauges": ("water-threshold",),
     "network-diagrams": tuple(NETWORK_GENERATOR_VERSIONS.keys()),
@@ -60,6 +61,9 @@ FAMILY_QUESTION_TYPES = {
 def get_task_metadata(family: str, question_type: str, spec: dict) -> dict:
     if family in applied_visuals.CATALOG:
         return dict(generatorVersion=applied_visuals.version_for(question_type), question=applied_visuals.CATALOG[family][2], assumptions="Use only the displayed observations.")
+    if family in technical_sheets.CATALOG:
+        return dict(generatorVersion=spec["version"], question=spec["question"],
+                    assumptions="Read the dimensions, labels or quantities on the sheet.")
     if family == "river-gauges":
         return dict(generatorVersion=river_gauges.VERSION, question=river_gauges.QUESTION, assumptions="Equality counts as reaching the threshold.")
     if family == "network-diagrams":
@@ -131,4 +135,6 @@ def generate_batch(
         "flowcharts": generate_flowchart_batch,
         "geometry-grids": generate_grid_batch,
     }
+    if family in technical_sheets.CATALOG:
+        return technical_sheets.generate(family, seed, difficulty, question_type, count)
     return dispatch[family](seed, difficulty, question_type, count)

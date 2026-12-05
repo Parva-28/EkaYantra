@@ -68,6 +68,11 @@ export const IMAGE_FAMILIES: ImageFamilyOption[] = [
     modelSummary:
       "Directed flowcharts with clear threshold margins and crossing-free layered DAGs verified by NetworkX and independent DFS/predicate traversal.",
   },
+  { id: "house-blueprints", label: "House blueprints", description: "Compare clear internal widths on a residential plan.", available: true, statusLabel: "Available", modelSummary: "Deterministic technical sheets with a separately checked reference answer." },
+  { id: "vehicle-blueprints", label: "Vehicle blueprints", description: "Identify the dimension that spans the two axles.", available: true, statusLabel: "Available", modelSummary: "Deterministic technical sheets with a separately checked reference answer." },
+  { id: "circuit-schematics", label: "Circuit schematics", description: "Follow a connector pin to its resistor.", available: true, statusLabel: "Available", modelSummary: "Deterministic technical sheets with a separately checked reference answer." },
+  { id: "cad-drawings", label: "Mechanical CAD drawings", description: "Find a hole by its printed diameter.", available: true, statusLabel: "Available", modelSummary: "Deterministic technical sheets with a separately checked reference answer." },
+  { id: "inventory-reports", label: "Inventory reports", description: "Compare available quantities against stock minimums.", available: true, statusLabel: "Available", modelSummary: "Deterministic technical sheets with a separately checked reference answer." },
   { id: "earthquakes", label: "Earthquake seismograms", description: "Compare ground motion across time windows.", available: true, statusLabel: "Available", modelSummary: "Simulated waveform with a verified peak amplitude." },
   { id: "lab-reports", label: "Laboratory reports", description: "Is the potassium result Below, Within or Above the printed inclusive interval?", available: true, statusLabel: "Available", modelSummary: "Synthetic observations with independently checked answers." },
   { id: "ecg-strips", label: "ECG rhythm strips", description: "How many R peaks lie between the two time markers? Answer with a number.", available: true, statusLabel: "Available", modelSummary: "Synthetic observations with independently checked answers." },
@@ -123,6 +128,11 @@ export const FAMILY_QUESTION_TYPES: Record<ImageFamilyId, QuestionType[]> = {
   "solar-thermal": ["hottest-panel"],
   "access-plans": ["access-route"],
   "river-gauges": ["water-threshold"],
+  "house-blueprints": ["plan-width"],
+  "vehicle-blueprints": ["vehicle-wheelbase"],
+  "circuit-schematics": ["circuit-trace"],
+  "cad-drawings": ["cad-hole"],
+  "inventory-reports": ["inventory-shortage"],
   "geometry-grids": ["grid-path", "grid-area", "grid-symmetry"],
 };
 
@@ -254,6 +264,11 @@ export const QUESTION_TYPE_META: Record<
   "first-overload": { label: "First overload", shortDescription: "At which hour does demand first exceed capacity? Answer with the hour as a number." },
   "hottest-panel": { label: "Hottest panel", shortDescription: "Which panel has the highest measured surface temperature? Answer A, B or C." },
   "access-route": { label: "Find a step-free route", shortDescription: "Is there a step-free route from Entry to Exit with every door at least 90 cm wide? Answer Yes or No." },
+  "plan-width": { label: "Widest room", shortDescription: "Compare clear internal widths on a residential plan." },
+  "vehicle-wheelbase": { label: "Find the wheelbase", shortDescription: "Identify the dimension that spans the two axles." },
+  "circuit-trace": { label: "Trace a connector pin", shortDescription: "Follow a connector pin to its resistor." },
+  "cad-hole": { label: "Read a diameter callout", shortDescription: "Find a hole by its printed diameter." },
+  "inventory-shortage": { label: "Largest stock shortage", shortDescription: "Compare available quantities against stock minimums." },
   "water-threshold": { label: "Threshold reached", shortDescription: "Does the water reach or exceed the marked level?" },
   "grid-area": {
     label: "Unit-square region area",

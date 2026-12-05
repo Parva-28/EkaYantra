@@ -18,6 +18,11 @@ export type ImageFamilyId =
   | "solar-thermal"
   | "access-plans"
   | "river-gauges"
+  | "house-blueprints"
+  | "vehicle-blueprints"
+  | "circuit-schematics"
+  | "cad-drawings"
+  | "inventory-reports"
   | "geometry-grids";
 
 export type QuestionType =
@@ -59,6 +64,11 @@ export type QuestionType =
   | "hottest-panel"
   | "access-route"
   | "water-threshold"
+  | "plan-width"
+  | "vehicle-wheelbase"
+  | "circuit-trace"
+  | "cad-hole"
+  | "inventory-shortage"
   | "grid-area"
   | "grid-symmetry";
 

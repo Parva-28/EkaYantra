@@ -10,7 +10,7 @@ from .comparison import (
     COMPARISON_MODE, COMPARISON_VERSION, CONTROLLED_MODE, CONTROLLED_VERSION,
     check_variant_answer, generate_comparison, generate_controlled_benchmark, input_fingerprint,
 )
-from .families import applied_visuals, river_gauges
+from .families import applied_visuals, river_gauges, technical_sheets
 from .families.networks import check_network_question_png, misconception_answers
 from .families import monthly_sales
 from .generation import generate_batch, get_task_metadata
@@ -23,6 +23,7 @@ class RequestConflict(ValueError):
 
 
 TITLE_PREFIXES = {
+    **{family: title for family, (title, _) in technical_sheets.CATALOG.items()},
     **{family: meta[0] for family, meta in applied_visuals.CATALOG.items()},
     "river-gauges": "River gauge",
     "network-diagrams": "Generated network",
@@ -36,7 +37,7 @@ TITLE_PREFIXES = {
 
 
 def _build_explanation(family: str, question_type: str, spec: dict, evidence: dict) -> tuple[str, str, bool | None]:
-    if family in applied_visuals.CATALOG:
+    if family in applied_visuals.CATALOG or family in technical_sheets.CATALOG:
         return evidence["primaryAnswer"], evidence["explanation"], None
     if family == "river-gauges":
         return evidence["primaryAnswer"], evidence["explanation"], evidence["primaryAnswer"] == "Yes"

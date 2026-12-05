@@ -1,5 +1,5 @@
 """PNG renderer and layout-constraint checker across all 7 visual task families."""
-from .families import applied_visuals, river_gauges
+from .families import applied_visuals, river_gauges, technical_sheets
 from .families.bar_pie import (
     check_bar_pie_layout,
     render_bar_pie_explanation,
@@ -38,6 +38,7 @@ from .families.tables import (
 
 LAYOUT_CHECKERS = {
     **dict.fromkeys(applied_visuals.CATALOG, applied_visuals.layout),
+    **dict.fromkeys(technical_sheets.CATALOG, technical_sheets.layout),
     "river-gauges": river_gauges.layout,
     "network-diagrams": check_network_layout,
     "financial-charts": check_chart_layout,
@@ -50,6 +51,7 @@ LAYOUT_CHECKERS = {
 
 QUESTION_RENDERERS = {
     **dict.fromkeys(applied_visuals.CATALOG, applied_visuals.render),
+    **dict.fromkeys(technical_sheets.CATALOG, technical_sheets.render),
     "river-gauges": river_gauges.render,
     "network-diagrams": render_network_question,
     "financial-charts": render_chart_question,
@@ -62,6 +64,7 @@ QUESTION_RENDERERS = {
 
 EXPLANATION_RENDERERS = {
     **dict.fromkeys(applied_visuals.CATALOG, applied_visuals.proof),
+    **dict.fromkeys(technical_sheets.CATALOG, technical_sheets.proof),
     "river-gauges": river_gauges.proof,
     "network-diagrams": render_network_explanation,
     "financial-charts": render_chart_explanation,

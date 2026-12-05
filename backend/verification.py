@@ -2,7 +2,7 @@
 import hashlib
 import json
 
-from .families import applied_visuals, river_gauges
+from .families import applied_visuals, river_gauges, technical_sheets
 from .families.bar_pie import verify_bar_pie_dict
 from .families.charts import verify_chart_dict
 from .families.flowcharts import verify_flowchart_dict
@@ -59,6 +59,7 @@ def verify_saved_graph(spec_path) -> dict:
         return evidence
 
     verifiers = {
+        **dict.fromkeys(technical_sheets.CATALOG, technical_sheets.verify),
         **dict.fromkeys(applied_visuals.CATALOG, applied_visuals.verify),
         "river-gauges": river_gauges.verify,
         "financial-charts": verify_chart_dict,
