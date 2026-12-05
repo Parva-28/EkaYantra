@@ -553,7 +553,15 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
         from . import reproducibility
         if not store.experiment(experiment_id):
             raise HTTPException(404, "Experiment not found in backend storage.")
-        return {"latest": reproducibility.latest(store, experiment_id)}
+        return {"latest": reproducibility.latest(store, experiment_id), "history": reproducibility.history(store, experiment_id)}
+
+    @router.get("/experiments/{experiment_id}/reproducibility/{check_id}/images/{task_id}")
+    def reproducibility_image(experiment_id: str, check_id: str, task_id: str):
+        from . import reproducibility
+        path = reproducibility.regenerated_image(store, experiment_id, check_id, task_id)
+        if path is None:
+            raise HTTPException(404, "That regenerated image is not stored.")
+        return FileResponse(path, media_type="image/png")
 
     @router.post("/experiments/{experiment_id}/reproducibility")
     def reproducibility_check(experiment_id: str):

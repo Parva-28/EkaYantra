@@ -6,6 +6,7 @@ import { IMAGE_FAMILIES, SAMPLE_TASKS } from "@/data/fixtures";
 import { BenchmarkOverview } from "./BenchmarkOverview";
 import { WorkspaceTour } from "./WorkspaceTour";
 import { FindingsCard } from "./FindingsCard";
+import { PipelineStrip } from "./PipelineStrip";
 import benchmark from "../../../benchmarks/controlled-network-benchmark-v1.json";
 import { NetworkDiagram } from "@/components/diagram/NetworkDiagram";
 import type { NetworkDiagramSpec } from "@/types/ekayantra";
@@ -74,6 +75,8 @@ export function OverviewDashboard() {
     });
   });
   const featured = matching.find(({ experiment }) => experiment.evaluationStatus === "evaluated") ?? matching[0];
+  // The hosted benchmark carries the hosted model runs the pipeline's last step reports.
+  const pipelineItem = matching.find(({ experiment }) => experiment.id === "50f397ee07034b9b922d8d6743ef76b2") ?? featured;
   const covers = new Map(generatedTasks.map(task => [task.experimentId, task]));
   const [limit, setLimit] = useState(8);
   const handleDeleteLocal = (id: string, name: string) => {
@@ -98,6 +101,8 @@ export function OverviewDashboard() {
   return (
     <div className="space-y-6">
       <WorkspaceTour />
+      {pipelineItem ? <PipelineStrip experiment={pipelineItem.experiment} tasks={pipelineItem.tasks} />
+        : (remote.loading || remoteTasks.loading) && <p className="panel" role="status">Loading the pipeline: generate → reproduce → verify → evaluate…</p>}
       <BenchmarkOverview experiment={featured?.experiment} tasks={featured?.tasks ?? []}
         library={generatedTasks} loading={remote.loading || remoteTasks.loading}
         unavailable={Boolean(remote.error || remoteTasks.error)}>

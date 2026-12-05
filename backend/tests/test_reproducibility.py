@@ -27,7 +27,7 @@ def _check(client, eid):
 
 def test_frozen_benchmark_regenerates_identically_and_the_result_is_saved(benchmark):
     client, _, eid = benchmark
-    assert client.get(f"/api/experiments/{eid}/reproducibility").json() == {"latest": None}
+    assert client.get(f"/api/experiments/{eid}/reproducibility").json() == {"latest": None, "history": []}
 
     record = _check(client, eid)
 
@@ -37,6 +37,21 @@ def test_frozen_benchmark_regenerates_identically_and_the_result_is_saved(benchm
     assert all(row["proofMatched"] for row in record["tasks"])
     assert record["configuration"]["seed"] == "repro-test" and record["fingerprintMatched"]
     assert client.get(f"/api/experiments/{eid}/reproducibility").json()["latest"]["id"] == record["id"]
+
+
+def test_repeated_checks_keep_the_regenerated_images_and_agree(benchmark):
+    client, store, eid = benchmark
+    first, second = _check(client, eid), _check(client, eid)
+
+    history = client.get(f"/api/experiments/{eid}/reproducibility").json()["history"]
+    assert [item["id"] for item in history] == [second["id"], first["id"]]
+    assert first["regeneratedInputFingerprint"] == second["regeneratedInputFingerprint"]
+
+    task = store.tasks(eid)[0]
+    image = client.get(f"/api/experiments/{eid}/reproducibility/{second['id']}/images/{task['id']}")
+    assert image.status_code == 200 and image.content == (store.images / f"{task['id']}.png").read_bytes()
+    for bad in (f"{second['id']}/images/..%2F..%2Fekayantra", f"{'0' * 32}/images/{task['id']}", f"{second['id']}/images/{'0' * 32}"):
+        assert client.get(f"/api/experiments/{eid}/reproducibility/{bad}").status_code == 404
 
 
 def test_an_altered_saved_png_is_named_without_being_overwritten(benchmark):

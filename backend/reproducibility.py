@@ -10,6 +10,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import platform
+import re
+import shutil
 import sys
 from tempfile import TemporaryDirectory
 import threading
@@ -109,7 +111,29 @@ def manifest_match(experiment, tasks):
     return None
 
 
-def compare(store, tasks, scratch, regenerated_tasks):
+def history(store, experiment_id, limit=6):
+    """Short summaries of recent checks, newest first, so repeated runs can be compared."""
+    with store.connect() as db:
+        initialize(db)
+        rows = db.execute("SELECT record FROM reproducibility_checks WHERE experiment_id=? ORDER BY created_at DESC LIMIT ?",
+                          (experiment_id, limit)).fetchall()
+    records = [json.loads(row[0]) for row in rows]
+    return [dict(id=r["id"], finishedAt=r["finishedAt"], status=r["status"], counts=r.get("counts", {}),
+                 regeneratedInputFingerprint=r.get("regeneratedInputFingerprint")) for r in records]
+
+
+def regenerated_image(store, experiment_id, check_id, task_id):
+    """The PNG a past check regenerated for one saved task, or None. IDs are validated before touching the filesystem."""
+    if not all(re.fullmatch(r"[0-9a-f]{32}", value) for value in (check_id, task_id)):
+        return None
+    with store.connect() as db:
+        initialize(db)
+        row = db.execute("SELECT 1 FROM reproducibility_checks WHERE id=? AND experiment_id=?", (check_id, experiment_id)).fetchone()
+    path = store.root / "reproducibility" / check_id / f"{task_id}.png"
+    return path if row and path.is_file() else None
+
+
+def compare(store, tasks, scratch, regenerated_tasks, keep=None):
     expected, expected_dupes = _index(tasks)
     actual, actual_dupes = _index(regenerated_tasks)
     rows, counts = [], dict(expectedTasks=len(tasks), regeneratedTasks=len(regenerated_tasks), imagesMatched=0,
@@ -131,6 +155,9 @@ def compare(store, tasks, scratch, regenerated_tasks):
             rows.append(row)
             continue
         frozen = saved.get("imageSha256")
+        if keep is not None:
+            keep.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(scratch.images / f"{fresh['id']}.png", keep / f"{saved['id']}.png")
         baseline = _digest(store.images / f"{saved['id']}.png")
         regenerated_png = _digest(scratch.images / f"{fresh['id']}.png")
         row.update(expectedImageSha256=frozen, regeneratedImageSha256=regenerated_png, baselineImageSha256=baseline)
@@ -203,7 +230,8 @@ def _run(store, experiment_id):
         with TemporaryDirectory() as tmp:
             scratch = Store(Path(tmp))
             regenerated = generate_experiment(scratch, config, f"reproducibility-{record['id']}")
-            rows, counts = compare(store, tasks, scratch, scratch.tasks(regenerated["id"]))
+            rows, counts = compare(store, tasks, scratch, scratch.tasks(regenerated["id"]),
+                                   keep=store.root / "reproducibility" / record["id"])
     except Exception as error:  # Shown to the judge as "Verification could not run"; never swallowed.
         record.update(status="error", error=f"Verification could not run: {type(error).__name__}: {error}", finishedAt=_now())
         _save(store, record)

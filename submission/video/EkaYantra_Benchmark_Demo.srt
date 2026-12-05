@@ -1,31 +1,39 @@
 1
-00:00:00,400 --> 00:00:08,608
+00:00:00,400 --> 00:00:09,107
 Welcome to EkaYantra. I'm Parva Chhatrola. I built this visual task factory to test what vision models can actually read from an image.
 
 2
-00:00:11,400 --> 00:00:21,919
-This benchmark is generated from saved settings. Running the same configuration again regenerates every task, and all sixteen clean images and all sixteen task records match.
+00:00:11,400 --> 00:00:21,977
+The dashboard shows the whole pipeline in four steps: generate, reproduce, verify and evaluate. I press Reproduce now, and the sixteen diagrams are regenerated from the saved seed.
 
 3
-00:00:24,400 --> 00:00:35,337
-The model sees only this diagram and this question. EkaYantra uses two independent implementations, a NetworkX solver and a separate breadth first search, to check the expected answer.
+00:00:24,400 --> 00:00:35,093
+Here is the proof you can look at. On the left, the image saved when the benchmark was frozen. On the right, the image regenerated just now. Both carry the same SHA two fifty six hash.
 
 4
-00:00:37,400 --> 00:00:47,361
-Both of these diagrams show a failed link. Only one actually disconnects the server. On the left, no route remains. On the right, a backup path still reaches Server B.
+00:00:37,400 --> 00:00:46,073
+Running it again matches all sixteen clean images and all sixteen task records. The run history shows the same regenerated input fingerprint every time.
 
 5
-00:00:49,400 --> 00:01:01,254
-On the surviving backup diagram, Mistral and Qwen answered yes, which is correct. The current Nemotron run answered no. The grader marks it incorrect, because routers two, five and six still connect A to B.
+00:00:48,400 --> 00:00:59,046
+The model sees only this diagram and this question. EkaYantra uses two independent implementations, a NetworkX solver and a separate breadth first search, to check the expected answer.
 
 6
-00:01:03,400 --> 00:01:13,071
-On the fifteen diagrams both Mistral and Qwen answered, each got all fifteen right. Mistral also answered the sixteenth. Always answering yes would score twelve of sixteen.
+00:01:01,400 --> 00:01:11,861
+Both of these diagrams show a failed link. Only one actually disconnects the server. On the left, no route remains. On the right, a backup path still reaches Server B.
 
 7
-00:01:15,400 --> 00:01:26,151
-The judge package includes the images, the verified answers, the model replies, and the evidence needed to check them. It opens offline, and the verifier recomputes every grade.
+00:01:14,400 --> 00:01:26,289
+On the surviving backup diagram, Mistral and Qwen answered yes, which is correct. The current Nemotron run answered no. The grader marks it incorrect, because routers two, five and six still connect A to B.
 
 8
-00:01:30,400 --> 00:01:38,817
+00:01:28,400 --> 00:01:37,723
+On the fifteen diagrams both Mistral and Qwen answered, each got all fifteen right. Mistral also answered the sixteenth. Always answering yes would score twelve of sixteen.
+
+9
+00:01:40,400 --> 00:01:51,035
+The judge package includes the images, the verified answers, the model replies, and the evidence needed to check them. It opens offline, and the verifier recomputes every grade.
+
+10
+00:01:55,400 --> 00:02:03,782
 The same factory also covers twenty image families, evaluated in separate studies. I'm Parva Chhatrola, and this is EkaYantra.
