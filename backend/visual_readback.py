@@ -1,14 +1,9 @@
 """Offline visual readback of the frozen hosted benchmark, joined by clean PNG hash."""
-import argparse
-from base64 import b64encode
 from hashlib import sha256
 from html import escape
-import json
-from pathlib import Path
 
 from .comparison import hosted_pair_metrics
-from .evaluation import read_question_png
-from .judge_package import clean_path, proof_path, verify_package
+from .judge_package import clean_path, proof_path
 
 
 def compare_readback(tasks, responses):
@@ -66,42 +61,6 @@ def page(title, body):
             f'<style>{STYLE}</style><main><h1>{escape(title)}</h1>{body}</main></html>')
 
 
-def blind_form(store, tasks):
-    cards = []
-    for index, task in enumerate(sorted(tasks, key=lambda t: sha256(
-            ("human-review/" + t["imageSha256"]).encode()).digest()), 1):
-        digest = task["imageSha256"]
-        png = read_question_png(store, task)
-        if sha256(png).hexdigest() != digest:
-            raise ValueError(f"Image mismatch on card {index}.")
-        options = "".join(f'<label><input type="radio" name="a{index}" value="{answer}" required>{answer}</label>'
-                          for answer in ("Yes", "No", "Unsure"))
-        cards.append(f'<article data-hash="{digest}"><h2>Card {index:02}</h2><div class="split">'
-                     f'<img alt="Network diagram for card {index}" src="data:image/png;base64,{b64encode(png).decode()}">'
-                     f'<div><fieldset><legend>{escape(task["question"])}</legend>{options}</fieldset>'
-                     '<label class="note">Route, or anything hard to read (optional)<input type="text"></label>'
-                     '</div></div></article>')
-    script = """
-<script>
-const form=document.querySelector('form');
-form.addEventListener('submit',event=>{
-  event.preventDefault();
-  const reads=Array.from(form.querySelectorAll('article'),(card,index)=>({
-    card:index+1,imageSha256:card.dataset.hash,answer:card.querySelector(':checked').value,
-    observation:card.querySelector('input[type=text]').value.trim()
-  }));
-  const url=URL.createObjectURL(new Blob([JSON.stringify({reads},null,2)],{type:'application/json'}));
-  const link=document.createElement('a');link.href=url;link.download='diagram-review.json';link.click();
-  setTimeout(()=>URL.revokeObjectURL(url),5000);
-  document.querySelector('[role=status]').textContent='Responses ready to return in diagram-review.json.';
-});
-</script>"""
-    return page("Independent diagram review",
-                "<p>Trace active connections from Computer A to Server B. Choose Unsure if the image is ambiguous. "
-                "Complete all cards, download your responses, and return the JSON file to the person running the study.</p>"
-                "<form>" + "".join(cards) + '<button>Download my responses</button><p role="status"></p></form>' + script)
-
-
 def audit_html(tasks, record):
     rows = compare_readback(tasks, record)
     route_count = check_observed_routes(rows)
@@ -147,26 +106,3 @@ def hosted_case(report):
              'for both models on the same image and prompt.</p><a href="review.html#hosted-match">Inspect runs and exclusions</a>'
              ' · <a href="visual-readback.html">Read the AI visual audit</a></section>')
     return page("Does a failed link always disconnect the network?", body)
-
-
-def main():
-    parser = argparse.ArgumentParser(description="Score a returned diagram review against verified offline evidence.")
-    parser.add_argument("evidence", type=Path, help="Extracted hosted-controlled evidence folder")
-    parser.add_argument("responses", type=Path)
-    args = parser.parse_args()
-    try:
-        verify_package(args.evidence)
-        tasks = json.loads((args.evidence / "results.json").read_bytes())["tasks"]
-        responses = json.loads(args.responses.read_bytes())
-        rows = compare_readback(tasks, responses)
-        print(f"{sum(match for _, _, match in rows)}/{len(rows)} answers agreed with the key.")
-        print(f"{sum(row['answer'] == 'Unsure' for row, _, _ in rows)} unsure.")
-        for row, task, match in rows:
-            if not match or row.get("observation"):
-                print(f"Card {row['card']}: {row['answer']} | key {task['referenceAnswer']} | {row.get('observation', '')}")
-    except (ValueError, KeyError, OSError, TypeError) as exc:
-        parser.exit(1, f"Readback verification failed: {exc}\n")
-
-
-if __name__ == "__main__":
-    main()

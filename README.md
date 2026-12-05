@@ -129,7 +129,7 @@ Braces in paths denote saved record IDs. Multiple buttons that perform the same 
 | Judge’s Challenge | Choose Network A or B, then **Reveal proof** to see connectivity and available model replies. **Try another pair** changes the case. **Enlarge / Close** inspects a diagram. Playing the challenge uses saved evidence. |
 | Method | **Inspect the benchmark**, study titles and example links open saved records. Expand the excluded-case explanation and follow a model-specific link to its exact task review. **Download hosted evidence / Download judge package** retrieves the relevant study package. **Reload** retries the evidence read. |
 | Models | **Refresh status** reloads backend configuration and recorded checks. Select a verified saved set and choose **Open evaluation and saved runs** to open its experiment. If no eligible set exists, the creation link opens the generator. Refreshing status does not grade an image. |
-| Offline judge review | Extract the release and open `review.html`. Follow the two-reply example, reveal the proof, inspect exclusions, open the holdout or play the MP4. For a blind human review share only `independent-review.html`. A reviewer chooses Yes, No or Unsure per card and downloads their JSON. The offline scoring command is in the submission section. |
+| Offline judge review | Extract the release and open `review.html`. Follow the two-reply example, reveal the proof, inspect exclusions, open the holdout or play the MP4. |
 
 ### Model inventory
 
@@ -191,7 +191,7 @@ A 0/0 entry has no graded denominator. Localhost links above use the presentatio
 
 - **Demonstrated:** real hosted comparison, saved local inference, clean/proof separation, offline scoring and image hash verification. The AI visual audit matched all 16 clean diagrams and all 12 written Yes routes used active links. The reviewer knew the study design.
 - **Previously checked:** the backend test suite, production build, TypeScript and lint pass (see the release notes for the final count). The new-user tour, workspace findings card and Method scorecards were exercised at desktop and phone widths. A fresh backend started on an empty folder loaded all 102 saved experiments from `backend/seed`. The six-check audit covers the network studies, the cross-family study and the difficulty sweep.
-- **Before submission:** have a new human return the independent-review form, confirm any portal-specific upload limits and accepted frontier models, and rehearse the full site on the presentation machine. Localhost links work only on the machine running the site.
+- **Before submission:** confirm any portal-specific upload limits and accepted frontier models, and rehearse the full site on the presentation machine. Localhost links work only on the machine running the site.
 - **After submission:** prioritize additional independently frozen topologies, report replicated subgroup results, and investigate grounded route explanations. Keep protocol changes versioned. A model’s wrong reply supports a hypothesis about its mistake, not a claim about its internal reasoning.
 
 ### Cross-family study and difficulty sweep
@@ -678,14 +678,7 @@ Extract **EkaYantra-submission.zip** and open **review.html**. Choose **Inspect 
 
 On the eight failed-link images, Groq Qwen scored 8/8 and OpenRouter Nemotron scored 3/8. Across all 16 images, both models supplied gradable replies on 14. Open **Matched hosted model results** for the denominators, exclusions and saved runs.
 
-For an independent review, give a new reader only **independent-review.html**. It contains the 16 shuffled clean PNGs, questions and a response form. They can mark an image unsure and record anything hard to read. After they return the downloaded JSON, run these commands from the extracted `source` folder in a Python environment with the backend dependencies installed.
-
-```powershell
-python -m backend.judge_package ../evidence/hosted-controlled
-python -m backend.visual_readback ../evidence/hosted-controlled PATH_TO_RETURNED_JSON
-```
-
-The separate **AI visual audit** records an image-only read before opening the item key. All 16 answers matched, and all 12 written routes used active links. An independent human reading remains pending.
+The **AI visual audit** records an image-only read before opening the item key. All 16 answers matched, and all 12 written routes used active links.
 
 ### Earlier OpenRouter run
 

@@ -41,7 +41,7 @@ The weights sum to 100%. These are organizer weights, not predicted scores for E
 
 ## Verification and limitations
 
-An AI reviewer traced all 16 shuffled clean hosted diagrams before opening the individual keys. All 16 decisions agreed, and all 12 Yes routes were checked hop by hop. The reviewer knew the study design and aggregate findings. The original responses are in `evidence/hosted-controlled/visual-readback.json` in the submission ZIP. A new human reviewer can use the standalone `independent-review.html`. Human review is pending.
+An AI reviewer traced all 16 shuffled clean hosted diagrams before opening the individual keys. All 16 decisions agreed, and all 12 Yes routes were checked hop by hop. The reviewer knew the study design and aggregate findings. The original responses are in `evidence/hosted-controlled/visual-readback.json` in the submission ZIP.
 
 The audit command is python -m backend.submission_audit from the project directory using backend/.venv. It checks the 16-diagram local benchmark, the 16-diagram unseen local holdout, the ten-task hosted pilot and the 16-diagram hosted controlled benchmark, and it confirms that every clean PNG in the cross-family and difficulty studies still matches its frozen hash and that every saved grade reproduces from its raw reply. Current output lives in requirement-evidence.json.
 

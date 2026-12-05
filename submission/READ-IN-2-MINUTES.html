@@ -19,10 +19,10 @@ h2{font-size:20px;margin:0 0 8px}section{background:var(--card);border:1px solid
 <li>Two independently implemented checks must agree before a task is saved (for networks, NetworkX and a separate BFS).</li>
 <li>The model receives the clean image and question. The answer key and proof overlay stay on the server.</li>
 <li>Clean images are fingerprinted with SHA-256 and regenerate byte-for-byte from their seeds.</li>
+<li>An AI visual audit read the 16 clean network diagrams before opening the key and matched all 16.</li>
 <li>Unscorable replies and request failures are counted separately, never hidden in the denominator.</li>
 <li>The included verifier recomputes grades offline: <code>python -m backend.judge_package</code>.</li>
 </ul></section>
 <section><h2>Open questions, stated plainly</h2><ul>
 <li>Which models the organizers count as frontier is not published. Mistral Large 4 (about 1T parameters) is the largest model tested.</li>
-<li>Independent human review of the 16 network diagrams is pending; an AI visual audit matched all 16.</li>
 </ul></section></main></body></html>

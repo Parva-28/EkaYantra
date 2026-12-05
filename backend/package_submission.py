@@ -11,7 +11,7 @@ from .storage import Store
 from .snapshot import shareable_ids, write_snapshot
 from .submission_audit import PRIMARY, PILOT, HOSTED, HOLDOUT, inspect
 from .judge_package import make_judge_package, verify_package
-from .visual_readback import audit_html, blind_form, hosted_case
+from .visual_readback import audit_html, hosted_case
 
 
 def main():
@@ -68,8 +68,7 @@ def main():
                            '<p><a href="evidence/hosted-controlled/case.html">Inspect one failed link and two real replies</a>'
                            ' &middot; <a href="EkaYantra-walkthrough.mp4">Watch the walkthrough</a></p>'
                            '<p><a href="evidence/hosted-controlled/review.html#hosted-match">Matched hosted model results</a>'
-                           ' &middot; <a href="evidence/holdout/review.html">Unseen holdout results</a>'
-                           ' &middot; <a href="independent-review.html">Independent diagram review</a></p>'
+                           ' &middot; <a href="evidence/holdout/review.html">Unseen holdout results</a></p>'
                            '<p><a href="cross-family/review.html">Cross-family study: every image family across five models</a>'
                            ' &middot; <a href="difficulty-sweep/review.html">Difficulty sweep: easy, medium and hard</a></p>')
                     contents=text.replace("<h1>Controlled Network Benchmark</h1>","<h1>Controlled Network Benchmark</h1>"+links,1).encode("utf-8")
@@ -87,9 +86,6 @@ def main():
                 package.writestr(prefix + "visual-readback.json", record)
                 package.writestr(prefix + "visual-readback.html", audit_html(secondary["tasks"], json.loads(record)))
                 package.writestr(prefix + "case.html", hosted_case(secondary))
-                blind = blind_form(store, secondary["tasks"]).encode("utf-8")
-                (submission / "independent-review.html").write_bytes(blind)
-                package.writestr("independent-review.html", blind)
         movie = submission / "EkaYantra-walkthrough.mp4"
         if not movie.is_file():
             movie = root.parent / movie.name  # Extracted release keeps the video beside review.html.
@@ -119,8 +115,6 @@ def main():
             "task.html follows one benchmark task from the clean image to the verified answer and every saved reply.\n"
             "Matching captions, voiceover scripts and Shot-list.md are in the video directory.\n"
             "Watch EkaYantra-walkthrough.mp4 for the same example and measured results.\n"
-            "For an independent human review, send ONLY independent-review.html to a new reader.\n"
-            "They can return diagram-review.json. From source run: python -m backend.visual_readback ../evidence/hosted-controlled PATH_TO_RETURNED_JSON\n"
             "For the shared-input hosted scores and the two excluded replies, open evidence/hosted-controlled/review.html.\n"
             "Open challenge.html for the interactive challenge.\n"
             "Open cross-family/review.html for all 20 image families across five models; CROSS-FAMILY-FINDINGS.md has the scorecard.\n"
