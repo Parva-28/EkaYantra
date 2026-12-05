@@ -236,7 +236,7 @@ Limits worth knowing: four tasks per cell is small, the grouping of families int
 
 ### Synthetic generator registry
 
-The dispatch table in `backend/generation.py` maps 25 families to 41 family/question combinations. Custom monthly sales, described scenes and reviewed uploads have separate entry points. The saved 20-family model study predates the five technical families below.
+The dispatch table in `backend/generation.py` maps 25 families to 41 family/question combinations. Custom monthly sales, described scenes and reviewed uploads have separate entry points. The saved 20-family model study predates the five technical families (house blueprints, vehicle blueprints, circuit schematics, mechanical CAD drawings and inventory reports), so they have no saved model scores. These five ask a model to read printed labels or numbers on a clean sheet. Easy, medium and hard narrow the numeric margins for house, CAD and inventory sheets, and do not change the structure of the vehicle or circuit tasks. They regenerate with identical pixels on Windows and in the Linux container (60 of 60 images checked); the PNG file bytes differ between the two.
 
 | Family ID | Supported question IDs |
 |---|---|
