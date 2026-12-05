@@ -39,6 +39,50 @@ def test_frozen_benchmark_regenerates_identically_and_the_result_is_saved(benchm
     assert client.get(f"/api/experiments/{eid}/reproducibility").json()["latest"]["id"] == record["id"]
 
 
+def _regenerate_with(monkeypatch, change):
+    """Make the check's regeneration differ from the frozen files in a chosen way."""
+    from PIL import Image
+    original = reproducibility.generate_experiment
+
+    def generate(store, config, key):
+        record = original(store, config, key)
+        for task in store.tasks(record["id"]):
+            path = store.images / f"{task['id']}.png"
+            with Image.open(path) as picture:
+                change(picture.convert("RGB")).save(path, format="PNG", compress_level=0)
+        return record
+
+    monkeypatch.setattr(reproducibility, "generate_experiment", generate)
+
+
+def test_identical_pixels_with_different_png_bytes_are_verified_and_labelled(benchmark, monkeypatch):
+    client, _, eid = benchmark
+    _regenerate_with(monkeypatch, lambda picture: picture)  # same pixels, different compression
+
+    record = _check(client, eid)
+
+    assert record["status"] == "verified"
+    assert record["counts"]["imagesMatched"] == 0 and record["counts"]["pixelsMatched"] == 4
+    assert all(row["result"] == "Pixels identical" and row["encodingOnly"] and not row["differences"] for row in record["tasks"])
+    assert "compresses PNGs differently" in reproducibility.summary(record)
+
+
+def test_a_single_changed_pixel_is_still_a_mismatch(benchmark, monkeypatch):
+    client, _, eid = benchmark
+
+    def nudge(picture):
+        r, g, b = picture.getpixel((5, 5))
+        picture.putpixel((5, 5), (r ^ 1, g, b))
+        return picture
+
+    _regenerate_with(monkeypatch, nudge)
+
+    record = _check(client, eid)
+
+    assert record["status"] == "mismatch" and record["counts"]["pixelsMatched"] == 0
+    assert all(row["result"] == "Image changed" for row in record["tasks"])
+
+
 def test_repeated_checks_keep_the_regenerated_images_and_agree(benchmark):
     client, store, eid = benchmark
     first, second = _check(client, eid), _check(client, eid)

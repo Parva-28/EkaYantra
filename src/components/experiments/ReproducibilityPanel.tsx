@@ -19,8 +19,13 @@ interface TaskRow {
   regeneratedImageSha256?: string | null;
   baselineImageSha256?: string | null;
   proofMatched?: boolean;
+  encodingOnly?: boolean;
   differences: Difference[];
 }
+
+export const PASSING = ["Matched", "Pixels identical"];
+// Checks saved before pixels were compared only recorded byte matches.
+export const pixelsMatched = (counts: ReproducibilityRecord["counts"]) => counts.pixelsMatched ?? counts.imagesMatched;
 
 export interface ReproducibilityRecord {
   id: string;
@@ -29,7 +34,7 @@ export interface ReproducibilityRecord {
   finishedAt: string;
   configuration: { seed?: string; difficulty?: string; sets?: number; generatorVersion?: string; inputFingerprint?: string; generator: string };
   environment: { python: string; pillow: string; networkx: string };
-  counts: { expectedTasks: number; regeneratedTasks?: number; imagesMatched?: number; tasksMatched?: number; baselineImagesMatched?: number; proofImagesMatched?: number };
+  counts: { expectedTasks: number; regeneratedTasks?: number; imagesMatched?: number; pixelsMatched?: number; tasksMatched?: number; baselineImagesMatched?: number; proofImagesMatched?: number };
   manifest?: { path: string; matched: boolean } | null;
   fingerprintMatched?: boolean;
   missing: string[];
@@ -58,7 +63,7 @@ interface CheckSummary {
 
 function SideBySide({ experimentId, record }: { experimentId: string; record: ReproducibilityRecord }) {
   const rows = record.tasks.filter(row => row.taskId && row.regeneratedImageSha256);
-  const preferred = rows.find(row => row.result !== "Matched") ?? rows.find(row => row.variant === "backup-failure") ?? rows[0];
+  const preferred = rows.find(row => !PASSING.includes(row.result)) ?? rows.find(row => row.variant === "backup-failure") ?? rows[0];
   const [chosen, setChosen] = useState<string | null>(null);
   const row = rows.find(item => item.taskId === chosen) ?? preferred;
   if (!row) return null;
@@ -86,7 +91,8 @@ function SideBySide({ experimentId, record }: { experimentId: string; record: Re
         <code>{row.regeneratedImageSha256}</code>
       </figure>
     </div>
-    <p className="repro-verdict" data-same={same}>{same ? "Identical SHA-256: the regenerated PNG matches the saved one byte for byte." : `Different: ${row.result}.`}</p>
+    <p className="repro-verdict" data-same={same || Boolean(row.encodingOnly)}>{same ? "Identical SHA-256: the regenerated PNG matches the saved one byte for byte."
+      : row.encodingOnly ? "Pixels identical. The file hashes differ because this system compresses PNG files differently." : `Different: ${row.result}.`}</p>
   </div>;
 }
 
@@ -121,7 +127,7 @@ export function ReproducibilityPanel({ experimentId, seed, sets, taskCount, gene
   const c = record?.counts;
   const heading = !record ? "Not yet verified" : record.status === "verified" ? "Reproducibility verified"
     : record.status === "mismatch" ? "Reproducibility mismatch" : record.status === "incomplete" ? "Cannot verify this benchmark" : "Verification could not run";
-  const failing = record?.tasks.filter(row => row.result !== "Matched") ?? [];
+  const failing = record?.tasks.filter(row => !PASSING.includes(row.result)) ?? [];
 
   return <section id="reproducibility" className="panel space-y-4" aria-labelledby="reproducibility-heading" data-status={record?.status}>
     <div className="page-heading">
@@ -142,7 +148,8 @@ export function ReproducibilityPanel({ experimentId, seed, sets, taskCount, gene
     {running && <p role="status">Regenerating every task from the saved seed and settings in scratch storage. Saved images and model results are not touched.</p>}
     {error && <p role="alert">{error}</p>}
     {record && c && record.status !== "incomplete" && record.status !== "error" && <div className="repro-result" role="status">
-      <p><strong>Clean images</strong> — {c.imagesMatched} of {c.expectedTasks} matched</p>
+      <p><strong>Clean image pixels</strong> — {pixelsMatched(c)} of {c.expectedTasks} identical</p>
+      <p><strong>PNG file bytes (SHA-256)</strong> — {c.imagesMatched} of {c.expectedTasks} identical{c.imagesMatched !== c.expectedTasks && pixelsMatched(c) === c.expectedTasks ? " · this system compresses PNG files differently; the pictures are the same" : ""}</p>
       <p><strong>Task records</strong> — {c.tasksMatched} of {c.expectedTasks} matched</p>
       <p className="text-sm">Regenerated from the saved seed and settings. Saved PNGs re-hashed: {c.baselineImagesMatched} of {c.expectedTasks} match their frozen hashes.
         Proof images (separate check): {c.proofImagesMatched} of {c.expectedTasks}.
@@ -159,10 +166,11 @@ export function ReproducibilityPanel({ experimentId, seed, sets, taskCount, gene
     {(saved.data?.history?.length ?? 0) > 0 && <div className="space-y-2">
       <h3 className="font-semibold">Repeated runs</h3>
       <div className="table-scroll"><table className="score-table">
-        <thead><tr><th scope="col">When</th><th scope="col">Result</th><th scope="col">Images matched</th><th scope="col">Task records</th><th scope="col">Regenerated input fingerprint</th></tr></thead>
+        <thead><tr><th scope="col">When</th><th scope="col">Result</th><th scope="col">Pixels identical</th><th scope="col">Bytes identical</th><th scope="col">Task records</th><th scope="col">Regenerated input fingerprint</th></tr></thead>
         <tbody>{saved.data!.history!.map(item => <tr key={item.id}>
           <th scope="row">{new Date(item.finishedAt).toLocaleString()}</th>
           <td>{item.status === "verified" ? "Verified" : item.status}</td>
+          <td>{pixelsMatched(item.counts) ?? "—"}/{item.counts.expectedTasks}</td>
           <td>{item.counts.imagesMatched ?? "—"}/{item.counts.expectedTasks}</td>
           <td>{item.counts.tasksMatched ?? "—"}/{item.counts.expectedTasks}</td>
           <td className="font-mono">{item.regeneratedInputFingerprint?.slice(0, 16) ?? "—"}</td>
@@ -176,10 +184,10 @@ export function ReproducibilityPanel({ experimentId, seed, sets, taskCount, gene
       <summary>Compare all {record.tasks.length} tasks</summary>
       <div className="table-scroll mt-2"><table className="score-table">
         <thead><tr><th scope="col">Task</th><th scope="col">Variant</th><th scope="col">Result</th><th scope="col">Frozen PNG</th><th scope="col">Regenerated PNG</th><th scope="col">Proof</th></tr></thead>
-        <tbody>{record.tasks.map((row, i) => <tr key={i} data-result={row.result === "Matched" ? "matched" : "differs"}>
+        <tbody>{record.tasks.map((row, i) => <tr key={i} data-result={PASSING.includes(row.result) ? "matched" : "differs"}>
           <th scope="row">Set {row.setIndex != null ? row.setIndex + 1 : "?"}</th>
           <td>{variantNames[row.variant ?? ""] ?? row.variant}</td>
-          <td className={row.result === "Matched" ? undefined : "font-semibold text-[#B42318]"}>{row.result}</td>
+          <td className={PASSING.includes(row.result) ? undefined : "font-semibold text-[#B42318]"}>{row.result}</td>
           <td className="font-mono">{short(row.expectedImageSha256)}</td>
           <td className="font-mono">{short(row.regeneratedImageSha256)}</td>
           <td>{row.proofMatched ? "Matched" : "Differs"}</td>

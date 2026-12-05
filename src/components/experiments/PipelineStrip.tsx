@@ -5,7 +5,7 @@ import { api } from "@/lib/backend";
 import { useBackend } from "@/lib/useBackend";
 import { modelLabel } from "@/lib/modelLabels";
 import type { EvaluationRun, ExperimentRecord, VisualTask } from "@/types/ekayantra";
-import type { ReproducibilityRecord } from "./ReproducibilityPanel";
+import { pixelsMatched, type ReproducibilityRecord } from "./ReproducibilityPanel";
 
 type StepState = "done" | "pending" | "fail";
 
@@ -66,8 +66,10 @@ export function PipelineStrip({ experiment, tasks }: { experiment: ExperimentRec
       <li data-state={reproState}>
         <span className="step-no">Step 2</span><h3>Reproduce</h3>
         <strong>{!check || !c ? "Not checked yet" : check.status === "verified"
-          ? `${c.imagesMatched} of ${c.expectedTasks} images · ${c.tasksMatched} of ${c.expectedTasks} records match`
+          ? `${pixelsMatched(c)} of ${c.expectedTasks} images · ${c.tasksMatched} of ${c.expectedTasks} records match`
           : `Check result: ${check.status}`}</strong>
+        {check?.status === "verified" && c && <p>{c.imagesMatched === c.expectedTasks ? "Pixels and PNG file hashes both identical."
+          : "Pixels identical. PNG file hashes differ on this system (different compression)."}</p>}
         <p>{check ? `Regenerated from the saved seed. Last run ${new Date(check.finishedAt).toLocaleString()}.` : "Regenerate the frozen set and compare hashes."}</p>
         <button type="button" className="choice" onClick={reproduce} disabled={running} aria-busy={running}>{running ? "Regenerating…" : "Reproduce now"}</button>
         {problem && <p role="alert">{problem}</p>}

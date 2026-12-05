@@ -17,6 +17,8 @@ from tempfile import TemporaryDirectory
 import threading
 from uuid import uuid4
 
+from PIL import Image
+
 from .benchmark import fingerprint
 from .comparison import CONTROLLED_MODE, CONTROLLED_VARIANTS
 from .service import generate_experiment
@@ -35,6 +37,7 @@ CONTENT_FIELDS = (
     ("changedLinkId", "Failed link changed", lambda t: (t.get("comparison") or {}).get("changedLinkId")),
     ("graphSha256", "Network graph changed", lambda t: (t.get("answerVerification") or {}).get("graphSha256")),
 )
+PASSING = ("Matched", "Pixels identical")
 _locks = {}
 _locks_guard = threading.Lock()
 
@@ -111,6 +114,14 @@ def manifest_match(experiment, tasks):
     return None
 
 
+def _same_pixels(first, second):
+    """True when two PNGs decode to the same picture, whatever the file bytes."""
+    if not (first.is_file() and second.is_file()):
+        return False
+    with Image.open(first) as a, Image.open(second) as b:
+        return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
+
+
 def history(store, experiment_id, limit=6):
     """Short summaries of recent checks, newest first, so repeated runs can be compared."""
     with store.connect() as db:
@@ -137,7 +148,7 @@ def compare(store, tasks, scratch, regenerated_tasks, keep=None):
     expected, expected_dupes = _index(tasks)
     actual, actual_dupes = _index(regenerated_tasks)
     rows, counts = [], dict(expectedTasks=len(tasks), regeneratedTasks=len(regenerated_tasks), imagesMatched=0,
-                            tasksMatched=0, baselineImagesMatched=0, proofImagesMatched=0)
+                            pixelsMatched=0, tasksMatched=0, baselineImagesMatched=0, proofImagesMatched=0)
     rank = {variant: i for i, variant in enumerate(CONTROLLED_VARIANTS)}
     order = lambda k: (k[0] if k[0] is not None else -1, rank.get(k[1], len(rank)), str(k[1]))
     for key in sorted(set(expected) | set(actual), key=order):
@@ -167,10 +178,17 @@ def compare(store, tasks, scratch, regenerated_tasks, keep=None):
             row["differences"].append(dict(field="baselineImage", label="Saved PNG altered", expected=frozen, actual=baseline))
         else:
             counts["baselineImagesMatched"] += 1
-        if regenerated_png != frozen:
-            row["differences"].append(dict(field="image", label="Image changed", expected=frozen, actual=regenerated_png))
-        else:
+        encoding_only = False
+        if regenerated_png == frozen:
             counts["imagesMatched"] += 1
+            counts["pixelsMatched"] += 1
+        elif baseline == frozen and _same_pixels(store.images / f"{saved['id']}.png", scratch.images / f"{fresh['id']}.png"):
+            # Same picture, different file bytes: PNG compression differs between systems.
+            encoding_only = True
+            counts["pixelsMatched"] += 1
+        else:
+            row["differences"].append(dict(field="image", label="Image changed", expected=frozen, actual=regenerated_png))
+        row["encodingOnly"] = encoding_only
         content_ok = True
         for field, label, read in CONTENT_FIELDS:
             if read(saved) != read(fresh):
@@ -180,9 +198,10 @@ def compare(store, tasks, scratch, regenerated_tasks, keep=None):
         proof_saved = _digest(store.images / f"{saved['id']}.explanation.png")
         proof_fresh = _digest(scratch.images / f"{fresh['id']}.explanation.png")
         row.update(proofSavedSha256=proof_saved, proofRegeneratedSha256=proof_fresh,
-                   proofMatched=proof_saved is not None and proof_saved == proof_fresh)
+                   proofMatched=(proof_saved is not None and proof_saved == proof_fresh)
+                   or _same_pixels(store.images / f"{saved['id']}.explanation.png", scratch.images / f"{fresh['id']}.explanation.png"))
         counts["proofImagesMatched"] += row["proofMatched"]
-        row["result"] = "Matched" if not row["differences"] else row["differences"][0]["label"]
+        row["result"] = row["differences"][0]["label"] if row["differences"] else "Pixels identical" if encoding_only else "Matched"
         rows.append(row)
     for key, where in [(k, "saved benchmark") for k in expected_dupes] + [(k, "regeneration") for k in actual_dupes]:
         rows.append(dict(setIndex=key[0], variant=key[1], result="Duplicate task key",
@@ -240,8 +259,8 @@ def _run(store, experiment_id):
     record.update(tasks=rows, counts=counts, regeneratedInputFingerprint=regenerated.get("inputFingerprint"),
                   fingerprintMatched=regenerated.get("inputFingerprint") == experiment.get("inputFingerprint"),
                   manifest=manifest_match(experiment, tasks))
-    clean = (counts["imagesMatched"] == counts["tasksMatched"] == counts["baselineImagesMatched"] == len(tasks)
-             == counts["regeneratedTasks"] and all(r["result"] == "Matched" for r in rows))
+    clean = (counts["pixelsMatched"] == counts["tasksMatched"] == counts["baselineImagesMatched"] == len(tasks)
+             == counts["regeneratedTasks"] and all(r["result"] in PASSING for r in rows))
     record.update(status="verified" if clean else "mismatch", finishedAt=_now())
     _save(store, record)
     return record
@@ -250,13 +269,16 @@ def _run(store, experiment_id):
 def summary(record):
     c = record.get("counts", {})
     if record["status"] == "verified":
-        return (f"Reproducibility verified: clean images {c['imagesMatched']} of {c['expectedTasks']} matched, "
-                f"task records {c['tasksMatched']} of {c['expectedTasks']} matched.")
+        total, pixels = c["expectedTasks"], c.get("pixelsMatched", c.get("imagesMatched"))
+        note = "" if c["imagesMatched"] == total else (
+            f" PNG file bytes identical for {c['imagesMatched']} of {total}: this system compresses PNGs differently.")
+        return (f"Reproducibility verified: clean image pixels {pixels} of {total} identical, "
+                f"task records {c['tasksMatched']} of {total} matched.{note}")
     if record["status"] == "incomplete":
         return "Cannot verify: missing " + "; ".join(record["missing"])
     if record["status"] == "error":
         return record["error"]
-    bad = [r for r in record["tasks"] if r["result"] != "Matched"]
+    bad = [r for r in record["tasks"] if r["result"] not in PASSING]
     return f"Mismatch in {len(bad)} task(s): " + "; ".join(
         f"set {r['setIndex'] + 1 if r['setIndex'] is not None else '?'} {r['variant']}: {r['result']}" for r in bad)
 

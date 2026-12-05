@@ -397,7 +397,8 @@ def make_judge_package(store, report, *, include_submission=True):
         repro_line = ""
         if repro:
             c = repro.get("counts", {})
-            repro_line = (f' · Reproducibility <strong>{escape(repro["status"])}</strong>: clean images {c.get("imagesMatched", 0)} of {c.get("expectedTasks", 0)}, '
+            repro_line = (f' · Reproducibility <strong>{escape(repro["status"])}</strong>: clean image pixels {c.get("pixelsMatched", c.get("imagesMatched", 0))} of {c.get("expectedTasks", 0)}, '
+                          f'PNG bytes {c.get("imagesMatched", 0)} of {c.get("expectedTasks", 0)}, '
                           f'task records {c.get("tasksMatched", 0)} of {c.get("expectedTasks", 0)} (<a href="reproducibility.json">report</a>)')
         review=review.replace("<h1>Controlled Network Benchmark</h1>", '<h1>Controlled Network Benchmark</h1>'
             f'<p><a href="task.html"><strong>Follow one task end to end</strong></a> · <a href="manifest.json">Frozen manifest</a> · '
