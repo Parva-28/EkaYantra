@@ -1,0 +1,162 @@
+[
+  {
+    "case": 1,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Is the link between R1 and R2 active?\n\nAnswer with one word, Yes or No.",
+    "reference": "Yes",
+    "grade": "correct",
+    "seconds": 3.86,
+    "imageSha256": "e76967abf96e02325e26c52c6aa11355113e9938460ed00742fe7d13404433cd",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-0u9Q5UNQYrYuaMsmkRR2NjpEimAs6OkL",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  },
+  {
+    "case": 1,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Can Computer A reach Server B using only active connections?\n\nAnswer with one word, Yes or No.",
+    "reference": "Yes",
+    "grade": "correct",
+    "seconds": 0.16,
+    "imageSha256": "e76967abf96e02325e26c52c6aa11355113e9938460ed00742fe7d13404433cd",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-O7TUlNDlZ36j16OTvwtLxQH14fEgKUHp",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  },
+  {
+    "case": 2,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Is the link between R1 and R2 active?\n\nAnswer with one word, Yes or No.",
+    "reference": "No",
+    "grade": "incorrect",
+    "seconds": 3.45,
+    "imageSha256": "b04c314d136f99378ba04a2a3bb089dcbc68d980bcd3fc50e33746449210f435",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-Tgi5KrQYLB2B88ZQdQoD6GPL0sbTY789",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  },
+  {
+    "case": 2,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Can Computer A reach Server B using only active connections?\n\nAnswer with one word, Yes or No.",
+    "reference": "No",
+    "grade": "incorrect",
+    "seconds": 0.16,
+    "imageSha256": "b04c314d136f99378ba04a2a3bb089dcbc68d980bcd3fc50e33746449210f435",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-MQxX1OXUNfbWTzJI2GxwErnA0cBmy7dp",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  },
+  {
+    "case": 3,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Is the link between R1 and R2 active?\n\nAnswer with one word, Yes or No.",
+    "reference": "No",
+    "grade": "incorrect",
+    "seconds": 3.44,
+    "imageSha256": "7011a83e6bb8f2f2ebe8c4301414fdbd8daad21403addf5fd2351e8891baa53f",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-5pEaGTCqofqwE7JYPUe5wFVTXvlEqw17",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  },
+  {
+    "case": 3,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Can Computer A reach Server B using only active connections?\n\nAnswer with one word, Yes or No.",
+    "reference": "Yes",
+    "grade": "correct",
+    "seconds": 0.17,
+    "imageSha256": "7011a83e6bb8f2f2ebe8c4301414fdbd8daad21403addf5fd2351e8891baa53f",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-2dQImPA0yaWyTASrMAcsdSeU7jk4TjO8",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  },
+  {
+    "case": 4,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Is the link between R1 and R2 active?\n\nAnswer with one word, Yes or No.",
+    "reference": "Yes",
+    "grade": "correct",
+    "seconds": 3.31,
+    "imageSha256": "579158013bd8ba15681c12c953943067f2835ca4d37b2ef0b7d8e0b161b1e46c",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-myhWb8eUgZ9zlcqjBrWj5jNw3QuXgbPo",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  },
+  {
+    "case": 4,
+    "model": "local/SmolVLM-500M-Instruct-Q8_0",
+    "question": "Can Computer A reach Server B using only active connections?\n\nAnswer with one word, Yes or No.",
+    "reference": "No",
+    "grade": "incorrect",
+    "seconds": 0.17,
+    "imageSha256": "579158013bd8ba15681c12c953943067f2835ca4d37b2ef0b7d8e0b161b1e46c",
+    "prediction": "Yes.",
+    "rawResponse": " Yes.",
+    "providerModel": "local/SmolVLM-500M-Instruct-Q8_0",
+    "providerResponseId": "chatcmpl-Eo6R5IFuwys7jayUL99eZkKXdzUzhwAX",
+    "providerStatus": "completed",
+    "finishReason": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 231,
+      "total_tokens": 234
+    }
+  }
+]

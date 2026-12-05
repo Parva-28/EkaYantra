@@ -1,0 +1,103 @@
+1
+00:00:00,250 --> 00:00:07,146
+Which period had the largest increase in gross sales over the preceding displayed period? Take a moment to compare the bars.
+
+2
+00:00:09,250 --> 00:00:15,473
+I built EkaYantra to check visual answers. The workspace starts with a failed link. Is there another way through?
+
+3
+00:00:17,250 --> 00:00:22,660
+I start with the visual skill. Browse families shows the kinds of images the generator can make.
+
+4
+00:00:24,250 --> 00:00:29,881
+For this chart I choose Use my data. The same three monthly values will let us check the answer ourselves.
+
+5
+00:00:32,250 --> 00:00:39,390
+January is forty thousand rupees, February fifty-five thousand, and March fifty thousand. Preview chart renders those values.
+
+6
+00:00:41,250 --> 00:00:49,191
+February gained fifteen thousand rupees. March lost five thousand. Decimal arithmetic and an independent integer calculation agree.
+
+7
+00:00:51,250 --> 00:00:58,541
+Save task creates a new experiment. For the model reply I will reopen the earlier saved evaluation of the same sales example.
+
+8
+00:01:00,250 --> 00:01:05,985
+I select the saved sales experiment. Its evaluation panel keeps the model answer with the exact task.
+
+9
+00:01:08,250 --> 00:01:13,451
+The reviewer can reopen the actual image sent to Qwen. The answer and proof are kept separately.
+
+10
+00:01:15,250 --> 00:01:21,566
+Here is the saved evaluation. Qwen answered February twenty twenty-six. That matches the month we just checked.
+
+11
+00:01:23,250 --> 00:01:29,276
+Here is automatic generation. One click builds the network, checks its answer, and saves the diagram.
+
+12
+00:01:31,250 --> 00:01:34,930
+For bars and slices, relative size carries the evidence.
+
+13
+00:01:37,250 --> 00:01:41,871
+A schedule turns the same verification problem into a search across rows and columns.
+
+14
+00:01:44,250 --> 00:01:48,627
+A flowchart changes the skill again. Follow the branch labels to the outcome.
+
+15
+00:01:50,250 --> 00:01:53,756
+In a grid, open tiles and walls determine the answer.
+
+16
+00:01:55,250 --> 00:02:00,382
+This reference comes from a person. The reviewer marked the cat and confirmed that its fur is black.
+
+17
+00:02:02,250 --> 00:02:09,959
+The controlled benchmark changes one thing at a time. A rearrangement keeps every link. A different failure can cut the route or leave a backup.
+
+18
+00:02:12,250 --> 00:02:19,251
+Here is a real mistake. Qwen said yes. The gauge reads two point one metres, below the two point two metre warning level.
+
+19
+00:02:21,250 --> 00:02:24,861
+Now the judge can try the question before looking at any model answer.
+
+20
+00:02:27,250 --> 00:02:30,907
+After making a choice, reveal the proof and trace the links yourself.
+
+21
+00:02:33,250 --> 00:02:42,166
+On eight failed-link diagrams graded for both hosted models, Qwen got eight right and Nemotron got three. Both models attempted all sixteen diagrams.
+
+22
+00:02:44,250 --> 00:02:50,357
+Fourteen of sixteen had gradable replies from both models. A missing or unscorable answer stays visible.
+
+23
+00:02:52,250 --> 00:02:58,659
+Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
+
+24
+00:03:00,250 --> 00:03:05,312
+The extracted hosted study opens offline. This is the saved case behind the comparison.
+
+25
+00:03:07,250 --> 00:03:12,939
+Open the replies before revealing the answer. The two models disagree about the very same diagram.
+
+26
+00:03:15,250 --> 00:03:24,735
+The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission.

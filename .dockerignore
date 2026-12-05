@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.env*
+backend/.env*
+.runtime
+backend/.venv
+backend/data
+**/__pycache__
+.pytest_cache
+.pytest-tmp
+*.log
+*.tsbuildinfo
+video-references
+submission/*
+!submission/requirement-evidence.json
+!submission/cross-family-results.json

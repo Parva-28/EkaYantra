@@ -1,0 +1,1120 @@
+{
+  "primary": "51e7ef3b6f794556bcbd29f3dd992375",
+  "pilot": "ed03e8677bd74beaa97d424e461fe8c8",
+  "holdout": "77fdea2b348b42c9b31a7096d053da79",
+  "hosted": "50f397ee07034b9b922d8d6743ef76b2",
+  "routeEvidence": [
+    {
+      "runId": "5d232c02f20c4c79b9a216a9e879df21",
+      "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+      "attempted": 8,
+      "eligible": 8,
+      "correct": 5,
+      "valid": 2,
+      "correctYes": 3,
+      "example": {
+        "taskId": "ad04b07295e44ab39e7b19e489bcd4b2",
+        "explanation": "The reply uses Router 8 \u2192 Router 6. That link does not exist in this direction."
+      }
+    }
+  ],
+  "crossFamily": {
+    "study": "cross-family-v1",
+    "totals": {
+      "mistralai/mistral-large-4-1t-a52b": {
+        "correct": 28,
+        "graded": 28,
+        "unscorable": 0,
+        "error": 0,
+        "attempted": 28
+      },
+      "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+        "correct": 2,
+        "graded": 4,
+        "unscorable": 0,
+        "error": 0,
+        "attempted": 4
+      }
+    }
+  },
+  "hostedPair": {
+    "eligible": 16,
+    "paired": 14,
+    "qwenCorrect": 14,
+    "nemotronCorrect": 7,
+    "qwenRunId": "f6a82e9c90524641b58741f054f644c0",
+    "nemotronRunId": "e7643051a2bb44c2ab1a6172ad5d5572",
+    "failedLinks": {
+      "all": {
+        "eligible": 8,
+        "paired": 8,
+        "qwenCorrect": 8,
+        "nemotronCorrect": 3
+      },
+      "essential": {
+        "eligible": 4,
+        "paired": 4,
+        "qwenCorrect": 4,
+        "nemotronCorrect": 1
+      },
+      "backup": {
+        "eligible": 4,
+        "paired": 4,
+        "qwenCorrect": 4,
+        "nemotronCorrect": 2
+      }
+    },
+    "excluded": [
+      {
+        "taskId": "9a84708a4fda497ebea5f5639f208c3a",
+        "setIndex": 1,
+        "variant": "original",
+        "qwenStatus": "correct",
+        "nemotronStatus": "unscorable",
+        "reason": "Missing gradable reply"
+      },
+      {
+        "taskId": "f6b82dda0ee34e658d6c8af73c8ab503",
+        "setIndex": 2,
+        "variant": "original",
+        "qwenStatus": "error",
+        "nemotronStatus": "incorrect",
+        "reason": "Missing gradable reply"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "id": "51e7ef3b6f794556bcbd29f3dd992375",
+      "name": "Controlled Network Benchmark",
+      "tasks": 16,
+      "verified": true,
+      "errors": [],
+      "runs": [
+        {
+          "model": "local/SmolVLM-500M-Instruct-Q8_0",
+          "provider": "Local llama.cpp",
+          "runId": "e60a1db3390a41ba8b3d12a8fd6ee821",
+          "status": "completed",
+          "summary": {
+            "correct": 12,
+            "incorrect": 4,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": null,
+          "settings": {
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "maxOutputTokens": 128,
+            "temperature": 0
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 16,
+              "correct": 12,
+              "incorrect": 4,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 4
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 0
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+          "provider": "Local llama.cpp",
+          "runId": "147f701002e24474b4da4152947dfd0a",
+          "status": "completed",
+          "summary": {
+            "correct": 13,
+            "incorrect": 3,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": null,
+          "settings": {
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "maxOutputTokens": 128,
+            "temperature": 0
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 16,
+              "correct": 13,
+              "incorrect": 3,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 2
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 3
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 5
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 2
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 3
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+          "provider": "Local llama.cpp",
+          "runId": "5605640aa83d4a7894228535459b051d",
+          "status": "completed",
+          "summary": {
+            "correct": 0,
+            "incorrect": 0,
+            "unscorable": 16,
+            "error": 0
+          },
+          "study": null,
+          "settings": null,
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 0,
+              "correct": 0,
+              "incorrect": 0,
+              "unscorable": 16,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 0,
+                "correct": 0
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 0,
+                "correct": 0
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 0,
+                "correct": 0
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "local/SmolVLM-500M-Instruct-Q8_0",
+          "provider": "Local llama.cpp",
+          "runId": "482be92c3dda4c779a92b65810a0a00b",
+          "status": "completed",
+          "summary": {
+            "correct": 10,
+            "incorrect": 3,
+            "unscorable": 3,
+            "error": 0
+          },
+          "study": null,
+          "settings": null,
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 13,
+              "correct": 10,
+              "incorrect": 3,
+              "unscorable": 3,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 3,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 2,
+                "passed": 2
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 5,
+                "correct": 2
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 3,
+                "correct": 0
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 2,
+                "correct": 2
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        }
+      ]
+    },
+    {
+      "id": "77fdea2b348b42c9b31a7096d053da79",
+      "name": "Controlled Network Benchmark - Holdout",
+      "tasks": 16,
+      "verified": true,
+      "errors": [],
+      "runs": [
+        {
+          "model": "local/SmolVLM-500M-Instruct-Q8_0",
+          "provider": "Local llama.cpp",
+          "runId": "4e186844972b4ac8a4bbe32baf46f201",
+          "status": "completed",
+          "summary": {
+            "correct": 12,
+            "incorrect": 4,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": null,
+          "settings": {
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "maxOutputTokens": 128,
+            "temperature": 0
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 16,
+              "correct": 12,
+              "incorrect": 4,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 4
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 0
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+          "provider": "Local llama.cpp",
+          "runId": "1ad8ad8cb3b84192b541f50348aa3355",
+          "status": "completed",
+          "summary": {
+            "correct": 12,
+            "incorrect": 4,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": null,
+          "settings": {
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "maxOutputTokens": 128,
+            "temperature": 0
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 16,
+              "correct": 12,
+              "incorrect": 4,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 2
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 2
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 4
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 2
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 2
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        }
+      ]
+    },
+    {
+      "id": "50f397ee07034b9b922d8d6743ef76b2",
+      "name": "Controlled Network Benchmark",
+      "tasks": 16,
+      "verified": true,
+      "errors": [],
+      "runs": [
+        {
+          "model": "qwen/qwen3.8-27b",
+          "provider": "Groq",
+          "runId": "f6a82e9c90524641b58741f054f644c0",
+          "status": "partial",
+          "summary": {
+            "correct": 15,
+            "incorrect": 0,
+            "unscorable": 0,
+            "error": 1
+          },
+          "study": "groq-qwen-dec2026",
+          "settings": {
+            "maxOutputTokens": 128,
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "reasoningEffort": "none"
+          },
+          "requestError": "Interrupted request. Provider outcome unknown.",
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 15,
+              "correct": 15,
+              "incorrect": 0,
+              "unscorable": 0,
+              "failed": 1,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 3,
+                "passed": 3
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 3,
+                "passed": 3
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 3,
+                "passed": 3
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 8
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "provider": "Google AI Studio",
+          "runId": "b0a7844812b0413c97204b1e0af0cdc1",
+          "status": "failed",
+          "summary": {
+            "correct": 0,
+            "incorrect": 0,
+            "unscorable": 0,
+            "error": 1
+          },
+          "study": "direct-gemma-dec2026",
+          "settings": {
+            "maxOutputTokens": 8192,
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "freeOnly": true
+          },
+          "requestError": "This Google AI Studio project cannot access Gemma (HTTP 403).",
+          "attempted": 1,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 0,
+              "correct": 0,
+              "incorrect": 0,
+              "unscorable": 0,
+              "failed": 1,
+              "missing": 15,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "OpenRouter",
+          "runId": "558ade34de9243bfa067b7a512a1285d",
+          "status": "failed",
+          "summary": {
+            "correct": 0,
+            "incorrect": 0,
+            "unscorable": 0,
+            "error": 1
+          },
+          "study": "frontier-comparison-dec2026",
+          "settings": {
+            "maxOutputTokens": 8192,
+            "imageDetail": "auto",
+            "store": false,
+            "freeOnly": true,
+            "stopOnEmptyLimit": true,
+            "responseInstruction": "Answer with one word, Yes or No."
+          },
+          "requestError": "OpenRouter rate limit reached (HTTP 429). Start another run when the limit resets.",
+          "attempted": 1,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 0,
+              "correct": 0,
+              "incorrect": 0,
+              "unscorable": 0,
+              "failed": 1,
+              "missing": 15,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "provider": "OpenRouter",
+          "runId": "e7643051a2bb44c2ab1a6172ad5d5572",
+          "status": "completed",
+          "summary": {
+            "correct": 7,
+            "incorrect": 8,
+            "unscorable": 1,
+            "error": 0
+          },
+          "study": "frontier-comparison-dec2026",
+          "settings": {
+            "maxOutputTokens": 8192,
+            "imageDetail": "auto",
+            "store": false,
+            "freeOnly": true,
+            "stopOnEmptyLimit": true,
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "reasoningEffort": "none"
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 15,
+              "correct": 7,
+              "incorrect": 8,
+              "unscorable": 1,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": 0,
+              "costReportedFor": 16
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 3,
+                "passed": 0
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 3,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 3,
+                "passed": 1
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 3
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 1
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 2
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "OpenRouter",
+          "runId": "0abcb74302124044bec2c62dd18367ee",
+          "status": "failed",
+          "summary": {
+            "correct": 0,
+            "incorrect": 0,
+            "unscorable": 0,
+            "error": 1
+          },
+          "study": null,
+          "settings": {
+            "maxOutputTokens": 1024,
+            "imageDetail": "auto",
+            "store": false,
+            "freeOnly": true
+          },
+          "requestError": "OpenRouter rate limit reached (HTTP 429). Start another run when the limit resets.",
+          "attempted": 1,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 0,
+              "correct": 0,
+              "incorrect": 0,
+              "unscorable": 0,
+              "failed": 1,
+              "missing": 15,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 0,
+                "passed": 0
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 0,
+                "graded": 0,
+                "correct": 0
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "provider": "OpenRouter",
+          "runId": "b72d7e882527402db6dc613c8346b8e3",
+          "status": "completed",
+          "summary": {
+            "correct": 13,
+            "incorrect": 1,
+            "unscorable": 2,
+            "error": 0
+          },
+          "study": null,
+          "settings": {
+            "maxOutputTokens": 1024,
+            "imageDetail": "auto",
+            "store": false,
+            "freeOnly": true
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 14,
+              "correct": 13,
+              "incorrect": 1,
+              "unscorable": 2,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": 0,
+              "costReportedFor": 16
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 2,
+                "passed": 2
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 3
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 6,
+                "correct": 5
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 2,
+                "correct": 2
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 3
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        }
+      ]
+    },
+    {
+      "id": "ed03e8677bd74beaa97d424e461fe8c8",
+      "name": "Network milestone acceptance",
+      "tasks": 10,
+      "verified": true,
+      "errors": [],
+      "runs": [
+        {
+          "model": "google/gemini-2.5-flash-lite",
+          "provider": "OpenRouter",
+          "runId": "ae7e133bdbc3405a85b045fa8156d0a6",
+          "status": "completed",
+          "summary": {
+            "correct": 6,
+            "incorrect": 4,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": null,
+          "settings": null,
+          "requestError": null,
+          "attempted": 10,
+          "eligible": 10,
+          "metrics": {
+            "accuracy": {
+              "eligible": 10,
+              "graded": 10,
+              "correct": 6,
+              "incorrect": 4,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": 0.000325,
+              "costReportedFor": 10
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 0,
+                "scored": 0,
+                "passed": 0
+              },
+              "criticalFailure": {
+                "eligible": 0,
+                "scored": 0,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 0,
+                "scored": 0,
+                "passed": 0
+              }
+            }
+          },
+          "inputProvenance": "Legacy pilot associates replies with task IDs. Per-response image hashes were not recorded."
+        },
+        {
+          "model": "openai/gpt-4o-mini",
+          "provider": "OpenRouter",
+          "runId": "957bd5d9bb764ce6b0ee2ebe2266e47f",
+          "status": "completed",
+          "summary": {
+            "correct": 7,
+            "incorrect": 3,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": null,
+          "settings": null,
+          "requestError": null,
+          "attempted": 10,
+          "eligible": 10,
+          "metrics": {
+            "accuracy": {
+              "eligible": 10,
+              "graded": 10,
+              "correct": 7,
+              "incorrect": 3,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": 0.038361,
+              "costReportedFor": 10
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 0,
+                "scored": 0,
+                "passed": 0
+              },
+              "criticalFailure": {
+                "eligible": 0,
+                "scored": 0,
+                "passed": 0
+              },
+              "backupRoute": {
+                "eligible": 0,
+                "scored": 0,
+                "passed": 0
+              }
+            }
+          },
+          "inputProvenance": "Legacy pilot associates replies with task IDs. Per-response image hashes were not recorded."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "requirement": "Input images, repeatability, independent answers and saved grades",
+      "status": "passed",
+      "detail": "51e7ef3b6f794556bcbd29f3dd992375"
+    },
+    {
+      "requirement": "Input images, repeatability, independent answers and saved grades",
+      "status": "passed",
+      "detail": "77fdea2b348b42c9b31a7096d053da79"
+    },
+    {
+      "requirement": "Input images, repeatability, independent answers and saved grades",
+      "status": "passed",
+      "detail": "50f397ee07034b9b922d8d6743ef76b2"
+    },
+    {
+      "requirement": "Input images, repeatability, independent answers and saved grades",
+      "status": "passed",
+      "detail": "ed03e8677bd74beaa97d424e461fe8c8"
+    },
+    {
+      "requirement": "Cross-family frozen inputs and reproducible grades",
+      "status": "passed",
+      "detail": "cross-family-v1"
+    }
+  ],
+  "frontierStatus": "Needs confirmation. Saved hosted multimodal evaluations exist. Eligibility as frontier models has not been established.",
+  "weights": {
+    "Working Implementation": 25,
+    "Accuracy & Validation": 25,
+    "Meaningful Variation": 20,
+    "Originality & Engineering": 15,
+    "Practical Impact & Clarity": 15
+  }
+}

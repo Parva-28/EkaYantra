@@ -1,0 +1,440 @@
+{
+  "study": "cross-family-v1",
+  "difficulty": "medium",
+  "tasksPerCombination": 4,
+  "combinations": [
+    {
+      "family": "access-plans",
+      "questionType": "access-route",
+      "seed": "cross-family-v1-access-plans-access-route",
+      "experimentId": "0e2ba119dec34948a274b48579497ab7",
+      "imageSha256": [
+        "aaba45e348774c80e660403326e7c5f18e2ccfb5a293ed34065bdff8992681d1",
+        "601675c54c1a3c0bffe24ff01d361da2d96205d70a24878e9a4ffd741b6774f9",
+        "27386abf92e618101de9c84efeae8492e452956d8d45086efd9fae0c5186deec",
+        "518e73016473916d50343f03c2e551eef64f0aa17d2be73f2683a762a9907e05"
+      ]
+    },
+    {
+      "family": "air-stations",
+      "questionType": "air-highest",
+      "seed": "cross-family-v1-air-stations-air-highest",
+      "experimentId": "fef2ec6e57574438b586e425556c5f1e",
+      "imageSha256": [
+        "77af674a89971b56f3f3dd0e0efcda6a9a517f3800a738c525219f5718e8de72",
+        "51510ffa2a207f9a69db6996a2ffec24ccb5f06525e96c23777d91e8637ab9f1",
+        "329b070400f7b2727cdb261752cab1e2144200167cb67ac9a452a343febe1862",
+        "d606570498c5dd1311c2f9952323503bc62d3c7bc43c09bdcac8490ef5dfb0c6"
+      ]
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-comparison",
+      "seed": "cross-family-v1-bar-pie-charts-bar-comparison",
+      "experimentId": "76baee112a334b67812f1ec62ac064a6",
+      "imageSha256": [
+        "169900dbc228054a2e61831ac72a1b32000e5a2c72eeac1c6f059daf2c655e74",
+        "21236377f128edf3db85c5c9dfb0349539cff033a5ab299a0518676a09a81173",
+        "cfa8a1c84d9967232dca5c3896fb785e4bde94d63ce3776950814ced20f186fb",
+        "d2bcd8fc67a19ada75fec37959b7a928e0a7a6946337bc0e3b263c4e8d9ed65d"
+      ]
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-difference",
+      "seed": "cross-family-v1-bar-pie-charts-bar-difference",
+      "experimentId": "138fda39312141a99b3cfbfbfb7b6076",
+      "imageSha256": [
+        "a8ffe160ec1e1e3d439d764df0a44483b9465b66ea87f0ac8b7ccb605c4a3fb3",
+        "b985a7309746e6d4e1388040d1d41ba06fe8aaf0cb8b6c66a12191e2de04f707",
+        "504f6a0c0c011aa48bc594480ba1aa1af49338680de4f3da443df44e4b008fdc",
+        "d62ccb9016fefb267a2476282cddad0f32e17cdf441d59d8fec04c512d54bafe"
+      ]
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "pie-share",
+      "seed": "cross-family-v1-bar-pie-charts-pie-share",
+      "experimentId": "2f54914d90b94eeb929a7f079982b306",
+      "imageSha256": [
+        "a7afa17d941dc1c92aa0b70ee7bf06a42576f7bfca66966f497a5936bf624963",
+        "6a36c0ebe09688ee51ef60ad071f3667f944b73a8abdd5a3fcad3dd9ed18dc1f",
+        "a04fd124b2e42cee06f62e753093ee55d8ca22e3c3c0e7d508f75e476b9d8b50",
+        "7d4d331485a9905ba62085c1fac00a4b2357b9ec284e968301ee5367605a693e"
+      ]
+    },
+    {
+      "family": "chest-phantoms",
+      "questionType": "phantom-region",
+      "seed": "cross-family-v1-chest-phantoms-phantom-region",
+      "experimentId": "9f722f306aef4caf8715f0e40c667cea",
+      "imageSha256": [
+        "90890dbc7af8a3ae12b04ca1df65e9ddeb8dd0ecfcd177d1f00ded206820fc38",
+        "2d33c1d7fe7eee05c53030aa44c5fef53a986d99b55665b4b3b1e295ae43b7ad",
+        "633fb69b0c84161190684ec5171b1b590ed3dccf09513037ea03997edf41e4cc",
+        "d3d98f89fc86e327cbf8162a6c260653c0edf913a0fa51bd9704594864393c63"
+      ]
+    },
+    {
+      "family": "cold-chain",
+      "questionType": "cold-duration",
+      "seed": "cross-family-v1-cold-chain-cold-duration",
+      "experimentId": "940ad378fe59400f886e5ad484f74b3f",
+      "imageSha256": [
+        "b340a77f037351aeed0d33d095ef72fd4b6e042613b92e7e704c5ea9cbff17f0",
+        "1f16528d6dff4fa4ad0eaf25b52f2cd55713e62c870fa6b20c51008676680d1c",
+        "6db01009c3d592a7f921955504f4f8404eadb45a604d9a8f09cb5e55a49754d5",
+        "be3d52ea80635365389dd761f2d08d0b1f1c6bc0d7d83a67d92dc0fd8fe1cc96"
+      ]
+    },
+    {
+      "family": "earthquakes",
+      "questionType": "quake-window",
+      "seed": "cross-family-v1-earthquakes-quake-window",
+      "experimentId": "c42707fbb7304cb798e7091d88772107",
+      "imageSha256": [
+        "37ce72823a1443ff08b37f3c941a007e36b33a7f100e4d14b21cce4dd8f2f432",
+        "52291c271cf96f6ed7ba86b7ce0368355d3225943d8d7afd47e911cc0459c75f",
+        "182faa6955beb53ffbaab7aea5e7839f972c8f3d4dd579deb60c453b78a96958",
+        "64755021fb37a4a1c49d1782803ff224acf4e6044fdea2844c59c913d0cf9b31"
+      ]
+    },
+    {
+      "family": "ecg-strips",
+      "questionType": "ecg-count",
+      "seed": "cross-family-v1-ecg-strips-ecg-count",
+      "experimentId": "3dafeab8c18f403aa5b99e8edfede165",
+      "imageSha256": [
+        "09cae602948afe18c037ca7f2c77315bd04e0b16566df150721baee15ec40b2b",
+        "c60fd37769cc9686d67cb66486a6b784036588b978183bee77649cf6b7013339",
+        "5a720325a01dca78d6ba48f5c20fe17505d5fcade33d63d75ccf937ee7df6963",
+        "264abc563f0af46877d96cae33487af6f76c9140d1f0765f5c5e1a8509d65f4d"
+      ]
+    },
+    {
+      "family": "electricity",
+      "questionType": "first-overload",
+      "seed": "cross-family-v1-electricity-first-overload",
+      "experimentId": "1ad1fdbeb939490c8912a2ef3ed028bf",
+      "imageSha256": [
+        "cadd77c6cf3f6531e26c276bb531bdb4aa81deb8360ef1f7b52b99d6258d628a",
+        "7214c457f853a92cd71f03468c635a18c853b3ef14d52b6fb1cbca32aece2efd",
+        "95446eb7d182888fb78a9a2260e360884b959855379d2675540ee1f2d4b14d3b",
+        "a3be8f990f4d2288e4f073f4a248f7de34a144a762a72777de8fc211353f1d9b"
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "trend",
+      "seed": "cross-family-v1-financial-charts-trend",
+      "experimentId": "1a9651248e9d4e488ef40c0ec71dac63",
+      "imageSha256": [
+        "b99a63e100d1e02e1957f0c7c71575a1759354c5a24480de8bdac5f54ce5f532",
+        "dac6161be93d6dd70101de64d1ed68b86cc3c2f4601ca38964ac3201ac2af203",
+        "e069117b0d389537c5891869ae94e08f5f16e438b13b29af136df7343683df99",
+        "9dfb5474a5925c4b506c43d4073f3b79cd8b0ccb097305e4317fa2e149c02572"
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "threshold",
+      "seed": "cross-family-v1-financial-charts-threshold",
+      "experimentId": "6b1700a0372941e4af3476d880f200aa",
+      "imageSha256": [
+        "fca89ffa28652e5e340069e8cc7e6062084f348c611c3eec174fc1970ff2c282",
+        "20ba7f4f6cfdcef8cd57b19563fca3716dc7320d9d3c7d929a3391c2125ae40d",
+        "93b4afae56d7a3c03f5e63b81198453938c4ba833116e25300f85314e7900e12",
+        "6d47857b778af8acc8e62e381d39100baad261867d39c73eecb3a71208924fea"
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "comparison",
+      "seed": "cross-family-v1-financial-charts-comparison",
+      "experimentId": "fa90edbd6713499c85718586a27823f4",
+      "imageSha256": [
+        "35b945f56f693d13327877698b0906da739f0df2fc45598ab788ba46fa4ec2ad",
+        "21244ec36c0a44fea9179777f7339206690d13801f656b9110fd879ed1b99b70",
+        "6cfb6398b4996c38e6bc87fec809000774ae9271235d97c0760d2a969102253a",
+        "365884b61582fae1c1fdcdd6809a05d841cbe5cb9e23143314921fbfef14e8b5"
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "candlestick",
+      "seed": "cross-family-v1-financial-charts-candlestick",
+      "experimentId": "9d0a2e4320144142a285451a13f04e5b",
+      "imageSha256": [
+        "f3a0748cfa5ec427891d83fe8c3bc32436d360f171e8797b0ec4f206228f7223",
+        "7f6fba84e7674e93e4aa8e4be124b0781d1e2cc2e5fc588b48e239430e95b293",
+        "d9946c02c31c8e718d66227140218de0a7d2d9ea62603604b0c781f798217007",
+        "b08779055916a7cbbde051370b989da20fe25e40658bec10c4544d1c7a087bd0"
+      ]
+    },
+    {
+      "family": "flood-maps",
+      "questionType": "flood-road",
+      "seed": "cross-family-v1-flood-maps-flood-road",
+      "experimentId": "9ff23d0a83014d9d98f5b72a354532ec",
+      "imageSha256": [
+        "8c4aa5954c563b6a8b057a8203d16079132e7c3d766e2c91535588ff0048702f",
+        "26d2e63566fad6dbee4e88c5c16bd7c64c63a710c976632557125ce10bd8fa78",
+        "07a68c6a516a4733e65106eac1e2493dabc2764d57053ac8ecae223f2e5678df",
+        "12200c7789b4626981135a25e06c2ce94ec95dd9b66550719a2fc7de909ac6bc"
+      ]
+    },
+    {
+      "family": "flowcharts",
+      "questionType": "decision-trace",
+      "seed": "cross-family-v1-flowcharts-decision-trace",
+      "experimentId": "beb6306b5c73494a8e7845f87e65d6c8",
+      "imageSha256": [
+        "f8ea5ba46e48ce514305c3de0c29d654be9c41774a7beb1e1d0259ef8660e77a",
+        "01a7b6579eb27fd1cc549b482c31042d43bc5eff2ac6c3fdd039e137a89b99c7",
+        "51689fe9eefb89bd27657095983552acef8ef738d42f65f9b40abc107486a3df",
+        "d253361c17e62f6ea124ce3af3766a426b72bef474f5656ba1a1c396810e9c4e"
+      ]
+    },
+    {
+      "family": "flowcharts",
+      "questionType": "branch-count",
+      "seed": "cross-family-v1-flowcharts-branch-count",
+      "experimentId": "d6adff4cc566485c98eef1b3a4afadce",
+      "imageSha256": [
+        "0d0d815f35dfd14eefdd55e7ea3a1edff975ddbc0672a41b0780fe47f6606d13",
+        "112f0e0c0c37b09bc5aaedf6d5b65d314f363c571645ff2cc28006f35ea7c39b",
+        "0cd8e23a823c7348a8d7ba01e54ac7098161e3740df87cb830b6cd850c3bafba",
+        "e62246e9a836e28a38d6d7e3475a3f33b2151e8168c4b3fe127961176e1155f5"
+      ]
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "seed": "cross-family-v1-geometry-grids-grid-path",
+      "experimentId": "2f6570098e594c95a50f3bcce2793704",
+      "imageSha256": [
+        "4943b25593e8632895818026764bdc88bfd6968477e0c5dc7f6cd1c079d69792",
+        "359a212fbf918bd3c5b9b8eda1f82f0acb3da57c7f468854320a1d5e91937ada",
+        "f51cc10dc5dcee38acddc394ebc21cb881e4d1df08aff356fc5ed7c71300eafc",
+        "01cb054d85ebd9c2fefa4da3f22c304169c34e4d929e61457892e3a91547e901"
+      ]
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-area",
+      "seed": "cross-family-v1-geometry-grids-grid-area",
+      "experimentId": "c65d87c46a314d0abb11114447ebd05b",
+      "imageSha256": [
+        "df8ec07c0e0fefde6bac7259ea3d8e92689ee5eba54e912732f042f07b1a1122",
+        "12085ec95d211ee4a09d6020d20dcb284f635fe228befaf8d3259890cf244bd2",
+        "e46d05a77ed6a1a863c5d9eb57f084d8e14d7f85b2edd928879e8132b03b6208",
+        "b63b4da6181bbfd8b009cf4a5090cf733c5af924a37f4de88d00c6eb9a04a8a8"
+      ]
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-symmetry",
+      "seed": "cross-family-v1-geometry-grids-grid-symmetry",
+      "experimentId": "dee2aad75c8745abbe013d2d6210c1ea",
+      "imageSha256": [
+        "de0a815eb9a291eee06d740399365ff109fd2e5d3174a96af5dc9731ced66724",
+        "906adf85868988ffd07bd61352b6b89e08743f12acf513a883963af3b0bec21e",
+        "43bb69efa03f6680dfac7663a850c97d31d911f6d6905e9bf3b07d2fbdcd308d",
+        "fb7a26c7e51e5971183571544a55e42cd101c923c8f397a432b22f6eafd1ef5d"
+      ]
+    },
+    {
+      "family": "inspection",
+      "questionType": "missing-part",
+      "seed": "cross-family-v1-inspection-missing-part",
+      "experimentId": "a8a6a9c8d27649408bc50fe8308b9aff",
+      "imageSha256": [
+        "5cf14921b13ddc84854211684737ad6e86b81dd9651686ae1e7b2d7dfcf2fd37",
+        "4b816012599ab6b764bb2fc6910990c3230a7cb146512d160df043da7617bc5d",
+        "eb4ab83ea1e4d591228233e9eb41a66e89a6f25edb9532c0357c7de97067c28c",
+        "66a5f2d001965145da51d700074f56982daefa037b15923cb21c79ca33f7825f"
+      ]
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "seed": "cross-family-v1-lab-reports-lab-range",
+      "experimentId": "27de1df936f340098eb561fd766190ba",
+      "imageSha256": [
+        "daa91a9e9a6d5fa2526c3824d4a67e37f34b03eed0e294d57becdce48c5e7990",
+        "ebc928efb1f4b769c378d988e4e870081f9e9d14450e90feea582c4721037e34",
+        "899d4f8e7b594a9b533a1fd3977f8f2764948b8566f013eb44b492e05999c1a1",
+        "0815a0b84fbf2573bd5e8f00ca1013248b70fd277e027ba473f0b514257457bb"
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "seed": "cross-family-v1-network-diagrams-reachability",
+      "experimentId": "7d7bab0f184a49b7be0b60ee3d8d45aa",
+      "imageSha256": [
+        "6a61c65d95ef6a6f55196c693b55df76dc9a1fcf69ff2190a1381ff86516cbff",
+        "53642468aeca71953f9d0ef79e29815a571189597478d84f9e9cb4cf63b1f044",
+        "ba4685093b6e078cce06c6340fa077dfbc9c73508945de7c6febfa9b209744ec",
+        "adb539698951d6019f30e0a8020ac859faf2fe746cd53fbb83dd0a68ac3a8931"
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "failover-route",
+      "seed": "cross-family-v1-network-diagrams-failover-route",
+      "experimentId": "15f2d57924394dff973f7aec02b2023e",
+      "imageSha256": [
+        "56610398ac5cdd7ab21aeea8cd5e309f09ad7e23de315ddfe1dc44d677a8df2e",
+        "8e5cca8566c1b7b54295d6f4d06e34e2a8901a4b8a1b7ff76c810f653afb614f",
+        "3bc292580e6386905f062ea8d2aaa62265bf44e3938621582b476cee6b1ea1e8",
+        "eca3b1077a7bbc653b69b72151ea90cda473cb9f7c2be151d2c754d26de07537"
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "disconnecting-link",
+      "seed": "cross-family-v1-network-diagrams-disconnecting-link",
+      "experimentId": "74c86b22f11c4035ab95222fb1a91331",
+      "imageSha256": [
+        "74385c444ba7cc6a1771f845f2a7e8eaadddd7790d5066fab2999350f5f6801b",
+        "619c42a722b6469a87a63e76436cc76a70ce4608a3d67a5319844c7128aeb683",
+        "88f6d3190ee636aa6a79408ad5c8ad1371cec5f9b6c7088a98a79e4e95b1d37a",
+        "4e3011627923abd1e6c3fd77e9b67ee344b39b003e6ac9ca59f9ddd01cce5c65"
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "shortest-route",
+      "seed": "cross-family-v1-network-diagrams-shortest-route",
+      "experimentId": "d6cb7e0cf2f046d0aae4849f56489cba",
+      "imageSha256": [
+        "000d274447ed5f10d81abeb1134a9e226e7385b3fd08fc161ae0c3024718fb7e",
+        "367e4eaf01c38be4f19627f522992181e8653ae3579b1cfc22642a6bb29d0859",
+        "5db7fff9908fe542c42780b40e7a519fa93df7b79de6b147020e1cc3b619eedf",
+        "47eb46abfde74425624de40b133c666b504e00a8aabfdd6bb84030f44f3924da"
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "minimum-cut",
+      "seed": "cross-family-v1-network-diagrams-minimum-cut",
+      "experimentId": "ec9fda889b9d4718958334a76f5cde3a",
+      "imageSha256": [
+        "cd4d51747ce50fea4e8ecdb499c5c72e00a96560ef69f23f6a035b8e91c80a05",
+        "0d177eb24c32baa27e12f5ba3d8667236ff7ac365d845480f74e7d0aa6f93165",
+        "1fa0ae7df34d25c57316742c2281debd4c7d5ef45af99f26db89502e1fc1ffcf",
+        "335424390fda422e53de61fb2c1480a90aa5cd2b2ec5bebe8f0c7b3fb4039c5f"
+      ]
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "seed": "cross-family-v1-object-scenes-counting",
+      "experimentId": "4f45c8c218f74e1690dbff592fb7e79d",
+      "imageSha256": [
+        "7e1ca005d7a925bab58675d3644f4731dc0cce8bf1f5b450626617bbd4aa7e85",
+        "51a4c3bea29ac34435b428718015acd78362458eb4e7e82cc278e69419b12c43",
+        "032b366bdda2b80f92fbc67f14efd4f4e5786c5d7f91935d7502be05b2e47d40",
+        "e030cc3c27a3ae755ee3bfdabd7bc69b9f0069886f0af7f1c8ce62de6bdbf524"
+      ]
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "occlusion",
+      "seed": "cross-family-v1-object-scenes-occlusion",
+      "experimentId": "50e6dd26cac2496f8803725ef996e649",
+      "imageSha256": [
+        "faf3b0f6b0232d1a59de165685af9f2a3ec059f40d142cbfabe635f43e30f49d",
+        "95929b8955afa5a48c5d5f3e08967f8e2468d0b5e2b2be2c64680761232bb9af",
+        "519d78a9f95d7bc5f24b68fd4c4323b605f44781b1c658f0cee260261fb031e4",
+        "2173a9c279b61f9ea28572b83d8f4a5a94882b2e42b6ac567b919f9f1b736326"
+      ]
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "relative-position",
+      "seed": "cross-family-v1-object-scenes-relative-position",
+      "experimentId": "069c534992544e5bb7e6d0222764d1cb",
+      "imageSha256": [
+        "23cda8abe42e86385f298ab4eb39fb12b30087770212c365785352a4fa386d31",
+        "7c556355fe89b8946f338e0cfce914aea6d827d4c4be050649523434ab7c2f72",
+        "01fbc5f65e90818226889f1508a12e0d1d58f237cda3c2baf67aa917ff73ff85",
+        "a7736498f1210ae1f2800e3458dbac263cae493dac8de4b02068df19b1ab1a2b"
+      ]
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "seed": "cross-family-v1-river-gauges-water-threshold",
+      "experimentId": "b015a2baeb3744c7882fef4dc139505d",
+      "imageSha256": [
+        "08594063565c62957f9c7af54d55beb3b9d9e519027127897533f0593ab7266f",
+        "95c6266eaa0e963506aba2d6aab2f5569ea8d48d312b8521dfec04840556efc6",
+        "1a67b7a45b3627e3521ba40a00fdd7f14a83942871303ddb7c1ea253ed127aa2",
+        "6058b85524d1a7560b742e88d6d2aa9f7593331ef7e743c7a4187ed3eb31c785"
+      ]
+    },
+    {
+      "family": "solar-thermal",
+      "questionType": "hottest-panel",
+      "seed": "cross-family-v1-solar-thermal-hottest-panel",
+      "experimentId": "2f552970e694423da1b36214d21a78fb",
+      "imageSha256": [
+        "b8ce6d315fb11fc2b5ce9335a723dcf2e4491ccd41c57332ee2b2e2402334805",
+        "495a179ab74d5d9ecd3a6431e984df57e7c0890c8bcaf715db87248fcad7e8bc",
+        "a777cc394fb1775723d12c2af3ecf06c8300611fce23b1099c224b04756b3409",
+        "51cd51a7d5a920037cac57af0bfa27212ac47fc2b6193ace5509caf9fe680958"
+      ]
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "seed": "cross-family-v1-table-grids-cell-lookup",
+      "experimentId": "088eb21b086246c98786f8e5f52b2e06",
+      "imageSha256": [
+        "327959299fdbdb293b9f9a1ca29a775a901493a723ae1bc2202b72b71b2c0daf",
+        "b4e9f7457187f04e90e81f7c65ec97097aa2373932add6d1ee133a9f9ed3c25e",
+        "12d5c48f6d0d380cd266b4d1863cde3cf3c26d6fa8d912f1909ba7d35619740a",
+        "5339c7178c59978378c489f93fd4cae7f4ec3719a3cb2c61fd287bdc901c4d6d"
+      ]
+    },
+    {
+      "family": "table-grids",
+      "questionType": "row-aggregate",
+      "seed": "cross-family-v1-table-grids-row-aggregate",
+      "experimentId": "8d7caa42a7a9423bb10d0e5f0d509756",
+      "imageSha256": [
+        "46a66273d499d2d6d809717413c1b9c3709f4c191e937ec88ff967e784ede611",
+        "80a5213b36c972280afd5da67f7f0a9355523896aa84e4ffbde8f6ce9d0e991e",
+        "bec9e4dfc3e0749f529b645aaf3478781c78e3b486436b8b71880baa6e07fd4b",
+        "bb812476d4689416dd23644b68c051640947b6bf1cbb87c7cb7b33a6a165fe8e"
+      ]
+    },
+    {
+      "family": "table-grids",
+      "questionType": "schedule-free",
+      "seed": "cross-family-v1-table-grids-schedule-free",
+      "experimentId": "7bf484dee4804d2caaa4d8d506be05ee",
+      "imageSha256": [
+        "1936a7ab7faa98771b19182c375d19fb16f2c74afc9c6cf1da2534a0f783bcbb",
+        "8fe815b76b82b050250f98c2a15a64e1563cc6df3c04ccda3150cef128871786",
+        "021579401a9f21aef45d2f8dde1d4f20fb36658b86533652ecff620f277ae742",
+        "484c6f5c5453585bad92ae795470cd3ad8487bae8a336134f4ef764e607d0ae8"
+      ]
+    },
+    {
+      "family": "water-reports",
+      "questionType": "water-limit",
+      "seed": "cross-family-v1-water-reports-water-limit",
+      "experimentId": "b492bcdfeb6e469c941d0503234f0a71",
+      "imageSha256": [
+        "bafd3dda1b41705863da5f07ac4c54cc768f65fe74f24700a44043d2c023d867",
+        "43673cdb007341a046afc994a10da5cd853c4b89ae6da61d7fa289b859e2ac7b",
+        "7cf58dbe2143e2520ba5f25515aa4404a32133eb169303896d859dfd5262e291",
+        "aae33423eea77eea5296d6eb469fdf34e58aad1ec330f26b91cbc4e7eb3aa0e0"
+      ]
+    }
+  ],
+  "fingerprint": "89ce9607ce63fd52606eee4b8c246f20edca607dc991b9a3d28a4da7af5eb735"
+}

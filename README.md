@@ -1,0 +1,843 @@
+# EkaYantra — Visual Task Factory
+
+EkaYantra is a visual reasoning task factory and evaluation workspace built for the **Innodata AI Hackathon — Track 2 (Visual Task Factory)**.
+
+The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study) runs all 20 image families and 36 question types through three hosted vision models.
+
+## Quickstart
+
+Requires Python 3.12 and Node.js 22. From this folder:
+
+```powershell
+python -m venv backend/.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+backend\.venv\Scripts\python.exe -m uvicorn backend.main:create_app --factory --port 8000
+```
+
+In a second terminal run `npm install` then `npm run dev`, and open http://localhost:3000. On first start an empty `backend/data` is filled from `backend/seed`, so every saved study, model reply and proof is available without API keys. Run the tests with `backend\.venv\Scripts\python.exe -m pytest` (macOS/Linux: `backend/.venv/bin/python`). With Docker: `docker compose up --build`.
+
+No credentials are needed to review saved results. To run new evaluations, copy `.env.example` to `backend/.env.local` and fill in the provider keys you have (see [provider settings](#private-provider-settings-for-local-development-and-docker)).
+
+## Project report and reviewer guide
+
+**Status on 4 December 2026.** The core Track 2 workflow is implemented. A user can generate a fresh visual question, inspect its independently derived answer, evaluate a configured vision model and reopen the saved evidence. The primary submission studies network reachability. The other families demonstrate how the factory extends to additional domains.
+
+**Problem.** A red cross on a network diagram means one connection failed. An operator still needs to know whether the service is reachable. A false Yes can conceal an outage. A false No can trigger unnecessary escalation. EkaYantra tests the visual skill of tracing active links. The benchmark uses simplified diagrams and makes no operational prediction about a production network.
+
+**Read by role.** For a live presentation use [the three-minute demo](#three-minute-demo). For a handover use [the website control guide](#website-control-guide), [technical vocabulary](#technical-vocabulary) and [the model inventory](#model-inventory). For development use [local setup](#local-development), [Docker](#running-with-docker-compose) and the family and provider sections below. For an offline review use [submission evidence](#submission-evidence-and-offline-review).
+
+### Three-minute demo
+
+The [submission film](submission/video/EkaYantra_Submission.mp4) runs 3:26. Follow a monthly sales question from the clean chart to its calculation and saved Qwen reply, then inspect a river-gauge error and a hosted network comparison. The [full product walkthrough](submission/video/EkaYantra_Full_Walkthrough.mp4) runs 7:56 and covers all nine frontend routes and all 20 library families. Both films include English narration and captions. The [timestamped shot list](submission/video/Shot-list.md) identifies the screen, action and outcome for each chapter. In the extracted release, open the `video` directory.
+
+1. Open **Workspace**. Ask the judge, “If this link fails, can Computer A still reach Server B?” Let them trace the clean diagram.
+2. Open **Create experiment → Network diagrams**, select the controlled benchmark mode and generate one set. Show the original, rearranged, essential-failure and backup-route images. The original and rearranged share every link. Each failure starts from the original layout and changes a different single link. Expected answers in that order are Yes, Yes, No, Yes.
+3. Open **Method → Hosted comparison on identical inputs** for the completed study. Introduce it as a previous run, separate from the set just generated. On the saved backup example Qwen answered Yes and Nemotron answered No. Reveal the working path through routers 2, 5 and 6 to B.
+4. Close on the balanced subset. Across eight failed-link images, four remained reachable and four were disconnected. Always answering Yes gets 4/8 there and 12/16 overall. Keep the offline ZIP available for judges who want to reproduce the scores after the demo.
+
+| Current hosted study | Both graded / eligible | Groq Qwen correct | OpenRouter Nemotron correct |
+|---|---:|---:|---:|
+| All diagrams | 14/16 | 14/14 | 7/14 |
+| All failed links | 8/8 | 8/8 | 3/8 |
+| Essential failure | 4/4 | 4/4 | 1/4 |
+| Backup survives | 4/4 | 4/4 | 2/4 |
+
+Both models attempted 16. One Qwen request had an interrupted outcome and one Nemotron reply was unscorable on a different diagram. Each model therefore graded 15 individually. The table restricts both to their shared gradable inputs. Earlier protocols, local runs, the ten-task pilot and simulated baselines have separate results.
+
+### Website control guide
+
+Braces in paths denote saved record IDs. Multiple buttons that perform the same action share an entry. In-page controls keep the current URL unless a destination is given.
+
+| Screen or control | What happens when you use it |
+|---|---|
+| Header on all pages | **EkaYantra / Workspace** opens `/`. **Create experiment** opens `/experiments/new`. **Task library**, **Method** and **Models** open `/tasks`, `/method` and `/models`. **Skip to content** focuses the main area. **Dark mode / Light mode** changes the browser theme and remembers it on this device. |
+| Workspace invitation | **Take a quick tour** highlights five controls. **Next / Back** move the spotlight. **Finish**, **Skip tour** or Escape closes it. **×** dismisses the invitation. **Workspace tour** replays it after dismissal or completion. |
+| Workspace benchmark | **Open benchmark** opens `/experiments/{id}` for the matching frozen study. **See model results** jumps to its `#scores`. **Read the method** opens `/method` when the saved benchmark is unavailable. The four variant buttons replace the diagram. **Reveal proof / Show clean input** toggles the reviewer overlay. |
+| Workspace discovery | **Try the judge’s challenge** opens the study’s investigation page in challenge mode. A family tile opens the library filtered to that family. **View all families** opens the library. **Read the method and evidence** opens Method. |
+| Recent experiments | Filter by family to narrow the list. A card opens its experiment. **Show more experiments** reveals more rows. **Retry** reloads failed data. Warning dismissal hides a notice. Local preview removal/reset acts on browser preview storage. Server experiment deletion has a separate confirmation on its detail page. |
+| Create experiment | Open the family picker, search, select a tile, or **Clear search**. Selection updates available modes and questions. **Generate sample data** opens synthetic settings. Set name, question type, difficulty, count or comparison set count, seed and optional notes as available. **New seed** changes the seed field. **Preview first task** renders a preview. **Generate tasks** saves the batch and opens its detail page. **Cancel** returns home. |
+| Financial charts → Use my data | Edit title, unit, period and amount. **Add row / ×** edits the table. **Load sample** restores sample values. **Paste spreadsheet rows → Apply rows** fills the editor. For Excel, choose a workbook, sheet and two different columns, then **Apply columns to table**. Select the question, **Preview chart**, inspect clean/proof views, then **Save task** to open the saved experiment. Changing inputs requires a current preview before saving. |
+| Object scenes → Describe a scene | **Generate scene** sends one deliberate FLUX request and opens the saved scene needing review. The dedicated generator also exists at `/experiments/new/scene`. **Clean input / Verification proof** displays the saved picture. Mark or adjust the oval by dragging or **Enter oval bounds with the keyboard → Apply oval**. Enter the question, subject and answer, confirm the visible evidence, then save the review. Regeneration consumes a new image request. Editing a review on a copy preserves prior history and requires fresh confirmation. |
+| Upload images | Choose files or a folder, assign the family where offered, name the experiment, enter each image’s question and reference, and confirm each answer. **Save reviewed experiment** opens the saved set once all items are reviewed. Uploaded answers have human provenance. |
+| Task library | Search or filter by family, question type, difficulty and verification status. **Reset filters** clears an empty search. Select a thumbnail to update the inspector. **Reveal / Hide reference answer** toggles the key and proof. **Open saved experiment** follows the selected task’s parent. **Retry** reloads backend tasks. Fixture examples carry their own label. |
+| Experiment detail | Select a task to update its image, question, answer panel and model-response context. **Reference answer** expands/collapses the key and explanation. **Enlarge** opens an image dialog. **Actual size / Fit image** changes zoom. **Close** or Escape returns to the same task. Missing records offer navigation back to the workspace or generator. |
+| Comparison detail | **Diagrams**, **Evaluation results**, **Run evaluation** jump to their sections. The set selector changes the related diagrams. **Reveal proof** switches to proof images. **Verification details** expands the solver evidence. Saved-run selectors change which model replies and scores appear together. |
+| Evaluation panel | Select a model card. Disabled cards explain offline or missing setup. **Evaluation settings** offers OpenRouter output ceilings of 1,024, 4,096 or 8,192 tokens. Where supported, **Answer mode** selects model default or direct answer. Multi-task OpenRouter runs can stop when an output limit is reached without an answer. Check planned requests before **Run evaluation**. Starting a run creates a saved run and displays progress. **View running result** selects the active run. **Saved runs** changes history selection without making an inference request. **Reload runs / Retry setup check** refresh saved state or availability. |
+| Run details & task review | Opens `/experiments/{id}/review/{runId}/{taskId}`. **Failure analysis** opens that route at an affected task. Task links change the selected response within the run. Inspect the exact clean input, raw reply, key, grade and available evidence. **Request settings** expands recorded parameters. **Reload evidence** retries a failed read. **Back to experiment** returns to the parent. |
+| Experiment downloads and management | **Download judge package** exports a controlled study. **More actions → Download results JSON** includes grading evidence. **Download benchmark ZIP** contains clean evaluation inputs. **Delete** asks for confirmation before removing the experiment and its saved tasks/evaluations. **New experiment / Describe another scene** opens the relevant generator. |
+| Investigate model behavior | Opens `/experiments/{id}/investigate`. **Blind vs. Sighted** compares hidden and visible inputs. **Show Me the Route** checks the verdict and each reported hop. Choose model and applicable scope. **Review request plan** previews reused inputs and new requests. **Run … requests** executes the plan. **Saved investigations** opens history. **Resume unattempted requests** continues eligible partial work. Select a response to inspect it and **Reveal proof** to check it. **Back to benchmark** returns to the experiment. |
+| Judge’s Challenge | Choose Network A or B, then **Reveal proof** to see connectivity and available model replies. **Try another pair** changes the case. **Enlarge / Close** inspects a diagram. Playing the challenge uses saved evidence. |
+| Method | **Inspect the benchmark**, study titles and example links open saved records. Expand the excluded-case explanation and follow a model-specific link to its exact task review. **Download hosted evidence / Download judge package** retrieves the relevant study package. **Reload** retries the evidence read. |
+| Models | **Refresh status** reloads backend configuration and recorded checks. Select a verified saved set and choose **Open evaluation and saved runs** to open its experiment. If no eligible set exists, the creation link opens the generator. Refreshing status does not grade an image. |
+| Offline judge review | Extract the release and open `review.html`. Follow the two-reply example, reveal the proof, inspect exclusions, open the holdout or play the MP4. For a blind human review share only `independent-review.html`. A reviewer chooses Yes, No or Unsure per card and downloads their JSON. The offline scoring command is in the submission section. |
+
+### Model inventory
+
+Snapshot from the running backend’s `/api/models` and `/api/evaluation/options` on 4 December. A saved successful check is historical. Availability and quotas can change. Reading these endpoints made no inference requests.
+
+| Provider / runtime | Exact model or role | Operational evidence |
+|---|---|---|
+| OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | Selectable. Last recorded check succeeded. Current matched hosted run has 7 correct on the 14 shared gradable diagrams. |
+| NVIDIA Build | `mistralai/mistral-large-4-1t-a52b` | Selectable. Last recorded check failed. A configured key alone does not establish a successful answer. |
+| Groq | `qwen/qwen3.8-27b` | Dedicated hosted benchmark runner. Saved real study. Inspect it through Method or saved results. Its hosted Qwen is different from the 2B local model. |
+| Google AI Studio / historical OpenRouter | `gemma-4-31b-it` on the direct runner, earlier Gemma routes through OpenRouter | Earlier attempts include access and rate-limit failures. Retained for provenance. Outside the two active hosted picker options above. |
+| Cloudflare Workers AI | `@cf/black-forest-labs/flux-1-schnell` | Text-to-image generator for custom scenes. Last recorded generation check succeeded. Visual answer grading uses a separate evaluator. |
+| Local llama.cpp | `local/Qwen3VL-2B-Instruct-Q4_K_M` and `local/SmolVLM-500M-Instruct-Q8_0` | Both weight files and vision projectors are installed in `.runtime/local-vision/`. Both servers reported offline during this review. The picker can display them disabled. Saved runs remain readable. |
+| Historical pilot / mock providers | GPT-4o mini and Gemini 2.5 Flash-Lite on ten shared pilot tasks. Labeled mock providers exercise deterministic test behavior. | The pilot is separate real evidence with older provenance. Mock replies test the application and do not count as live accuracy. |
+
+On this PC the model directory is `C:\Users\Parva\OneDrive\Desktop\EkaYantra\ekayantra\.runtime\local-vision`. The launcher uses `bin/llama-server.exe` and a matching `mmproj-*.gguf` for each model. Start Qwen with `.\start-local-vision.ps1 -Model Qwen -Port 8340` and SmolVLM in a second terminal with `.\start-local-vision.ps1 -Model SmolVLM -Port 8341`. Check the backend local-vision settings below and refresh the picker. The submission excludes runtime binaries, model weights and credentials. Reviewing past runs needs none of them.
+
+### Saved studies and run ledger
+
+These are individual saved runs from the focused submission snapshot. A study can contain earlier attempts with different settings. The matched comparison above uses its two specified runs on identical inputs. Select the study in Method to inspect the exact run settings and failed or excluded cases.
+
+| Study | Model | Correct / graded | Attempted / eligible | Unscorable | Request failed |
+|---|---|---:|---:|---:|---:|
+| [primary](http://127.0.0.1:8352/experiments/51e7ef3b6f794556bcbd29f3dd992375) | `local/SmolVLM-500M-Instruct-Q8_0` | 12/16 | 16/16 | 0 | 0 |
+| [primary](http://127.0.0.1:8352/experiments/51e7ef3b6f794556bcbd29f3dd992375) | `local/Qwen3VL-2B-Instruct-Q4_K_M` | 13/16 | 16/16 | 0 | 0 |
+| [primary](http://127.0.0.1:8352/experiments/51e7ef3b6f794556bcbd29f3dd992375) | `local/Qwen3VL-2B-Instruct-Q4_K_M` | 0/0 | 16/16 | 16 | 0 |
+| [primary](http://127.0.0.1:8352/experiments/51e7ef3b6f794556bcbd29f3dd992375) | `local/SmolVLM-500M-Instruct-Q8_0` | 10/13 | 16/16 | 3 | 0 |
+| [holdout](http://127.0.0.1:8352/experiments/77fdea2b348b42c9b31a7096d053da79) | `local/SmolVLM-500M-Instruct-Q8_0` | 12/16 | 16/16 | 0 | 0 |
+| [holdout](http://127.0.0.1:8352/experiments/77fdea2b348b42c9b31a7096d053da79) | `local/Qwen3VL-2B-Instruct-Q4_K_M` | 12/16 | 16/16 | 0 | 0 |
+| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `qwen/qwen3.8-27b` | 15/15 | 16/16 | 0 | 1 |
+| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `gemma-4-31b-it` | 0/0 | 1/16 | 0 | 1 |
+| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `google/gemma-4-31b-it:free` | 0/0 | 1/16 | 0 | 1 |
+| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `nvidia/nemotron-3.5-super-vl:free` | 7/15 | 16/16 | 1 | 0 |
+| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `google/gemma-4-31b-it:free` | 0/0 | 1/16 | 0 | 1 |
+| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `nvidia/nemotron-3.5-super-vl:free` | 13/14 | 16/16 | 2 | 0 |
+| [pilot](http://127.0.0.1:8352/experiments/ed03e8677bd74beaa97d424e461fe8c8) | `google/gemini-2.5-flash-lite` | 6/10 | 10/10 | 0 | 0 |
+| [pilot](http://127.0.0.1:8352/experiments/ed03e8677bd74beaa97d424e461fe8c8) | `openai/gpt-4o-mini` | 7/10 | 10/10 | 0 | 0 |
+
+A 0/0 entry has no graded denominator. Localhost links above use the presentation server on this PC. For a fresh development instance use the same path on port 3000.
+
+### Technical vocabulary
+
+| Term | Meaning in this project |
+|---|---|
+| Frontend and API | Next.js 16 App Router, React 19 and TypeScript implement pages, forms and client state. CSS and Tailwind style them. Next.js forwards `/api/*` to Python. FastAPI defines endpoints, Pydantic validates input and Uvicorn serves HTTP. |
+| Storage and rendering | SQLite holds experiments, task specifications, reviews and runs. Pillow draws or decodes PNGs. openpyxl reads Excel sheets. Decimal arithmetic preserves monetary precision. Browser storage retains preferences and local previews. Docker Compose can run the frontend and backend with a persistent data volume. |
+| LLM, VLM and multimodal | A large language model processes tokens. A vision-language model can also process images. The evaluation asks a VLM to combine a clean diagram with a written question. FLUX generates images. NetworkX and BFS compute graph answers. These are distinct roles. |
+| Local inference, GGUF and quantization | Inference runs fixed model weights to produce a response. GGUF packages weights for llama.cpp. Q4_K_M and Q8_0 denote quantization formats that reduce memory requirements. The vision projector connects the encoded image to the language model. Repeated evaluation does not train the weights. |
+| Graph, BFS and reference key | Devices are nodes and their connections are edges with statuses. Breadth-first search visits reachable nodes along active links. For controlled reachability a separate NetworkX computation must agree. The reference key comes from these solvers before the evaluated model answers. |
+| Seed, manifest, hash and holdout | A seed and generator configuration reproduce a task specification. A frozen manifest fixes the questions and SHA-256 fingerprints of the exact clean PNG bytes. A holdout uses different frozen topologies to check whether an observation repeats. A hash detects byte changes; checking visual meaning requires a separate inspection. |
+| Grading and coverage | Raw response is what the provider returned. Normalization extracts a comparable answer. Accuracy is correct divided by correct plus incorrect. Unscorable, failed and missing are separate outcomes. Attempted and eligible counts give coverage. A paired comparison passes only when both original and variant are correct. |
+| Token ceiling, latency and HTTP errors | The token ceiling bounds output length. Hitting it may leave no gradable answer. Latency measures elapsed request time. HTTP 400 indicates request rejection, 403 an access denial and 429 rate or quota pressure. Missing reported cost is unavailable. |
+| Fixture, mock and human-verified | A fixture is an example task. A mock simulates a provider. A human-verified task records a reviewer’s confirmation from the actual picture. Proof overlays, source data and the reference answer stay out of standard model inputs. |
+
+### Handover and next decisions
+
+- **Demonstrated:** real hosted comparison, saved local inference, clean/proof separation, offline scoring and image hash verification. The AI visual audit matched all 16 clean diagrams and all 12 written Yes routes used active links. The reviewer knew the study design.
+- **Previously checked:** 120 backend tests passed. Production build, TypeScript and lint passed. The new-user tour was exercised at desktop and phone widths. This report update inspected source, release evidence and current provider status. It did not re-execute every control or run a new inference.
+- **Before submission:** have a new human return the independent-review form, confirm any portal-specific upload limits and accepted frontier models, and rehearse the full site on the presentation machine. Docker startup remains unverified on this workstation. Localhost links work only on the machine running the site.
+- **After submission:** prioritize additional independently frozen topologies, report replicated subgroup results, and investigate grounded route explanations. Keep protocol changes versioned. A model’s wrong reply supports a hypothesis about its mistake, not a claim about its internal reasoning.
+
+### Synthetic generator registry
+
+The dispatch table in `backend/generation.py` currently maps 20 families to 36 family/question combinations. Custom monthly sales, described scenes and reviewed uploads have separate entry points.
+
+| Family ID | Supported question IDs |
+|---|---|
+| `earthquakes` | `quake-window` |
+| `lab-reports` | `lab-range` |
+| `ecg-strips` | `ecg-count` |
+| `chest-phantoms` | `phantom-region` |
+| `cold-chain` | `cold-duration` |
+| `air-stations` | `air-highest` |
+| `flood-maps` | `flood-road` |
+| `water-reports` | `water-limit` |
+| `inspection` | `missing-part` |
+| `electricity` | `first-overload` |
+| `solar-thermal` | `hottest-panel` |
+| `access-plans` | `access-route` |
+| `river-gauges` | `water-threshold` |
+| `network-diagrams` | `disconnecting-link`, `failover-route`, `minimum-cut`, `reachability`, `shortest-route` |
+| `financial-charts` | `candlestick`, `comparison`, `threshold`, `trend` |
+| `object-scenes` | `counting`, `occlusion`, `relative-position` |
+| `bar-pie-charts` | `bar-comparison`, `bar-difference`, `pie-share` |
+| `table-grids` | `cell-lookup`, `row-aggregate`, `schedule-free` |
+| `flowcharts` | `branch-count`, `decision-trace` |
+| `geometry-grids` | `grid-area`, `grid-path`, `grid-symmetry` |
+
+### Backend HTTP inventory
+
+Generated from the running FastAPI schema. GET reads data, POST submits a job or preview, PUT commits a review and DELETE removes a saved experiment. For request fields, bounds and response schemas open [interactive API documentation](http://127.0.0.1:8000/docs). The website proxies these paths through Next.js.
+
+| Method | Path | Operation |
+|---|---|---|
+| GET | `/api/submission/evidence` | Submission Evidence |
+| GET | `/api/studies/cross-family` | Cross-family scorecard |
+| GET | `/api/health` | Health |
+| GET | `/api/evaluation/options` | Evaluation Options |
+| GET | `/api/models` | Models |
+| POST | `/api/scenes/generate` | Generate Scene |
+| POST | `/api/experiments/{experiment_id}/scene-revision` | Revise Scene |
+| PUT | `/api/experiments/{experiment_id}/scene-review` | Review Scene |
+| GET | `/api/experiments/{experiment_id}/evaluations` | Evaluations |
+| POST | `/api/experiments/{experiment_id}/evaluations` | Evaluate |
+| GET | `/api/experiments/{experiment_id}/challenge` | Judges Challenge |
+| GET | `/api/experiments/{experiment_id}/investigations` | Investigations |
+| POST | `/api/experiments/{experiment_id}/investigations` | Investigation Start |
+| POST | `/api/experiments/{experiment_id}/investigations/plan` | Investigation Plan |
+| POST | `/api/experiments/{experiment_id}/investigations/{run_id}/resume` | Investigation Resume |
+| GET | `/api/experiments/{experiment_id}/investigations/{run_id}/inputs/{index}` | Investigation Input |
+| POST | `/api/charts/workbook` | Read Workbook |
+| POST | `/api/images/import` | Upload Images |
+| POST | `/api/charts/preview` | Preview Sales |
+| POST | `/api/charts/save` | Save Sales |
+| POST | `/api/experiments/preview` | Preview Generated |
+| POST | `/api/experiments/generate` | Generate |
+| GET | `/api/experiments` | Experiments |
+| GET | `/api/experiments/{experiment_id}` | Experiment |
+| DELETE | `/api/experiments/{experiment_id}` | Delete Experiment |
+| GET | `/api/experiments/{experiment_id}/export` | Export Experiment |
+| GET | `/api/experiments/{experiment_id}/judge-package` | Export Judge Package |
+| GET | `/api/experiments/{experiment_id}/benchmark` | Export Benchmark |
+| GET | `/api/tasks` | Tasks |
+| GET | `/api/tasks/{task_id}/model-input` | Model Input |
+| GET | `/api/tasks/{task_id}/image` | Image |
+| GET | `/api/tasks/{task_id}/explanation` | Explanation |
+
+
+Run the saved evidence audit with:
+
+    .\backend\.venv\Scripts\python.exe -m backend.submission_audit
+
+The report is saved to submission/requirement-evidence.json. The screenshots' requirement for frontier models remains subject to confirmation of model eligibility. The saved hosted pilot uses GPT-4o mini and Gemini 2.5 Flash-Lite. No stronger-model run is claimed.
+
+## Supported Image Families & Question Types
+
+1. **Network diagrams (`network-diagrams`):**
+   - `reachability` — Can Computer A reach Server B using only active connections?
+   - `failover-route` — After a highlighted connection fails, is another route still available?
+   - `disconnecting-link` — Which single active connection failure isolates Server B from Computer A?
+   - `shortest-route` — What is the unique minimum total latency (ms) route from Computer A to Server B?
+   - `minimum-cut` — How many active directed links must fail to stop Computer A reaching Server B?
+2. **Financial charts (`financial-charts`):**
+   - `trend` — Did the metric finish higher or lower between start and end periods?
+   - `threshold` — How many periods closed strictly above the dashed target line?
+   - `comparison` — Which series (Alpha or Beta) reached a higher peak value?
+   - `candlestick` — How many bullish (teal, close > open) OHLC sessions appear?
+3. **Object scenes (`object-scenes`):**
+   - `counting` — How many objects matching a target color and shape appear?
+   - `occlusion` — Which overlapping object sits completely on top (unobstructed)?
+   - `relative-position` — Which object is farthest left, right, top, or bottom with a clear spatial margin?
+4. **Bar & pie charts (`bar-pie-charts`):**
+   - `bar-comparison` — Which category has the tallest bar?
+   - `bar-difference` — What is the difference between the highest and lowest bar values?
+   - `pie-share` — Which category accounts for the largest share of the pie chart?
+5. **Tables & schedules (`table-grids`):**
+   - `cell-lookup` — What value appears at the intersection of a named row and column?
+   - `row-aggregate` — Which row has the highest total sum across all numeric columns?
+   - `schedule-free` — How many time slots are Open across all listed rooms simultaneously?
+6. **Flowcharts & logic (`flowcharts`):**
+   - `decision-trace` — Following Yes/No decision branches from Start, which outcome is reached?
+   - `branch-count` — How many distinct directed paths lead from Start to Approved?
+7. **Grids & geometry (`geometry-grids`):**
+   - `grid-path` — Can you reach G from S using 4-directional steps through white open tiles?
+   - `grid-area` — How many shaded blue unit squares make up the contiguous region?
+   - `grid-symmetry` — Which color completes the left-right mirror symmetry at '?'?
+
+Applied families (one question type each):
+
+| # | Family (`id`) | Question | Reference checker |
+|---|---|---|---|
+| 8 | River water levels (`river-gauges`) | `water-threshold` — Has the gauge reached its station warning level? | Station readings and the rendered waterline |
+| 9 | Earthquake seismograms (`earthquakes`) | `quake-window` — Which window (A, B or C) has the largest absolute amplitude? | Searches the stored samples for the peak amplitude |
+| 10 | Laboratory reports (`lab-reports`) | `lab-range` — Is the potassium result Below, Within or Above its printed interval? | Decimal comparison with the inclusive interval |
+| 11 | ECG rhythm strips (`ecg-strips`) | `ecg-count` — How many R peaks lie between the two markers? | Counts saved peak positions between the markers |
+| 12 | Chest X-ray phantoms (`chest-phantoms`) | `phantom-region` — Which region contains the bright insert? | Locates the inserted disk by its image coordinates |
+| 13 | Cold-chain logs (`cold-chain`) | `cold-duration` — Was it above 8 °C for at least 30 consecutive minutes? | Longest run over the threshold in the stored log |
+| 14 | Air-quality maps (`air-stations`) | `air-highest` — Which station is in the highest category? | Station readings against category bands |
+| 15 | Flood extent maps (`flood-maps`) | `flood-road` — Which road crosses the flood area? | Intersects each road with the saved flood polygon |
+| 16 | Water-quality reports (`water-reports`) | `water-limit` — Which sample exceeds its printed limit? | Compares each value with its own limit |
+| 17 | Assembly inspection (`inspection`) | `missing-part` — Which socket is missing its fastener? | Socket occupied in the reference and empty in the inspected assembly |
+| 18 | Electricity demand (`electricity`) | `first-overload` — At which hour does demand first exceed capacity? | First hourly value above capacity |
+| 19 | Solar thermal panels (`solar-thermal`) | `hottest-panel` — Which panel is hottest? | Saved peak reading for each panel |
+| 20 | Accessible floor plans (`access-plans`) | `access-route` — Is there a step-free route with every door ≥ 90 cm? | Checks both routes for a step and for any door under 90 cm |
+
+Each applied task is built toward a seeded target answer, then a separate observation solver recomputes the answer from the saved readings. The batch is rejected if they disagree.
+
+Custom inputs add monthly sales charts (`highest-sales`, `lowest-sales`, `largest-increase`), FLUX-described scenes reviewed by a person, and uploaded images with human-confirmed answers.
+
+## Key Engineering Properties
+
+- **Independent answer verification:** Synthetic tasks use family-specific checks on their specifications (e.g., NetworkX vs pure-Python BFS/Dijkstra; chart evaluator vs independent margin verifier; geometry engine vs independent z-order/margin checker). The entire batch is rejected if they disagree.
+- **Separate layout checks & clean vs explanation PNGs:** Validates bounds, label fit, clearance, crossing avoidance, and strict visual separation margins (`>= 4` units from threshold lines, `>= 70 px` spatial leads, `>= 400 px²` occlusion overlap). Produces:
+  - A **clean question PNG** (`/api/tasks/{id}/image`, named `{opaque_id}.png`) with embedded legend and **zero answer overlays** (model-input image).
+  - A separate **explanation PNG** (`/api/tasks/{id}/explanation`) shown only inside the collapsible Reference Answer panel.
+- **Dataset export & persistence:** Experiments, tasks, verification evidence, and rejections persist in SQLite (`ekayantra.sqlite3`) and `backend/data/images/`. Generated batches can be exported as JSON (`/api/experiments/{id}/export`) or deleted (`/api/experiments/{id}`).
+- **Honest fixture & evaluation status:** Built-in static examples remain clearly labeled `Example · fixture`, local uploads remain `Unverified`, and model evaluation is available for backend-generated experiments when configured.
+
+## How data moves through EkaYantra
+
+```mermaid
+sequenceDiagram
+    participant UI as Next.js dashboard
+    participant API as FastAPI backend
+    participant Store as SQLite and PNGs
+    participant Model as Selected vision model
+    UI->>API: Generate from family, settings, and seed
+    API->>API: Generate graph, verify with NetworkX and BFS, render PNGs
+    API->>Store: Save tasks, clean PNGs, proof PNGs, and answer evidence
+    API-->>UI: Return experiment ID
+    UI->>API: Start a model run
+    loop Each task
+        API->>Store: Read the saved clean PNG
+        API->>Model: Send PNG, question, and response instructions
+        Model-->>API: Return answer and reported usage
+        API->>API: Grade locally against the verified answer
+        API->>Store: Save response, grade, latency, and usage
+        UI->>API: Poll saved run status
+        API-->>UI: Return results and progress
+    end
+```
+
+The model request is stateless. The answer key, graph data, and proof PNG stay
+on the backend. Viewing a saved experiment loads its results from SQLite.
+
+## Local Development
+
+### 1. Start the Python Backend (FastAPI + NetworkX + Pillow)
+
+From the `ekayantra` folder:
+
+```bash
+python -m venv backend/.venv
+# Windows PowerShell:
+backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+backend\.venv\Scripts\python.exe -m uvicorn backend.main:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+On macOS/Linux, replace `backend\.venv\Scripts\python.exe` with `backend/.venv/bin/python`.
+
+### 2. Start the Next.js Frontend
+
+In a second terminal, from the `ekayantra` folder:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Next.js proxies `/api/*` requests to `http://127.0.0.1:8000/api/*` (configurable via `BACKEND_URL`).
+
+### 3. Run Tests & Checks
+
+```bash
+backend\.venv\Scripts\python.exe -m pytest -v
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Sales chart and scene demo
+
+1. Open **Create experiment** and use **Select image family**. For synthetic tasks, **Preview first task** renders the selected settings locally. **Generate tasks** saves the batch.
+2. Select **Financial charts → Use my data → Load sample**. Choose **Largest increase**, then **Preview chart → Verification proof**. January, February and March 2026 have INR 40,000, 55,000 and 50,000 in order. February has the highest sales and the largest increase (INR 15,000). Choose **Save task** and reopen it in **Task library**. The backend also accepts two tab-separated spreadsheet columns. Use a month and year, 2–12 rows, and up to two decimal places. Tied answers are withheld. Increases compare adjacent displayed observations.
+3. Select **Object scenes → Describe a scene**. Generate one image, then open **Verification proof** and draw an oval around the subject. Keyboard users can enter four percentage bounds. Enter the visible question and answer, check the confirmation, and save the review. Both preview tabs show the saved scene immediately. The green outline and proof text appear in the review. **Edit review on a copy** reuses the same image without calling FLUX and preserves the original run history.
+4. Open **Models**, select a saved set and open its evaluation. Check the planned call count and select the exact configured vision model. Saved runs include raw answers and separate counts for grading and request failures. Expand **Failure analysis** to inspect the clean input and answer evidence. A fresh installation starts with an empty run history.
+5. For a fully local rehearsal, run the mock server described below. It draws a black cat, returns scripted chart and scene answers, and labels the providers as mocks. The real network comparison and its frozen manifest are documented below.
+
+Custom charts use `backend/families/monthly_sales.py` and the existing financial chart dispatcher and atomic generation service. Scene review and normalized oval coordinates are in `backend/described_scenes.py`. The corresponding forms are under `src/components/experiments/`. Uploaded screenshots in the library remain unverified.
+
+## Private provider settings for local development and Docker
+
+For the local FastAPI server, edit **`backend/.env.local`** in the project folder. Preserve any entries already there. The server reads settings at request time. Environment values take precedence. Enter one setting per line, with your own values in place of the placeholders.
+
+```dotenv
+OPENROUTER_API_KEY=<your-rotated-openrouter-key>
+EKAYANTRA_VISION_MODELS=google/gemma-4-31b-it:free
+EKAYANTRA_FREE_ONLY=1
+CLOUDFLARE_ACCOUNT_ID=<your-cloudflare-account-id>
+CLOUDFLARE_API_TOKEN=<your-rotated-workers-ai-token>
+```
+
+To configure two models, use a comma-separated list on **one** line, for example `EKAYANTRA_VISION_MODELS=google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free`. Endpoint availability depends on the provider. The Models page shows current configuration and dated results of checks made by the backend. Refreshing it uses no model calls.
+
+For Docker, copy `.env.example` to **`.env.local`** beside `compose.yaml`, enter the same settings and run `docker compose --env-file .env.local up --build`. Recreate the backend container after changing Compose environment values. Both private files are excluded from Git and Docker build contexts.
+
+## Evaluate vision models
+
+Set these variables in the backend environment before starting FastAPI:
+
+| Variable | Value |
+| --- | --- |
+| `OPENROUTER_API_KEY` | Your OpenRouter API key |
+| `OPENROUTER_API_KEYS` | Optional comma-separated key pool in priority order. Takes precedence over the single key. |
+| `EKAYANTRA_VISION_MODELS` | Comma-separated OpenRouter model IDs supporting image input |
+| `EKAYANTRA_FREE_ONLY` | Set to `1` to allow explicit `:free` model IDs only and require zero-priced provider routes. Compose defaults to `1`. |
+
+Open a generated experiment and select **Evaluate experiment**. Each run makes one
+[Responses API](https://openrouter.ai/docs/api/api-reference/responses/create-responses)
+request per task with the question and the clean PNG as a base64 data URL.
+Generated benchmark tasks also include their answer-format instructions and
+assumptions. Controlled Network Benchmark and human-reviewed scene evaluations
+send the saved question as written alongside the clean image.
+Each request is stateless, with `store: false` and no previous
+response ID. OpenRouter usage
+may incur charges. Run another configured model on the same experiment to compare
+results. Predictions, scores, latency, provider-reported usage, and possible
+network-reading mistakes are saved in SQLite. Failed requests and unscorable
+answers are counted separately. Interrupted runs preserve the results already
+saved and can be followed by a new run.
+
+With a key pool, an invalid key or an explicit per-key credit limit switches
+the next task to the next key. The failed request stays in the run and uses one
+call. An account or provider rate limit stops the run until the limit resets.
+To enter the pool in PowerShell without writing the values into a command, run:
+
+```powershell
+$poolSecret = Read-Host 'OpenRouter keys in priority order, separated by commas' -AsSecureString
+$env:OPENROUTER_API_KEYS = [System.Net.NetworkCredential]::new('', $poolSecret).Password
+Remove-Variable poolSecret
+```
+
+Use **Download benchmark ZIP** to run the questions and clean PNGs outside
+EkaYantra. **Export JSON** includes the reference answers and saved model results.
+
+## Describe a scene
+
+Open **Create experiment**, select **Object scenes**, then choose **Describe a
+scene**. Enter a description and click **Generate scene**. The backend sends
+one request to [Cloudflare FLUX](https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/)
+with the trimmed prompt and four steps. The returned image is stored as a PNG.
+
+The image starts as **Needs review**. Inspect it, enter a question and short
+reference answer, mark the object in Verification proof, then check the confirmation box and select **Confirm
+answer**. **Human-verified** scenes can use the existing OpenRouter evaluation
+flow. Evaluation receives the image and reviewed question, while the reference
+answer stays in SQLite for grading. Generating another image creates a new
+scene and review.
+
+### Configure Cloudflare locally
+
+Use a rotated token scoped to the account with Workers AI access.
+To stay within a zero-spend setup, use the Workers Free plan, which returns a
+quota error when the daily free allocation is exhausted.
+For the local Python backend, create `backend/.env.local` and enter:
+
+```dotenv
+CLOUDFLARE_ACCOUNT_ID=<your-account-id>
+CLOUDFLARE_API_TOKEN=<your-rotated-token>
+```
+
+Save the file and retry on the same page. The backend reads this private file
+when it handles a scene generation request. No server restart is needed for
+changes to the file. Leave out the angle brackets and keep the file local.
+
+Alternatively, set the variables in the same PowerShell terminal that starts
+FastAPI. Process environment values take precedence over the local file:
+
+```powershell
+$env:CLOUDFLARE_ACCOUNT_ID = Read-Host 'Cloudflare account ID'
+$sceneToken = Read-Host 'Rotated Cloudflare API token' -AsSecureString
+$env:CLOUDFLARE_API_TOKEN = [System.Net.NetworkCredential]::new('', $sceneToken).Password
+Remove-Variable sceneToken
+.\backend\.venv\Scripts\python.exe -m uvicorn backend.main:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Start the frontend in a separate terminal using **Local Development** above.
+For Compose, copy [`.env.example`](.env.example) to `.env.local`, fill the two
+Cloudflare entries there, and run `docker compose --env-file .env.local up --build`.
+The local file is ignored by Git and Docker's build context. Cloudflare
+credentials are used by the Python backend.
+
+## Controlled Network Benchmark
+
+In **Create experiment → Network diagrams → Experiment mode**, select
+**Controlled Network Benchmark**. Use the name `Controlled Network Benchmark`,
+difficulty **Medium**, seed `controlled-demo-v1`, and **4** comparison sets.
+Each set uses one question and four diagrams in this order: original,
+rearranged, essential link failure, and failure with a surviving route. The
+two failures use the original positions and the same dashed-link convention.
+NetworkX and independent BFS must agree on **Yes, Yes, No, Yes** before saving.
+
+The experiment freezes the ordered questions, per-set seeds, and clean PNG
+hashes before evaluation. Each run records the same fingerprint. Verify
+the saved experiment or reproduce the frozen set with:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.benchmark --base-url http://127.0.0.1:3000 --manifest benchmarks/controlled-network-benchmark-v1.json
+.\backend\.venv\Scripts\python.exe -m backend.benchmark --base-url http://127.0.0.1:3000 --manifest benchmarks/controlled-network-benchmark-v1.json --experiment-id <EXPERIMENT_ID>
+```
+
+Open the saved experiment and evaluate one named model at a time. The frozen
+set plans 16 requests per model and 32 for two models. The mock server below
+adds `mock/no-on-failure` and `mock/always-yes` for an offline rehearsal.
+The first mock looks for the inactive-link colour in the clean PNG. Both
+models should pass four layout pairs. The first should pass all four essential
+failure pairs and zero backup pairs. The second should have the opposite
+failure-pair scores. A pair needs two graded responses to be scorable and
+two correct responses to pass.
+
+Use **Reveal proof** to see the failed link, the devices that remain reachable,
+and any surviving route. **Download benchmark ZIP** contains the clean PNGs
+and questions. **Export JSON** contains the verification evidence, response
+text, grades, and reported usage. Example exports are in
+[`submission/controlled-network-benchmark/`](submission/controlled-network-benchmark/).
+
+### Judge package
+
+Open the saved Controlled Network Benchmark and select **Export judge package**.
+Extract the ZIP and open **review.html** in a browser. Each set shows its four
+clean diagrams and saved model replies. Use **Reveal proof** under a diagram
+to see the annotated image, verified answer, and explanation. **findings.md**
+reports the observed counts and links to an example in the review page. The
+viewer and findings label mock runs as test data. You can also open the
+saved experiment in EkaYantra and use its **Reveal proof** button.
+
+From the project directory, after installing the backend dependencies, verify
+the original ZIP offline:
+
+```powershell
+Remove-Item Env:OPENROUTER_API_KEY, Env:OPENROUTER_API_KEYS, Env:CLOUDFLARE_API_TOKEN -ErrorAction SilentlyContinue
+.\backend\.venv\Scripts\python.exe -m backend.judge_package submission/controlled-network-benchmark/judge-package-mock.zip
+```
+
+Supply your downloaded ZIP path in place of the sample path. The verifier
+checks clean and proof image SHA-256 hashes and recomputes accuracy and pair
+counts from the raw replies and answer key. It exits with an error if an
+image, a grade, or a stored total differs. It makes no provider requests.
+
+## Network comparison demo
+
+Open **Create experiment**, select **Network diagrams**, then choose **Network
+comparison**. Choose a seed and 1 to 8 comparison sets. Each set has three tasks
+with the same Reachability question:
+
+- **Original:** Computer A can reach Server B.
+- **Rearranged:** The network is rotated, with the same nodes, active links, and
+  answer.
+- **Link failure:** One link on the original reference path becomes inactive.
+  Successive sets alternate between a critical link and a working backup route.
+
+Choose **Reveal proof** to see the verified answers and separate proof PNGs.
+Select two saved model runs to compare their per-task responses and scores.
+Task accuracy uses graded responses as its denominator. A pair is scored when
+both answers are gradable and passes only when both are correct. The dashboard
+shows how many eligible pairs could be scored. Possible explanations describe
+answer patterns that match a reading mistake.
+
+The frozen demo uses **Medium**, seed **`innodata-demo-v1`**, and **4 sets
+(12 tasks)**, including two critical links and two backup routes. The
+[manifest](benchmarks/network-comparison-v1.json) fixes the generator version,
+question text, and SHA-256 of every clean PNG. From the repository folder with
+the app running, generate or verify the benchmark:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.benchmark --base-url http://127.0.0.1:3000
+.\backend\.venv\Scripts\python.exe -m backend.benchmark --base-url http://127.0.0.1:3000 --experiment-id <EXPERIMENT_ID>
+```
+
+Use the active frontend or backend port as `--base-url`. The first command
+creates the frozen configuration through the generation API and checks the
+hashes. The second checks a saved experiment created through the form. Export
+JSON for the linked variants, reference answers, per-model responses, and
+scores. The benchmark ZIP holds the clean questions and images for evaluation.
+
+### Verify with a mock provider
+
+Use a separate PowerShell terminal for the mock backend. Supplying a dedicated
+data directory keeps saved mock runs available across restarts:
+
+```powershell
+$env:EKAYANTRA_MOCK_DATA_DIR = Join-Path (Get-Location) '.runtime/comparison-mock'
+.\backend\.venv\Scripts\python.exe -m uvicorn backend.tests.mock_app:create_mock_app --factory --host 127.0.0.1 --port 8311
+```
+
+Start the Next.js frontend in another terminal. Stop any other Next.js dev
+process for this folder first.
+
+```powershell
+$env:BACKEND_URL = 'http://127.0.0.1:8311'
+npm.cmd run dev -- --hostname 127.0.0.1 --port 8310
+```
+
+Open `http://127.0.0.1:8310`, create the frozen demo, and evaluate both
+`mock/vision-a` and `mock/vision-b`. Results are labeled **Mock provider**.
+These runs simulate scoring, unscorable answers, missing responses, and a
+request failure.
+
+## Live pilot setup
+
+Set the key in the backend PowerShell terminal and start the normal FastAPI
+app. Use a different port if 8000 is already occupied.
+
+```powershell
+$env:OPENROUTER_API_KEY = '<YOUR_OPENROUTER_KEY>'
+$env:EKAYANTRA_FREE_ONLY = '1'
+$env:EKAYANTRA_VISION_MODELS = 'google/gemma-4-31b-it:free'
+.\backend\.venv\Scripts\python.exe -m uvicorn backend.main:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+The small live pilot is the same 10-task Reachability experiment for each
+model, for at most 20 requests. Treat the 12-task frozen comparison as a
+separate run when budgeting. Each result records the model ID, raw assistant
+text, normalized answer, grade, latency, and usage when reported.
+
+For a zero-spend run, set these variables in the same backend terminal before
+starting FastAPI. Keep the OpenRouter key in the backend environment.
+
+```powershell
+$env:EKAYANTRA_FREE_ONLY = '1'
+$env:EKAYANTRA_VISION_MODELS = 'google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free'
+```
+
+Run one model at a time on the same frozen experiment. Free endpoints can run
+out of capacity, so the saved results retain errors and missing tasks.
+
+## Submission evidence and offline review
+
+Extract **EkaYantra-submission.zip** and open **review.html**. Choose **Inspect one failed link and two real replies**, open **Show saved model replies**, then **Reveal proof**. The MP4 at the root walks through this example. The offline review requires only a browser.
+
+On the eight failed-link images, Groq Qwen scored 8/8 and OpenRouter Nemotron scored 3/8. Across all 16 images, both models supplied gradable replies on 14. Open **Matched hosted model results** for the denominators, exclusions and saved runs.
+
+For an independent review, give a new reader only **independent-review.html**. It contains the 16 shuffled clean PNGs, questions and a response form. They can mark an image unsure and record anything hard to read. After they return the downloaded JSON, run these commands from the extracted `source` folder in a Python environment with the backend dependencies installed.
+
+```powershell
+python -m backend.judge_package ../evidence/hosted-controlled
+python -m backend.visual_readback ../evidence/hosted-controlled PATH_TO_RETURNED_JSON
+```
+
+The separate **AI visual audit** records an image-only read before opening the item key. All 16 answers matched, and all 12 written routes used active links. An independent human reading remains pending.
+
+### Earlier OpenRouter run
+
+The **live Controlled Network Benchmark** uses 16 frozen diagrams. OpenRouter received 17 requests under the 32-request cap, with zero retries. Nemotron attempted 16 and scored 13/14 graded. Two essential-link responses reached the output-token limit. Gemma stopped on HTTP 429 after one attempt and supplied no graded answer. Nemotron reported $0 across 16 responses. Gemma cost was unavailable.
+
+| Nemotron comparison | Correct or passed | Graded or scorable | Eligible |
+| --- | ---: | ---: | ---: |
+| Rearrangement pairs | 4 | 4 | 4 |
+| Essential-link pairs | 2 | 2 | 4 |
+| Backup-route pairs | 3 | 4 | 4 |
+| All failed-link diagrams | 5 | 6 | 8 |
+
+In this earlier run, Nemotron attempted all eight failed-link diagrams. It answered two of two graded disconnections correctly and three of four backup cases correctly. In Set 4, it answered No even though Computer A could still reach Server B through Routers 4, 5 and 8. The balanced eight-diagram subset gives always-Yes 4/8, compared with 12/16 overall.
+
+From the repository root, the historical standalone controlled packages can also be checked with these commands.
+
+```powershell
+python -m backend.judge_package submission/controlled-network-benchmark/judge-package-live.zip
+python -m backend.judge_package submission/controlled-network-benchmark/judge-package-mock.zip
+```
+
+The completed historical live pilot covers the same 10 tasks for both models: GPT-4o mini scored 7/10, Gemini 2.5 Flash Lite scored 6/10. The Controlled mock review demonstrates two simulated response rules.
+
+### Earlier three-diagram comparison
+
+The earlier frozen comparison uses four sets and 12 unique clean images. The runs
+below used the same frozen input and a zero-price routing ceiling.
+
+| Free model | Correct / graded | Unscorable | Failed requests | Missing | Layout pairs | Critical pairs | Backup pairs |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| Gemma 4 31B | 1 / 1 | 0 | 2 | 9 | 0 / 4 scored | 0 / 2 scored | 0 / 2 scored |
+| Nemotron 3.5 Super VL | 9 / 9 | 2 | 1 | 0 | 1 passed / 1 scored / 4 eligible | 0 / 2 scored | 2 passed / 2 scored / 2 eligible |
+
+Gemma hit HTTP 429. Nemotron returned one HTTP 502 and two unscorable
+responses. OpenRouter reported a total cost of $0. The graded coverage differs,
+so these results do not establish a head-to-head ranking. In Set 2, Nemotron
+correctly answered Yes on all three variants, including the link failure.
+The proof shows the surviving route.
+
+### Saved studies in a fresh install
+
+`backend/seed/` holds every generated study, task image, proof, model run and investigation from the development database. Uploaded images are left out because they can contain a person's own files. When the backend starts and its data folder has no database, it copies the seed in, so a fresh clone, the extracted submission `source` folder and a new Docker volume all open with the same saved evidence. Start the backend and frontend as in **Local Development**, then open
+`http://localhost:3000/experiments/50f397ee07034b9b922d8d6743ef76b2`
+to review the saved hosted comparison. Set `EKAYANTRA_SEED_DIR` to use a different seed. Refresh the seed after new runs with `python -m backend.snapshot`.
+
+## Running with Docker Compose
+
+From the `ekayantra` folder, run both the frontend and backend together with persistent storage (`experiment-data:/data` volume):
+
+```bash
+docker compose up --build
+```
+
+Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`. Docker was not available on the development PC, so this path was checked by reading the files rather than by a container run.
+
+## Folder Guide
+
+```text
+ekayantra/
+├── compose.yaml              # Multi-service Docker Compose setup with persistent volume
+├── Dockerfile                # Production Next.js standalone container
+├── next.config.ts            # Next.js config (/api rewrite + standalone output)
+├── package.json              # Frontend dependencies and scripts
+├── pytest.ini                # Test discovery limited to backend/tests
+├── benchmarks/               # Frozen manifests: network benchmark, holdout, comparison, cross-family
+├── submission/               # Problem brief, audits, evidence JSON, judge ZIPs and videos
+├── backend/
+│   ├── Dockerfile            # Python 3.12 FastAPI + NetworkX + Pillow container
+│   ├── requirements.txt      # Pinned Python backend dependencies
+│   ├── main.py               # FastAPI app factory; seeds an empty data folder
+│   ├── routes.py             # All /api endpoints (see Backend HTTP inventory)
+│   ├── service.py            # Atomic batch generation, idempotency, and rollback
+│   ├── generation.py         # Dispatcher for all 20 families and 36 question types
+│   ├── verification.py       # Dual independent answer verifier dispatcher
+│   ├── rendering.py          # Layout constraint & PNG renderer dispatcher
+│   ├── storage.py            # SQLite persistence (experiments, tasks, runs, rejections)
+│   ├── snapshot.py           # Builds backend/seed and seeds fresh installs
+│   ├── comparison.py         # Linked network variants and pair metrics
+│   ├── benchmark.py          # Frozen benchmark reproduction and image checks
+│   ├── evaluation.py         # OpenRouter and local adapters, run loop, local grading
+│   ├── groq_vision.py, nvidia_vision.py, google_gemma.py  # Hosted provider adapters
+│   ├── hosted_benchmark.py   # Frozen 16-diagram hosted runner
+│   ├── cross_family.py       # Every family on hosted models: generate, verify, run, report
+│   ├── investigations.py, challenge.py  # Blind vs. Sighted, Show Me the Route, Judge's Challenge
+│   ├── described_scenes.py, imports.py  # FLUX scenes with human review; Excel and image uploads
+│   ├── judge_package.py, visual_readback.py  # Offline review pages and verifier
+│   ├── submission_audit.py, package_submission.py  # Requirement audit and release ZIP
+│   ├── seed/                 # Portable saved studies (generated by snapshot.py)
+│   ├── families/             # One module per family group, e.g. networks.py, charts.py,
+│   │                         # bar_pie.py, tables.py, flowcharts.py, grids.py, scenes.py,
+│   │                         # applied_visuals.py, field_images.py, river_gauges.py, monthly_sales.py
+│   └── tests/                # pytest suite, plus mock_app.py for offline rehearsal
+└── src/
+    ├── app/                  # App Router pages: /, /experiments/new, /experiments/[id], /tasks, /method, /models
+    ├── components/           # Workspace, generator forms, evaluation, investigations, Method evidence
+    ├── data/fixtures.ts      # Built-in sample fixture examples and family metadata
+    ├── lib/                  # Backend API client, hooks, and localStorage helpers
+    └── types/ekayantra.ts    # TypeScript models for experiments, tasks, and evidence
+```
+
+### Offline vision evaluation on Windows
+
+The CPU runtime and models on this PC are installed under `.runtime/local-vision`. Set `EKAYANTRA_LOCAL_VISION=1` in `backend/.env.local` for the native Python backend. To start both models, run one command in each PowerShell terminal from the project directory:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-local-vision.ps1 -Model Qwen -Port 8340
+powershell -ExecutionPolicy Bypass -File .\start-local-vision.ps1 -Model SmolVLM -Port 8341
+```
+
+Refresh a saved experiment and select **Qwen3-VL 2B Instruct** or **SmolVLM 500M Instruct** under **Run evaluation**. You can also run either server alone. The backend detects the models on its two loopback ports. Offline cards show which server needs to start. Local evaluation sends the clean PNG and question to the selected process on this computer and uses the same grader and saved results as hosted evaluation.
+
+To reproduce the install, extract the Windows x64 CPU zip from [llama.cpp b12870](https://github.com/ggml-org/llama.cpp/releases/tag/b12870) into `.runtime/local-vision/bin`. Put both `SmolVLM-500M-Instruct-Q8_0.gguf` and `mmproj-SmolVLM-500M-Instruct-Q8_0.gguf` from [the model repository](https://huggingface.co/ggml-org/SmolVLM-500M-Instruct-GGUF/tree/72e986006ef53e37cdd3f6d4241c90b0f01df376) into `.runtime/local-vision`. Put `Qwen3VL-2B-Instruct-Q4_K_M.gguf` and `mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf` from [Qwen's pinned GGUF revision](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/tree/52d6c8ffea26cc873ac5ad116f8631268d7eb503) beside them.
+
+## Applied visual benchmarks
+
+Open **Create experiment → Select image family** to generate laboratory reports, ECG rhythm strips, chest X-ray phantoms, cold-chain logs, air-quality maps, flood extent maps, water-quality reports, assembly inspections, electricity demand charts, solar thermal panels or accessible floor plans. Choose a seed to repeat a case. In a saved experiment, open the reference answer to compare the clean input with the proof. Model responses and grades appear under Run evaluation.
+
+With the backend running, run this command from the project directory to create three synthetic examples per family and evaluate the 33 images on the active local vision model. Omit the last flag to generate images only. This command reuses its saved experiments and runs when repeated on the same database with the same model.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.seed_applied --port 8332 --evaluate-local
+```
+
+The generator stores the seed, clean PNG hash, construction target and an answer recalculated from the saved observations. The clean and proof renders both undergo canvas-margin and nonempty observation-area checks. For example, the lab solver compares decimals against the inclusive interval on the image. The ECG solver counts saved peak positions strictly between the markers. The chest phantom solver locates a deliberately inserted bright disk by its image coordinates. Sample reports and waveforms are drawn locally. The field-images-v2 tasks use the reference backgrounds described below. These scores measure visual reading on artificial examples. Clinical performance would require a separately validated benchmark.
+
+### Medical source notes
+
+- [MedlinePlus guide to lab results](https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/) explains why reference ranges vary by laboratory and why the interval on the report matters. The task uses the interval and units printed on each synthetic report.
+- [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) describes reference beat annotations for recorded ECGs. Our teaching strips use generated waveforms with known peak positions and ask a counting question.
+- [VinDr-CXR](https://physionet.org/content/vindr-cxr/1.0.0/) documents radiologist-labeled chest radiographs. The original v1 experiment used a schematic phantom. The v2 experiment uses a public CC0 radiograph with a known simulated insert. Neither experiment uses VinDr-CXR records.
+
+Implementation and seed entry points are `backend/families/applied_visuals.py` and `backend/seed_applied.py`.
+
+
+### Field images and earthquake seismograms
+
+Under **Create experiment**, choose **Chest X-ray phantoms**, **Air-quality maps**, **Flood extent maps** or **Earthquake seismograms**. Each saved task includes a clean PNG, its hash and a separate proof. Use the theme button in the workspace header to save a light or dark preference on this device. Image pixels retain their original colours in both themes.
+
+- The chest background is a resized copy of Stillwaterising’s [PA chest radiograph (CC0)](https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png). Every case uses the same background with a seeded synthetic insert. The question checks localization in image region A or B.
+- The map background covers 87.7–90.5° E and 21.4–22.8° N. It uses [NASA GIBS Terra/MODIS corrected reflectance](https://www.earthdata.nasa.gov/data/tools/global-imagery-browse-services-gibs) from 14 January 2024 and regional river centerlines from [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/). Both layers are bundled for offline rendering. The station readings, flood boundary and lettered roads are simulated. The answer checker intersects each road with the saved flood polygon.
+- The seismogram is a reproducible simulated trace with three 10-second windows. The verifier searches the stored samples for the largest absolute amplitude. Its proof marks that peak.
+
+From the project directory, with the backend and local vision model running, reproduce the four three-task sets using:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.seed_applied --families chest-phantoms air-stations flood-maps earthquakes --evaluate-local
+```
+
+### Solar inspection and saved task reviews
+
+The solar-camera-v2 renderer draws a simulated infrared inspection with perspective panel frames, cell boundaries, surface texture, a local hotspot and a temperature palette. Each panel has a saved peak reading. The question asks which panel has the highest reading, and its proof outlines the winning panel. The images are simulated thermal camera views.
+
+In a saved experiment, select **Run details & task review** or **Failure analysis**. Each response has its own reloadable URL at `/experiments/{experimentId}/review/{runId}/{taskId}`. The page contains the model answer, verified answer, exact input PNG with a hash guard, separate proof, raw reply, verification evidence, run coverage, model IDs, usage and settings. Task links open other responses from the same run, including correct, incorrect and missing responses.
+
+Generate and locally evaluate the three solar examples using:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.seed_applied --families solar-thermal --evaluate-local
+```
+
+### Import from Excel or your own images
+
+Create experiment opens a searchable collection of family cards with saved-image thumbnails. Choose Generate tasks, Import spreadsheet (financial charts), Describe a scene (object scenes), or Upload images (every family).
+
+For charts, upload an .xlsx workbook under 4 MB, select a worksheet, then map period and amount columns. The first populated row supplies headers. Excel dates become month/year labels. Apply columns to the editable table, preview the chart and reference calculation, then save. Charts support 2–12 monthly observations and highest, lowest and largest-increase questions. Formula values must be saved in Excel before import. Workbooks are read transiently. The selected observations persist with the chart.
+
+For images, choose individual files or a folder. Batches support 1–25 PNG, JPEG or WebP images, up to 4 megapixels per image, 8 MB per file and 36 MB total. Folder import filters supported files. Enter a question and reference answer for each picture and confirm the answer. Editing either field clears confirmation. The backend requires every confirmation before saving. Images are normalized to PNG and saved with hashes and human-review provenance. Uploaded tasks carry Human-verified labels and use the existing evaluation flow.
+
+Import endpoints are /api/charts/workbook and /api/images/import in backend/imports.py. Interface components are FamilyPicker, WorkbookImport and ImageImport under src/components/experiments.
+
+### Three ways to investigate a Controlled Network Benchmark
+
+Open a saved benchmark and follow the investigation link in Run evaluation. The investigation page has Blind vs. Sighted, Judge’s Challenge and Show Me the Route.
+
+Blind vs. Sighted requires the frozen four-set benchmark with eight failure diagrams and verified 4 Yes / 4 No balance. Review request plan shows the exact model, saved visible replies that match, and new request count. The first run on the existing records needs 16 new requests because those records lack exact prompt provenance. A later run can need 8 new requests if all eight visible signatures match. Hidden PNGs are uniform neutral RGB at the clean image dimensions. Prompts, model, provider, settings, hashes and reproducible mixed order are saved. The screen reports condition coverage and accuracy change only over pairs with two scorable answers. Abstentions remain visible.
+
+The local model uses its current exact model ID. Hosted investigations require EKAYANTRA_FREE_ONLY=1 and an explicitly configured free model. Every launch uses the plan button and then a deliberate Run N requests action. There are zero automatic retries. Resume sends only unattempted items. An interrupted in-flight attempt is retained as a failed request with unknown outcome to prevent duplicate calls. The normal Yes/No benchmark and investigation results have separate storage and scoring.
+
+Judge’s Challenge uses two clean failure diagrams from the same frozen set, conceals the answers until the visitor chooses, then shows both proof images and the existing model replies. Models answered the individual Yes/No questions. The visitor chooses between two diagrams. Positions alternate between sets. The same self-contained page is included as challenge.html in the judge ZIP and linked from review.html. It embeds its images and data and works directly from disk.
+
+Show Me the Route sends a separate route prompt. The checker preserves a clear verdict even if a route is malformed, accepts any legal walk, checks direction and failed links, and counts missing paths among correctly answered Yes cases. The model-route view marks the first invalid hop. Dashed magenta lines identify a proposed edge that does not exist. A red cross identifies an invalid hop. These overlays are displayed only in the review.
+
+The development demonstrations are labeled Fixture responses. Real local and hosted model results retain their origin labels. Existing real local benchmark runs remain visible inside the judge challenge. The new investigation demonstrations were generated without hosted or local inference requests.
+
+Implementation lives in backend/investigations.py, backend/challenge.py and src/components/experiments/Investigations.tsx. Focused regression tests live in backend/tests/test_investigations.py.
+
+From the project directory, verify the exported ZIP without provider credentials using:
+
+    .\backend\.venv\Scripts\python.exe -m backend.judge_package submission/investigations-judge-package.zip
+
+The verifier checks benchmark inputs and scores as well as investigation input hashes and saved grades. Extract the ZIP, open review.html, and choose Try the judge’s challenge. It needs no running app.
+
+A 60-second demonstration can open the benchmark, select Judge’s Challenge, choose a network and reveal the route proof. Then show the saved Qwen and SmolVLM replies, open Blind vs. Sighted to inspect the labeled hidden-image fixture, and switch to Show Me the Route to inspect the labeled route examples. Real investigation runs can be launched from Review request plan when a configured model is available.
+
+### Holdout and focused route evaluation
+
+The holdout manifest is benchmarks/controlled-network-holdout-v1.json. It fixes four independently generated network topologies and all 16 input PNG hashes before inference. Local Qwen used the same one-word answer instruction, temperature and output ceiling on the primary and holdout sets.
+
+Under Show Me the Route, choose Failed-link diagrams to check only the essential-failure and surviving-backup variants. A four-set benchmark schedules eight requests. All diagrams keeps the original full-benchmark route workflow. The judge package puts the saved real route example beside its exact clean image and proof.
+
+Run python -m backend.package_submission from the project root to refresh the submission. Open `review.html` in a fresh extraction. It links to the unseen holdout and the hosted comparison. The hosted review shows the jointly graded denominator for all diagrams and for each failed-link subset, with links to every excluded reply. Its `matched-hosted.json` is checked by the offline verifier, which also recomputes NetworkX and BFS answers from the saved graph. To verify the hosted section after extracting, run `python -m backend.judge_package ../evidence/hosted-controlled` from the extracted `source` folder.
+
+### Direct Gemma 4 evaluation through Google AI Studio
+
+If OpenRouter rate-limits Gemma, the direct Google AI Studio runner evaluates the same 16 frozen diagrams with the same Yes/No prompt. It uses the Google provider ID gemma-4-31b-it, which Google lists on its free tier. Add a key from the Google AI Studio project to the existing backend/.env.local file:
+
+    GOOGLE_AI_STUDIO_API_KEY=your_rotated_key_here
+
+From the project root, preview the request count with:
+
+    .\backend\.venv\Scripts\python.exe -m backend.google_gemma
+
+Add --run to launch. It spaces requests by 15 seconds, makes at most 16 requests and stops after a provider error. Results appear in Saved runs on the hosted controlled benchmark. A replay of the same command opens the saved run. Run the submission packager after a completed evaluation to refresh the evidence. Google AI Studio quotas are per project. Check the project's limits before launching.
+
+[Google Gemma API guide](https://ai.google.dev/gemma/docs/core/gemma_on_gemini_api) and [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
+
+### Groq vision evaluation at zero cost
+
+Groq can run the frozen 16-diagram comparison with Qwen 3.8 27B. Confirm the Groq organization is on the Free plan before launching. Set one replacement key in backend/.env.local:
+
+    GROQ_API_KEY=your_rotated_key_here
+
+Preview the plan from the project root:
+
+    .\backend\.venv\Scripts\python.exe -m backend.groq_vision
+
+Add --run-free-plan to launch. The runner sends the exact frozen PNG and the shared Yes/No prompt, spaces calls by 22 seconds, and stops on a provider error. It makes at most 16 calls with zero retries. Results appear in the hosted controlled benchmark under Saved runs and in the refreshed judge package. The command shows the saved result when repeated.
+
+[Groq vision guide](https://console.groq.com/docs/vision) and [Groq rate limits](https://console.groq.com/docs/rate-limits).
+
+If the Groq worker is interrupted, add --resume alongside --run-free-plan after its saved status shows interrupted. The runner keeps saved replies. A request whose outcome could not be recorded remains marked as interrupted and is excluded from the new request plan.
+
+### NVIDIA Build vision evaluation
+
+Create a replacement API key in [NVIDIA Build](https://build.nvidia.com/settings/api-keys) and save it locally in `backend/.env.local`:
+
+```dotenv
+NVIDIA_API_KEY=your_replacement_key
+```
+
+For Compose, set the same value in the private project-root `.env.local` and run `docker compose --env-file .env.local up --build`. Use a trial account and confirm you have remaining free allowance before starting. Open **Models** to see **NVIDIA Build**, then select **Mistral Large 4** in a verified experiment's **Run evaluation** panel. The panel shows the planned number of requests. The backend uses one request per attempted task and stops on provider errors without retries or paid fallback. The model receives the clean image and question, and the app saves the returned answer and grades it against the reference. Controlled network runs use the same one-word Yes/No instruction as the hosted study.

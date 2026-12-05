@@ -1,0 +1,120 @@
+{
+  "reviewer": "Codex (AI visual audit)",
+  "date": "2026-12-04",
+  "scope": "Clean PNGs from the frozen hosted controlled benchmark. Prior knowledge of the benchmark design and aggregate results. Shuffled cards carried no set or variant labels. Individual answers and observations were recorded before joining to the key. This is separate from a human review and from hosted model scores.",
+  "notation": "A = Computer A, B = Server B, numbers = router labels. > connects consecutive devices along a visible active route.",
+  "reads": [
+    {
+      "card": 1,
+      "imageSha256": "97e584e70c9f929f4217a9c7e29565502108c8ebce52d1df74c7067fc12d8b14",
+      "answer": "Yes",
+      "observation": "A > 5 > 6 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 2,
+      "imageSha256": "357cb9d5ab56ad31430dcfd627b0d72c0ad12730c158ac1f73638774c80b6b30",
+      "answer": "Yes",
+      "observation": "A > 8 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 3,
+      "imageSha256": "0814f4589c4fab68e7e6aa6a4cd1b732128f58a45d6294b0adbe2ace370022ca",
+      "answer": "No",
+      "observation": "B has a single incident link to Router 6 and it is marked inactive.",
+      "readabilityFlag": null
+    },
+    {
+      "card": 4,
+      "imageSha256": "26b2d20995a1e0e7c30b093eff61fdde95a9e2d13aa16c91e40bb02216ba7044",
+      "answer": "No",
+      "observation": "The only link out of A, to Router 2, is inactive.",
+      "readabilityFlag": null
+    },
+    {
+      "card": 5,
+      "imageSha256": "3e680daa50279871fea66797d26007aef998ebe9fff53e0de18c7a0a8899ddeb",
+      "answer": "No",
+      "observation": "B connects to Router 6. The only link from that pair to the rest of the network, 6 to 5, has failed.",
+      "readabilityFlag": null
+    },
+    {
+      "card": 6,
+      "imageSha256": "fd8f05e8764e28f34e017861de09b19683d033411d1d6fb8722ad0fc563d20ec",
+      "answer": "Yes",
+      "observation": "A > 2 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 7,
+      "imageSha256": "0c444f00b41e163392b29e81a783fca28ffd01c15e90470d0ed1a530584521d5",
+      "answer": "No",
+      "observation": "B has only a dashed link to Router 8.",
+      "readabilityFlag": null
+    },
+    {
+      "card": 8,
+      "imageSha256": "75bb895dbd5e66f838765c1b71549d8d247fc5d5410eb0728479f4b2ce6e12f4",
+      "answer": "Yes",
+      "observation": "A > 4 > 5 > 8 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 9,
+      "imageSha256": "0aa8c916c59fea629e112250f0f15044a7e6fc9fcb254a9d6ec2ce1284b45261",
+      "answer": "Yes",
+      "observation": "A > 8 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 10,
+      "imageSha256": "1b0c5df6dee898f3a96e1c7581f866da6c77d3adff10af1653afcb42772a206f",
+      "answer": "Yes",
+      "observation": "A > 1 > 2 > 5 > 6 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 11,
+      "imageSha256": "be3f3040eb1dbf97745e75f34bbeca7983916d7e74fea07e749ee0fa1cc54909",
+      "answer": "Yes",
+      "observation": "A > 5 > 6 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 12,
+      "imageSha256": "b9c7bb87db534d3ee2ba95493a3dbe568a2279bca782bb00eca83fa71470c62c",
+      "answer": "Yes",
+      "observation": "A > 2 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 13,
+      "imageSha256": "72463b6a01c282d2d2abae8ddbfa3fb47fff90f8f69aa4a9c3702d3f47c6e89c",
+      "answer": "Yes",
+      "observation": "A > 2 > 5 > 6 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 14,
+      "imageSha256": "6cf65a8b1071b9d3a8f3e9584ba334097bb219311abae6613fc9f1a0ef586f9c",
+      "answer": "Yes",
+      "observation": "A > 7 > 8 > 9 > 6 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 15,
+      "imageSha256": "5bc6fc7d299fef5cefd0607dce1470024de7fa932a6fbc62545d21f8642fade2",
+      "answer": "Yes",
+      "observation": "A > 5 > 6 > B",
+      "readabilityFlag": null
+    },
+    {
+      "card": 16,
+      "imageSha256": "fcd0bf767bd5a6c7bf2d073f56957b4a0464106d4f838cf7a217addf10c4795c",
+      "answer": "Yes",
+      "observation": "A > 5 > 6 > B",
+      "readabilityFlag": null
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "configuration": {
+    "name": "Frozen Network Comparison",
+    "family": "network-diagrams",
+    "questionType": "reachability",
+    "difficulty": "medium",
+    "taskCount": 4,
+    "seed": "innodata-demo-v1",
+    "notes": "",
+    "mode": "network-comparison"
+  },
+  "fingerprint": {
+    "generatorVersion": "network-comparison-v1",
+    "tasks": [
+      {
+        "setIndex": 0,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "89fe4d67db5bd4f363c495a87d011fc1db942c09e6bce458e546bb801f3489ba"
+      },
+      {
+        "setIndex": 0,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "f52f4696b819349fbcc2788936ea472b3283aafe63d650593cf658e624e123c8"
+      },
+      {
+        "setIndex": 0,
+        "variant": "link-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "eb067810bda90203ba606f4236b2226c09f305603f142b6057b201ad4c6c415c"
+      },
+      {
+        "setIndex": 1,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "8b314b4f19bb5bd1df343c24f6766252554f9c8b118e9892c6e2b2e78ebe3e6f"
+      },
+      {
+        "setIndex": 1,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "074fbda15df711daa0044e90b26b1cc26d1461906938aca893c98087ed6e2063"
+      },
+      {
+        "setIndex": 1,
+        "variant": "link-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "98721dbb303a130c53e5e232bb08551048d710d141edd1d428943bd7b18ebdb3"
+      },
+      {
+        "setIndex": 2,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "5a4d2e732df512ab4fe5a817aec8ea67aa9fb890c60fd89399caad446debfb33"
+      },
+      {
+        "setIndex": 2,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "169007bffdc1ec3739c2e135435ef0d82948d0cc93c103f54525f376d80e219f"
+      },
+      {
+        "setIndex": 2,
+        "variant": "link-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "975f866114f29a1d563996887d01bdfb02dd0dc370ace30a6adc6da3c4322278"
+      },
+      {
+        "setIndex": 3,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "2480fd71ce15241e4ebece574259200313c412b6079d2e208a7d628f8af05572"
+      },
+      {
+        "setIndex": 3,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "09864b30eac0a34a4924dd55f29a032b17843a04b0b38ed1a8090ab0f7bd7c10"
+      },
+      {
+        "setIndex": 3,
+        "variant": "link-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "6165e879b0d1985d6d7d142f741fadcb359a1387405838ec87e238a50b425c14"
+      }
+    ]
+  }
+}

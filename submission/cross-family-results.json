@@ -1,0 +1,835 @@
+{
+  "study": "cross-family-v1",
+  "manifestFingerprint": "89ce9607ce63fd52606eee4b8c246f20edca607dc991b9a3d28a4da7af5eb735",
+  "tasksPerCombination": 4,
+  "gradeMismatches": 0,
+  "rows": [
+    {
+      "family": "access-plans",
+      "questionType": "access-route",
+      "skill": "Trace connections",
+      "experimentId": "0e2ba119dec34948a274b48579497ab7",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "8e81450917694870bf986ff770d3e3fe"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "7bc998826f58439aa3a6507d99ac8058"
+        },
+        "qwen/qwen3.8-27b": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "3505c0d871ca44d29a3de13391f4a428"
+        }
+      }
+    },
+    {
+      "family": "air-stations",
+      "questionType": "air-highest",
+      "skill": "Map reading",
+      "experimentId": "fef2ec6e57574438b586e425556c5f1e",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "efd10b9263674c0fb4adbd3c160b43e6"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "98565463d2c04332ab4fbaffc7425a03"
+        }
+      }
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-comparison",
+      "skill": "Read charts",
+      "experimentId": "76baee112a334b67812f1ec62ac064a6",
+      "tasks": 4,
+      "majorityBaseline": 3,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "26c8f2b7fd044faba3cc06e3e43e55a5"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "f954e8a794b944e59522a7cf0fdc6a94"
+        }
+      }
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-difference",
+      "skill": "Read charts",
+      "experimentId": "138fda39312141a99b3cfbfbfb7b6076",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "287ade1c672c41b2a3f89f47ca3a2c87"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 1,
+          "unscorable": 3,
+          "error": 0,
+          "attempted": 4,
+          "runId": "dfed48598cfd468386d261017b2d8df1"
+        }
+      }
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "pie-share",
+      "skill": "Read charts",
+      "experimentId": "2f54914d90b94eeb929a7f079982b306",
+      "tasks": 4,
+      "majorityBaseline": 3,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "9c03f19c83b34fb791fcd8063dac9a9c"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "86743e295641430a8c99b90c73b0626e"
+        }
+      }
+    },
+    {
+      "family": "chest-phantoms",
+      "questionType": "phantom-region",
+      "skill": "Spatial reasoning",
+      "experimentId": "9f722f306aef4caf8715f0e40c667cea",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "a97a240ba29b4bfba71213998ac6bde3"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "01c277bf79da4ed4aa25ce7d2a42d186"
+        }
+      }
+    },
+    {
+      "family": "cold-chain",
+      "questionType": "cold-duration",
+      "skill": "Read charts",
+      "experimentId": "940ad378fe59400f886e5ad484f74b3f",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "55e1b25e17d84efca1c3c6f0c522b2d9"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "688f463bfe204e2289f1a0b0d0d4de2f"
+        }
+      }
+    },
+    {
+      "family": "earthquakes",
+      "questionType": "quake-window",
+      "skill": "Read charts",
+      "experimentId": "c42707fbb7304cb798e7091d88772107",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "890840a46c8045fbac5e70075b038dd0"
+        }
+      }
+    },
+    {
+      "family": "ecg-strips",
+      "questionType": "ecg-count",
+      "skill": "Read charts",
+      "experimentId": "3dafeab8c18f403aa5b99e8edfede165",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "b9e40426b86742a7afba2a49dd56a95f"
+        }
+      }
+    },
+    {
+      "family": "electricity",
+      "questionType": "first-overload",
+      "skill": "Read charts",
+      "experimentId": "1ad1fdbeb939490c8912a2ef3ed028bf",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "e3289711e6694986880cc2fb299e9eb5"
+        }
+      }
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "trend",
+      "skill": "Read charts",
+      "experimentId": "1a9651248e9d4e488ef40c0ec71dac63",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "9f7036d7074b4b0ab89568c8c6753dfa"
+        }
+      }
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "threshold",
+      "skill": "Read charts",
+      "experimentId": "6b1700a0372941e4af3476d880f200aa",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 0,
+          "graded": 0,
+          "unscorable": 4,
+          "error": 0,
+          "attempted": 4,
+          "runId": "5df91546337644eca61ae4b628c31cb2"
+        }
+      }
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "comparison",
+      "skill": "Read charts",
+      "experimentId": "fa90edbd6713499c85718586a27823f4",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "41aa787aef034b9e950e742dc8b6bd98"
+        }
+      }
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "candlestick",
+      "skill": "Read charts",
+      "experimentId": "9d0a2e4320144142a285451a13f04e5b",
+      "tasks": 4,
+      "majorityBaseline": 3,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "6846bd7404874eb0b14461e19b851b6e"
+        }
+      }
+    },
+    {
+      "family": "flood-maps",
+      "questionType": "flood-road",
+      "skill": "Map reading",
+      "experimentId": "9ff23d0a83014d9d98f5b72a354532ec",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "c04f5744a0574c36a74e7ea56d2ff6ff"
+        }
+      }
+    },
+    {
+      "family": "flowcharts",
+      "questionType": "decision-trace",
+      "skill": "Trace connections",
+      "experimentId": "beb6306b5c73494a8e7845f87e65d6c8",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "1c35e2597e7a40b1987e99d3a5bf9a60"
+        }
+      }
+    },
+    {
+      "family": "flowcharts",
+      "questionType": "branch-count",
+      "skill": "Trace connections",
+      "experimentId": "d6adff4cc566485c98eef1b3a4afadce",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 0,
+          "graded": 1,
+          "unscorable": 3,
+          "error": 0,
+          "attempted": 4,
+          "runId": "f0f76bb6a2f045a0b29fd99211abbd3c"
+        }
+      }
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "skill": "Spatial reasoning",
+      "experimentId": "2f6570098e594c95a50f3bcce2793704",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "a27cab6d3a1144a88d4cd6c737f5a468"
+        }
+      }
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-area",
+      "skill": "Spatial reasoning",
+      "experimentId": "c65d87c46a314d0abb11114447ebd05b",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 0,
+          "graded": 0,
+          "unscorable": 4,
+          "error": 0,
+          "attempted": 4,
+          "runId": "16f09c0722114db79235f0e3504bc61b"
+        }
+      }
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-symmetry",
+      "skill": "Spatial reasoning",
+      "experimentId": "dee2aad75c8745abbe013d2d6210c1ea",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "352b809d92f4475292ce2e060f0d8505"
+        }
+      }
+    },
+    {
+      "family": "inspection",
+      "questionType": "missing-part",
+      "skill": "Spatial reasoning",
+      "experimentId": "a8a6a9c8d27649408bc50fe8308b9aff",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "d9bc235458e24f049f8eb20b312e417d"
+        }
+      }
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "skill": "Read tables and documents",
+      "experimentId": "27de1df936f340098eb561fd766190ba",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "6191f31d2ddd4b378dd9d93185b51915"
+        }
+      }
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "skill": "Trace connections",
+      "experimentId": "7d7bab0f184a49b7be0b60ee3d8d45aa",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "93688474860f4a4cad3a1a47b1fd0772"
+        }
+      }
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "failover-route",
+      "skill": "Trace connections",
+      "experimentId": "15f2d57924394dff973f7aec02b2023e",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "1030d9acde8640159c57b82ea6a7bea0"
+        }
+      }
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "disconnecting-link",
+      "skill": "Trace connections",
+      "experimentId": "74c86b22f11c4035ab95222fb1a91331",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "253d6f672a254126a7c6153f369a0264"
+        }
+      }
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "shortest-route",
+      "skill": "Trace connections",
+      "experimentId": "d6cb7e0cf2f046d0aae4849f56489cba",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 0,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "01a42aa0bd27417ea96078e5c46530f4"
+        }
+      }
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "minimum-cut",
+      "skill": "Trace connections",
+      "experimentId": "ec9fda889b9d4718958334a76f5cde3a",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "84f9485fc4bc483687a3265bb4881a23"
+        }
+      }
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "skill": "Spatial reasoning",
+      "experimentId": "4f45c8c218f74e1690dbff592fb7e79d",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "5195536917df461393b80911c21edc88"
+        }
+      }
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "occlusion",
+      "skill": "Spatial reasoning",
+      "experimentId": "50e6dd26cac2496f8803725ef996e649",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "73c9b7df22ba453185a38de9d412f2b0"
+        }
+      }
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "relative-position",
+      "skill": "Spatial reasoning",
+      "experimentId": "069c534992544e5bb7e6d0222764d1cb",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "0f00f058a03546be9210a3774911b04f"
+        }
+      }
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "skill": "Read charts",
+      "experimentId": "b015a2baeb3744c7882fef4dc139505d",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "fc0d8907f8b84450add8db459c87d53c"
+        }
+      }
+    },
+    {
+      "family": "solar-thermal",
+      "questionType": "hottest-panel",
+      "skill": "Spatial reasoning",
+      "experimentId": "2f552970e694423da1b36214d21a78fb",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "3a9fc48d72b749368f1247a81e282f1d"
+        }
+      }
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "skill": "Read tables and documents",
+      "experimentId": "088eb21b086246c98786f8e5f52b2e06",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 2,
+          "unscorable": 2,
+          "error": 0,
+          "attempted": 4,
+          "runId": "09afdaea283643b4a79ebac47c5a87fe"
+        }
+      }
+    },
+    {
+      "family": "table-grids",
+      "questionType": "row-aggregate",
+      "skill": "Read tables and documents",
+      "experimentId": "8d7caa42a7a9423bb10d0e5f0d509756",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ae8bdcb7b15d4cdb91781b456aeacf91"
+        }
+      }
+    },
+    {
+      "family": "table-grids",
+      "questionType": "schedule-free",
+      "skill": "Read tables and documents",
+      "experimentId": "7bf484dee4804d2caaa4d8d506be05ee",
+      "tasks": 4,
+      "majorityBaseline": 4,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "f4790c8af6834b3f9a63d4449bb09887"
+        }
+      }
+    },
+    {
+      "family": "water-reports",
+      "questionType": "water-limit",
+      "skill": "Read tables and documents",
+      "experimentId": "b492bcdfeb6e469c941d0503234f0a71",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ed51cd5c193f4fc1bac45fdc1d01f2ec"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "mistralai/mistral-large-4-1t-a52b": {
+      "correct": 28,
+      "graded": 28,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 28
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "correct": 87,
+      "graded": 123,
+      "unscorable": 21,
+      "error": 0,
+      "attempted": 144
+    },
+    "qwen/qwen3.8-27b": {
+      "correct": 2,
+      "graded": 4,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 4
+    }
+  },
+  "skills": [
+    {
+      "skill": "Map reading",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "correct": 4,
+      "graded": 4,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 4
+    },
+    {
+      "skill": "Map reading",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 8,
+      "graded": 8,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 8
+    },
+    {
+      "skill": "Read charts",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "correct": 16,
+      "graded": 16,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 16
+    },
+    {
+      "skill": "Read charts",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 34,
+      "graded": 38,
+      "unscorable": 10,
+      "error": 0,
+      "attempted": 48
+    },
+    {
+      "skill": "Read tables and documents",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 16,
+      "graded": 18,
+      "unscorable": 2,
+      "error": 0,
+      "attempted": 20
+    },
+    {
+      "skill": "Spatial reasoning",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "correct": 4,
+      "graded": 4,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 4
+    },
+    {
+      "skill": "Spatial reasoning",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 15,
+      "graded": 31,
+      "unscorable": 5,
+      "error": 0,
+      "attempted": 36
+    },
+    {
+      "skill": "Trace connections",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "correct": 4,
+      "graded": 4,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 4
+    },
+    {
+      "skill": "Trace connections",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 14,
+      "graded": 28,
+      "unscorable": 4,
+      "error": 0,
+      "attempted": 32
+    },
+    {
+      "skill": "Trace connections",
+      "model": "qwen/qwen3.8-27b",
+      "correct": 2,
+      "graded": 4,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 4
+    }
+  ]
+}

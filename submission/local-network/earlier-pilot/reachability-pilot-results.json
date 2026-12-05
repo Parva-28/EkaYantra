@@ -1,0 +1,2668 @@
+{
+  "experiment": {
+    "name": "Network milestone acceptance",
+    "family": "network-diagrams",
+    "questionType": "reachability",
+    "difficulty": "medium",
+    "taskCount": 10,
+    "seed": "milestone-1129",
+    "notes": "",
+    "id": "ed03e8677bd74beaa97d424e461fe8c8",
+    "requestedTaskCount": 10,
+    "origin": "generated",
+    "verificationStatus": "verified",
+    "evaluationStatus": "evaluated",
+    "createdAt": "2026-11-29T14:27:17.578558+00:00",
+    "taskIds": [
+      "b15c9163dc13411e87a810a746105046",
+      "031e510d04324d3e992633d16e37eafe",
+      "14901b9ce7024ebb9bb0d0e9cf52f8a2",
+      "c06e79c3018246bd96fe4d66a9fa2e09",
+      "fa7628c30b5341a0bd2fee3a707022c1",
+      "998b7fde05d44e909faf30af42942edb",
+      "c3263063f34e4d06ac8a74b4505472e0",
+      "540d51f3e36a4e529703ccaba28c56be",
+      "768c94a9a3f14c0eae7aab829275128b",
+      "2f93f2c5c43f4095af1cc50c82bb390c"
+    ],
+    "generatorVersion": "reachability-grid-v1",
+    "configuration": {
+      "name": "Network milestone acceptance",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "taskCount": 10,
+      "seed": "milestone-1129",
+      "notes": ""
+    }
+  },
+  "tasks": [
+    {
+      "id": "b15c9163dc13411e87a810a746105046",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 1",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 0,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "No",
+      "answer": false,
+      "explanation": "The independent BFS reaches only: Router 1, Router 4, Computer A. Server B is outside this component; no active route exists.",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-3",
+            "status": "active",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "active",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "failed",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "active",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "failed",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "failed",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "active",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Router 4",
+            "role": "router",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Router 6",
+            "role": "router",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n6",
+        "target": "n8",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": false,
+          "path": [],
+          "answerText": "No"
+        },
+        "bfs": {
+          "reachable": false,
+          "visited": [
+            "n0",
+            "n3",
+            "n6"
+          ],
+          "answerText": "No"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "No",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "No",
+        "graphSha256": "5de415663953f35755358170973d73c6e14d5608434098b66abe39794d04a1d5",
+        "specSha256": "5de415663953f35755358170973d73c6e14d5608434098b66abe39794d04a1d5",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 9
+      },
+      "questionImage": "/api/tasks/b15c9163dc13411e87a810a746105046/image",
+      "explanationImage": "/api/tasks/b15c9163dc13411e87a810a746105046/explanation",
+      "modelInputImage": "/api/tasks/b15c9163dc13411e87a810a746105046/image",
+      "imageSha256": "c8f3e240f905151e8b7be1f8e485c94005b67b220131d98cb50b38a1c1ff8676"
+    },
+    {
+      "id": "031e510d04324d3e992633d16e37eafe",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 2",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 1,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "Yes",
+      "answer": true,
+      "explanation": "Active route: Computer A → Router 5 → Server B",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "failed",
+            "to": "n1"
+          },
+          {
+            "from": "n0",
+            "id": "e0-3",
+            "status": "active",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "failed",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "active",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "failed",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Router 7",
+            "role": "router",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Router 9",
+            "role": "router",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n3",
+        "target": "n5",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": true,
+          "path": [
+            "n3",
+            "n4",
+            "n5"
+          ],
+          "answerText": "Yes"
+        },
+        "bfs": {
+          "reachable": true,
+          "visited": [
+            "n0",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7",
+            "n8"
+          ],
+          "answerText": "Yes"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "Yes",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "Yes",
+        "graphSha256": "4309c5975db603eb90ae4ed47d4f2f29b388c9bb999739cedc79e54ece5d8ab5",
+        "specSha256": "4309c5975db603eb90ae4ed47d4f2f29b388c9bb999739cedc79e54ece5d8ab5",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 11
+      },
+      "questionImage": "/api/tasks/031e510d04324d3e992633d16e37eafe/image",
+      "explanationImage": "/api/tasks/031e510d04324d3e992633d16e37eafe/explanation",
+      "modelInputImage": "/api/tasks/031e510d04324d3e992633d16e37eafe/image",
+      "imageSha256": "68a2062dbca1241369953d00a41fa80051c6fdb0b492f7c5b583b00c2b6fa367"
+    },
+    {
+      "id": "14901b9ce7024ebb9bb0d0e9cf52f8a2",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 3",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 2,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "No",
+      "answer": false,
+      "explanation": "The independent BFS reaches only: Router 1, Router 2, Router 4, Router 5, Computer A, Router 8. Server B is outside this component; no active route exists.",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "active",
+            "to": "n1"
+          },
+          {
+            "from": "n0",
+            "id": "e0-3",
+            "status": "active",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "failed",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "failed",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "failed",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Router 4",
+            "role": "router",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Router 9",
+            "role": "router",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n6",
+        "target": "n5",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": false,
+          "path": [],
+          "answerText": "No"
+        },
+        "bfs": {
+          "reachable": false,
+          "visited": [
+            "n0",
+            "n1",
+            "n3",
+            "n4",
+            "n6",
+            "n7"
+          ],
+          "answerText": "No"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "No",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "No",
+        "graphSha256": "586c46d3308cc8741cfaeed62a7fa4976c352aa8f7b207c4600fda5ae5d5b727",
+        "specSha256": "586c46d3308cc8741cfaeed62a7fa4976c352aa8f7b207c4600fda5ae5d5b727",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 11
+      },
+      "questionImage": "/api/tasks/14901b9ce7024ebb9bb0d0e9cf52f8a2/image",
+      "explanationImage": "/api/tasks/14901b9ce7024ebb9bb0d0e9cf52f8a2/explanation",
+      "modelInputImage": "/api/tasks/14901b9ce7024ebb9bb0d0e9cf52f8a2/image",
+      "imageSha256": "7a5409b185ad8e599663878dd3576bcac3de24e77d3936d66a1e41c5fd7c9d9b"
+    },
+    {
+      "id": "c06e79c3018246bd96fe4d66a9fa2e09",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 4",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 3,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "Yes",
+      "answer": true,
+      "explanation": "Active route: Computer A → Router 5 → Router 2 → Server B",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "failed",
+            "to": "n1"
+          },
+          {
+            "from": "n0",
+            "id": "e0-3",
+            "status": "active",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "active",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "active",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "failed",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Router 6",
+            "role": "router",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Router 7",
+            "role": "router",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Router 9",
+            "role": "router",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n3",
+        "target": "n2",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": true,
+          "path": [
+            "n3",
+            "n4",
+            "n1",
+            "n2"
+          ],
+          "answerText": "Yes"
+        },
+        "bfs": {
+          "reachable": true,
+          "visited": [
+            "n0",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7",
+            "n8"
+          ],
+          "answerText": "Yes"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "Yes",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "Yes",
+        "graphSha256": "da00c7f31e3586c8b153a865da28757050ac3801dbc17af00ff892ca7ca88e3b",
+        "specSha256": "da00c7f31e3586c8b153a865da28757050ac3801dbc17af00ff892ca7ca88e3b",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 12
+      },
+      "questionImage": "/api/tasks/c06e79c3018246bd96fe4d66a9fa2e09/image",
+      "explanationImage": "/api/tasks/c06e79c3018246bd96fe4d66a9fa2e09/explanation",
+      "modelInputImage": "/api/tasks/c06e79c3018246bd96fe4d66a9fa2e09/image",
+      "imageSha256": "e6db34ab31da79f8c6209d4f206050f09674b098930a7e0d856b78dd0f791769"
+    },
+    {
+      "id": "fa7628c30b5341a0bd2fee3a707022c1",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 5",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 4,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "No",
+      "answer": false,
+      "explanation": "The independent BFS reaches only: Router 1, Computer A, Router 7. Server B is outside this component; no active route exists.",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "failed",
+            "to": "n1"
+          },
+          {
+            "from": "n0",
+            "id": "e0-3",
+            "status": "active",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "active",
+            "to": "n2"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "failed",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "active",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "failed",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "failed",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "failed",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "active",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Router 6",
+            "role": "router",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Router 7",
+            "role": "router",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n3",
+        "target": "n8",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": false,
+          "path": [],
+          "answerText": "No"
+        },
+        "bfs": {
+          "reachable": false,
+          "visited": [
+            "n0",
+            "n3",
+            "n6"
+          ],
+          "answerText": "No"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "No",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "No",
+        "graphSha256": "47b90e3c67bbc5055419e3df74e9d7a76f47dba0f62869879759df6550fb3069",
+        "specSha256": "47b90e3c67bbc5055419e3df74e9d7a76f47dba0f62869879759df6550fb3069",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 11
+      },
+      "questionImage": "/api/tasks/fa7628c30b5341a0bd2fee3a707022c1/image",
+      "explanationImage": "/api/tasks/fa7628c30b5341a0bd2fee3a707022c1/explanation",
+      "modelInputImage": "/api/tasks/fa7628c30b5341a0bd2fee3a707022c1/image",
+      "imageSha256": "cdb9d8ce1b9c91f121965e1be458dccf456ad57d7649fb98a8f6059d0220f952"
+    },
+    {
+      "id": "998b7fde05d44e909faf30af42942edb",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 6",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 5,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "Yes",
+      "answer": true,
+      "explanation": "Active route: Computer A → Router 8 → Router 5 → Router 2 → Server B",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "active",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "active",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "failed",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "active",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "active",
+            "to": "n7"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Router 4",
+            "role": "router",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Router 6",
+            "role": "router",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Router 9",
+            "role": "router",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n6",
+        "target": "n2",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": true,
+          "path": [
+            "n6",
+            "n7",
+            "n4",
+            "n1",
+            "n2"
+          ],
+          "answerText": "Yes"
+        },
+        "bfs": {
+          "reachable": true,
+          "visited": [
+            "n0",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7",
+            "n8"
+          ],
+          "answerText": "Yes"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "Yes",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "Yes",
+        "graphSha256": "ade74daccad83db2f51f8908a2eda46ba25e0fbd79bf0908c6d5a248aa2ad37b",
+        "specSha256": "ade74daccad83db2f51f8908a2eda46ba25e0fbd79bf0908c6d5a248aa2ad37b",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 10
+      },
+      "questionImage": "/api/tasks/998b7fde05d44e909faf30af42942edb/image",
+      "explanationImage": "/api/tasks/998b7fde05d44e909faf30af42942edb/explanation",
+      "modelInputImage": "/api/tasks/998b7fde05d44e909faf30af42942edb/image",
+      "imageSha256": "12f97064cd58502237250c04fffacb8671bc648b22afa10a39b7977efbf4c237"
+    },
+    {
+      "id": "c3263063f34e4d06ac8a74b4505472e0",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 7",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 6,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "No",
+      "answer": false,
+      "explanation": "The independent BFS reaches only: Router 2, Computer A, Router 5. Server B is outside this component; no active route exists.",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "failed",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "failed",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "failed",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "failed",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "failed",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "failed",
+            "to": "n7"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Router 7",
+            "role": "router",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Router 9",
+            "role": "router",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n3",
+        "target": "n5",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": false,
+          "path": [],
+          "answerText": "No"
+        },
+        "bfs": {
+          "reachable": false,
+          "visited": [
+            "n1",
+            "n3",
+            "n4"
+          ],
+          "answerText": "No"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "No",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "No",
+        "graphSha256": "865ee386b439a418d2111704300213a3b9af736fd0fe99818c069a3da0bf99ec",
+        "specSha256": "865ee386b439a418d2111704300213a3b9af736fd0fe99818c069a3da0bf99ec",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 10
+      },
+      "questionImage": "/api/tasks/c3263063f34e4d06ac8a74b4505472e0/image",
+      "explanationImage": "/api/tasks/c3263063f34e4d06ac8a74b4505472e0/explanation",
+      "modelInputImage": "/api/tasks/c3263063f34e4d06ac8a74b4505472e0/image",
+      "imageSha256": "2ed9d3048fb2b10caa587393e204797cb1b5633e7ff7a8f175484ec7a35e5a69"
+    },
+    {
+      "id": "540d51f3e36a4e529703ccaba28c56be",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 8",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 7,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "Yes",
+      "answer": true,
+      "explanation": "Active route: Computer A → Router 4 → Router 5 → Server B",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "failed",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "active",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "failed",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "failed",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "active",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "failed",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Router 4",
+            "role": "router",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Router 9",
+            "role": "router",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n6",
+        "target": "n5",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": true,
+          "path": [
+            "n6",
+            "n3",
+            "n4",
+            "n5"
+          ],
+          "answerText": "Yes"
+        },
+        "bfs": {
+          "reachable": true,
+          "visited": [
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7"
+          ],
+          "answerText": "Yes"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "Yes",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "Yes",
+        "graphSha256": "bc0cd7814211cebcc51b34fd932914b2e97918f39169fa2407ea5d358d66e5e1",
+        "specSha256": "bc0cd7814211cebcc51b34fd932914b2e97918f39169fa2407ea5d358d66e5e1",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 9
+      },
+      "questionImage": "/api/tasks/540d51f3e36a4e529703ccaba28c56be/image",
+      "explanationImage": "/api/tasks/540d51f3e36a4e529703ccaba28c56be/explanation",
+      "modelInputImage": "/api/tasks/540d51f3e36a4e529703ccaba28c56be/image",
+      "imageSha256": "d94dff8e696b7cfafab68c5d5760fcbc79bf85ff8f9db0c8034f8486ceb50d50"
+    },
+    {
+      "id": "768c94a9a3f14c0eae7aab829275128b",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 9",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 8,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "No",
+      "answer": false,
+      "explanation": "The independent BFS reaches only: Router 1, Router 2, Router 4, Router 5, Computer A, Router 8. Server B is outside this component; no active route exists.",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "active",
+            "to": "n1"
+          },
+          {
+            "from": "n0",
+            "id": "e0-3",
+            "status": "active",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "failed",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "failed",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "failed",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n6",
+            "id": "e6-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "failed",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Router 4",
+            "role": "router",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Router 6",
+            "role": "router",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n6",
+        "target": "n8",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": false,
+          "path": [],
+          "answerText": "No"
+        },
+        "bfs": {
+          "reachable": false,
+          "visited": [
+            "n0",
+            "n1",
+            "n3",
+            "n4",
+            "n6",
+            "n7"
+          ],
+          "answerText": "No"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "No",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "No",
+        "graphSha256": "02c64923902976196a75134e0aa1660fcef76419f2d90c8c50e29b20fa95302e",
+        "specSha256": "02c64923902976196a75134e0aa1660fcef76419f2d90c8c50e29b20fa95302e",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 11
+      },
+      "questionImage": "/api/tasks/768c94a9a3f14c0eae7aab829275128b/image",
+      "explanationImage": "/api/tasks/768c94a9a3f14c0eae7aab829275128b/explanation",
+      "modelInputImage": "/api/tasks/768c94a9a3f14c0eae7aab829275128b/image",
+      "imageSha256": "abfebdffe3137172fd7ab39af1d7abff2ed7fb7e8f37af13e1e32642da2f4977"
+    },
+    {
+      "id": "2f93f2c5c43f4095af1cc50c82bb390c",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "title": "Generated network 10",
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "seed": "milestone-1129",
+      "taskIndex": 9,
+      "generatorVersion": "reachability-grid-v1",
+      "configuration": {
+        "name": "Network milestone acceptance",
+        "family": "network-diagrams",
+        "questionType": "reachability",
+        "difficulty": "medium",
+        "taskCount": 10,
+        "seed": "milestone-1129",
+        "notes": ""
+      },
+      "verificationStatus": "verified",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "assumptions": "Simplified undirected network: active connections allow travel in both directions. Dashed inactive connections cannot be used. All devices forward traffic equally; ignore routing rules, permissions, capacity, and latency. Only drawn connections exist.",
+      "referenceAnswer": "Yes",
+      "answer": true,
+      "explanation": "Active route: Computer A → Router 5 → Router 6 → Server B",
+      "diagram": {
+        "edges": [
+          {
+            "from": "n0",
+            "id": "e0-1",
+            "status": "active",
+            "to": "n1"
+          },
+          {
+            "from": "n0",
+            "id": "e0-3",
+            "status": "active",
+            "to": "n3"
+          },
+          {
+            "from": "n1",
+            "id": "e1-2",
+            "status": "active",
+            "to": "n2"
+          },
+          {
+            "from": "n1",
+            "id": "e1-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n2",
+            "id": "e2-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n3",
+            "id": "e3-4",
+            "status": "active",
+            "to": "n4"
+          },
+          {
+            "from": "n3",
+            "id": "e3-6",
+            "status": "active",
+            "to": "n6"
+          },
+          {
+            "from": "n4",
+            "id": "e4-5",
+            "status": "active",
+            "to": "n5"
+          },
+          {
+            "from": "n4",
+            "id": "e4-7",
+            "status": "active",
+            "to": "n7"
+          },
+          {
+            "from": "n5",
+            "id": "e5-8",
+            "status": "active",
+            "to": "n8"
+          },
+          {
+            "from": "n7",
+            "id": "e7-8",
+            "status": "active",
+            "to": "n8"
+          }
+        ],
+        "family": "network-diagrams",
+        "height": 700,
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Router 1",
+            "role": "router",
+            "x": 140,
+            "y": 190
+          },
+          {
+            "id": "n1",
+            "label": "Router 2",
+            "role": "router",
+            "x": 390,
+            "y": 190
+          },
+          {
+            "id": "n2",
+            "label": "Router 3",
+            "role": "router",
+            "x": 640,
+            "y": 190
+          },
+          {
+            "id": "n3",
+            "label": "Computer A",
+            "role": "workstation",
+            "x": 140,
+            "y": 360
+          },
+          {
+            "id": "n4",
+            "label": "Router 5",
+            "role": "router",
+            "x": 390,
+            "y": 360
+          },
+          {
+            "id": "n5",
+            "label": "Router 6",
+            "role": "router",
+            "x": 640,
+            "y": 360
+          },
+          {
+            "id": "n6",
+            "label": "Router 7",
+            "role": "router",
+            "x": 140,
+            "y": 530
+          },
+          {
+            "id": "n7",
+            "label": "Router 8",
+            "role": "router",
+            "x": 390,
+            "y": 530
+          },
+          {
+            "id": "n8",
+            "label": "Server B",
+            "role": "server",
+            "x": 640,
+            "y": 530
+          }
+        ],
+        "questionType": "reachability",
+        "source": "n3",
+        "target": "n8",
+        "width": 780
+      },
+      "answerVerification": {
+        "networkx": {
+          "reachable": true,
+          "path": [
+            "n3",
+            "n4",
+            "n5",
+            "n8"
+          ],
+          "answerText": "Yes"
+        },
+        "bfs": {
+          "reachable": true,
+          "visited": [
+            "n0",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7",
+            "n8"
+          ],
+          "answerText": "Yes"
+        },
+        "agreed": true,
+        "primaryLabel": "NetworkX solver",
+        "primaryAnswer": "Yes",
+        "independentLabel": "Independent BFS / Dijkstra checker",
+        "independentAnswer": "Yes",
+        "graphSha256": "a51638a7e941ea2ccfa372fd8b2e5e2c528326fb2d7d45d581f7121d771a5064",
+        "specSha256": "a51638a7e941ea2ccfa372fd8b2e5e2c528326fb2d7d45d581f7121d771a5064",
+        "checkerVersion": "bfs-v1"
+      },
+      "layoutValidation": {
+        "passed": true,
+        "errors": [],
+        "checkerVersion": "orthogonal-layout-v1",
+        "constraints": [
+          "adjacent orthogonal edges",
+          "no crossings",
+          "node and label clearance",
+          "labels fit boxes",
+          "diagram bounds"
+        ],
+        "nodeCount": 9,
+        "edgeCount": 11
+      },
+      "questionImage": "/api/tasks/2f93f2c5c43f4095af1cc50c82bb390c/image",
+      "explanationImage": "/api/tasks/2f93f2c5c43f4095af1cc50c82bb390c/explanation",
+      "modelInputImage": "/api/tasks/2f93f2c5c43f4095af1cc50c82bb390c/image",
+      "imageSha256": "af730d65da100494f1068587b6f996f56af71de84d64f7186151c65edeef757f"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "ae7e133bdbc3405a85b045fa8156d0a6",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "model": "google/gemini-2.5-flash-lite",
+      "provider": "OpenRouter",
+      "providerApi": "responses",
+      "scoringVersion": "answer-v1",
+      "createdAt": "2026-11-29T15:46:49.489254+00:00",
+      "taskCount": 10,
+      "results": [
+        {
+          "taskId": "b15c9163dc13411e87a810a746105046",
+          "expectedAnswer": "No",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967210-AAExkFQOlJHjxox9hBEC",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "incorrect",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [
+            "Counting inactive links as usable"
+          ],
+          "latencyMs": 4344
+        },
+        {
+          "taskId": "031e510d04324d3e992633d16e37eafe",
+          "expectedAnswer": "Yes",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967213-eVgfuM9hknDQaIalt8mk",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "correct",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [],
+          "latencyMs": 1813
+        },
+        {
+          "taskId": "14901b9ce7024ebb9bb0d0e9cf52f8a2",
+          "expectedAnswer": "No",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967216-5JcIYajk0ZaAcfeJQ2Wq",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "incorrect",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [
+            "Counting inactive links as usable"
+          ],
+          "latencyMs": 2234
+        },
+        {
+          "taskId": "c06e79c3018246bd96fe4d66a9fa2e09",
+          "expectedAnswer": "Yes",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967218-YVfFIL2u6sxc6TBnxwAV",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "correct",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [],
+          "latencyMs": 1828
+        },
+        {
+          "taskId": "fa7628c30b5341a0bd2fee3a707022c1",
+          "expectedAnswer": "No",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967220-s5hy77kUpi1I5PVXa4oO",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "incorrect",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [
+            "Counting inactive links as usable"
+          ],
+          "latencyMs": 2594
+        },
+        {
+          "taskId": "998b7fde05d44e909faf30af42942edb",
+          "expectedAnswer": "Yes",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967222-2SgDWnze3Y85VIjBGE1e",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "correct",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [],
+          "latencyMs": 1750
+        },
+        {
+          "taskId": "c3263063f34e4d06ac8a74b4505472e0",
+          "expectedAnswer": "No",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967224-C5OxTvpPVYlUCOoJQquC",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "incorrect",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [
+            "Counting inactive links as usable"
+          ],
+          "latencyMs": 2047
+        },
+        {
+          "taskId": "540d51f3e36a4e529703ccaba28c56be",
+          "expectedAnswer": "Yes",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967226-AKCsXlFztXmlkrYdQYYu",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "correct",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [],
+          "latencyMs": 1922
+        },
+        {
+          "taskId": "768c94a9a3f14c0eae7aab829275128b",
+          "expectedAnswer": "No",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967228-SuTapOBMR0m6aKznP8K5",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "correct",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 2250
+        },
+        {
+          "taskId": "2f93f2c5c43f4095af1cc50c82bb390c",
+          "expectedAnswer": "Yes",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "google/gemini-2.5-flash-lite",
+          "providerResponseId": "gen-1795967230-SsqTvNenpMDCx33K00u6",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 321,
+            "completion_tokens": 1,
+            "total_tokens": 322,
+            "cost": 3.25e-05
+          },
+          "status": "correct",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [],
+          "latencyMs": 1687
+        }
+      ],
+      "summary": {
+        "correct": 6,
+        "incorrect": 4,
+        "unscorable": 0,
+        "error": 0
+      },
+      "metrics": {
+        "accuracy": {
+          "eligible": 10,
+          "graded": 10,
+          "correct": 6,
+          "incorrect": 4,
+          "unscorable": 0,
+          "failed": 0,
+          "missing": 0,
+          "reportedCost": 0.000325,
+          "costReportedFor": 10
+        },
+        "pairs": {
+          "layout": {
+            "eligible": 0,
+            "scored": 0,
+            "passed": 0
+          },
+          "criticalFailure": {
+            "eligible": 0,
+            "scored": 0,
+            "passed": 0
+          },
+          "backupRoute": {
+            "eligible": 0,
+            "scored": 0,
+            "passed": 0
+          }
+        }
+      },
+      "finishedAt": "2026-11-29T15:47:12.228689+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "957bd5d9bb764ce6b0ee2ebe2266e47f",
+      "experimentId": "ed03e8677bd74beaa97d424e461fe8c8",
+      "model": "openai/gpt-4o-mini",
+      "provider": "OpenRouter",
+      "providerApi": "responses",
+      "scoringVersion": "answer-v1",
+      "createdAt": "2026-11-29T15:46:34.357115+00:00",
+      "taskCount": 10,
+      "results": [
+        {
+          "taskId": "b15c9163dc13411e87a810a746105046",
+          "expectedAnswer": "No",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967195-vpFNTSJGLQNwfSlp5sfd",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "correct",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 2625
+        },
+        {
+          "taskId": "031e510d04324d3e992633d16e37eafe",
+          "expectedAnswer": "Yes",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967197-W6RzIhhrhl17nxqnZSX5",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "correct",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [],
+          "latencyMs": 1313
+        },
+        {
+          "taskId": "14901b9ce7024ebb9bb0d0e9cf52f8a2",
+          "expectedAnswer": "No",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967198-jGArqoszeF1fTQE7Nrhc",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "correct",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 1219
+        },
+        {
+          "taskId": "c06e79c3018246bd96fe4d66a9fa2e09",
+          "expectedAnswer": "Yes",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967199-xJnrXcSvafZjHy8Cgcw1",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "incorrect",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 1266
+        },
+        {
+          "taskId": "fa7628c30b5341a0bd2fee3a707022c1",
+          "expectedAnswer": "No",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967201-7PwrpTNTUqqCa6oAu4KH",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "correct",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 1421
+        },
+        {
+          "taskId": "998b7fde05d44e909faf30af42942edb",
+          "expectedAnswer": "Yes",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967202-aeNovIpkRlzD3Xu9aWpT",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "incorrect",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 1516
+        },
+        {
+          "taskId": "c3263063f34e4d06ac8a74b4505472e0",
+          "expectedAnswer": "No",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967204-0Vfu0QT3drq8eyFnKS9u",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "correct",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 1234
+        },
+        {
+          "taskId": "540d51f3e36a4e529703ccaba28c56be",
+          "expectedAnswer": "Yes",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967205-loNzxzQQR3kH0AH0lOmg",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "incorrect",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 1312
+        },
+        {
+          "taskId": "768c94a9a3f14c0eae7aab829275128b",
+          "expectedAnswer": "No",
+          "prediction": "No",
+          "rawResponse": "No",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967206-KesDOYmR9vMuHYwbDVgB",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "correct",
+          "parsedAnswer": "no",
+          "matchedMisconceptions": [],
+          "latencyMs": 1531
+        },
+        {
+          "taskId": "2f93f2c5c43f4095af1cc50c82bb390c",
+          "expectedAnswer": "Yes",
+          "prediction": "Yes",
+          "rawResponse": "Yes",
+          "providerModel": "openai/gpt-4o-mini",
+          "providerResponseId": "gen-1795967208-RCCrtLwErl29eKfGjCMo",
+          "providerStatus": "completed",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 25570,
+            "completion_tokens": 1,
+            "total_tokens": 25571,
+            "cost": 0.0038361
+          },
+          "status": "correct",
+          "parsedAnswer": "yes",
+          "matchedMisconceptions": [],
+          "latencyMs": 1422
+        }
+      ],
+      "summary": {
+        "correct": 7,
+        "incorrect": 3,
+        "unscorable": 0,
+        "error": 0
+      },
+      "metrics": {
+        "accuracy": {
+          "eligible": 10,
+          "graded": 10,
+          "correct": 7,
+          "incorrect": 3,
+          "unscorable": 0,
+          "failed": 0,
+          "missing": 0,
+          "reportedCost": 0.038361,
+          "costReportedFor": 10
+        },
+        "pairs": {
+          "layout": {
+            "eligible": 0,
+            "scored": 0,
+            "passed": 0
+          },
+          "criticalFailure": {
+            "eligible": 0,
+            "scored": 0,
+            "passed": 0
+          },
+          "backupRoute": {
+            "eligible": 0,
+            "scored": 0,
+            "passed": 0
+          }
+        }
+      },
+      "finishedAt": "2026-11-29T15:46:49.479685+00:00",
+      "status": "completed"
+    }
+  ]
+}

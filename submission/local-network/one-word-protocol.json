@@ -1,0 +1,92 @@
+{
+  "models": [
+    "local/SmolVLM-500M-Instruct-Q8_0",
+    "local/Qwen3VL-2B-Instruct-Q4_K_M"
+  ],
+  "instruction": "Answer with one word, Yes or No.",
+  "temperature": 0,
+  "maxOutputTokens": 128,
+  "inputFingerprint": "7be4a0ed2c92f2adf55a556158a7a803a54bc863424b7cf9e4c51941739b6953",
+  "tasks": [
+    {
+      "id": "8fefc24c5ecc4189920c96c8435cdba1",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "b9c7bb87db534d3ee2ba95493a3dbe568a2279bca782bb00eca83fa71470c62c"
+    },
+    {
+      "id": "979ecc96f8cc49809df8b25219e4111e",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "fd8f05e8764e28f34e017861de09b19683d033411d1d6fb8722ad0fc563d20ec"
+    },
+    {
+      "id": "6fef604c633641bea7d7a34df241445c",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "26b2d20995a1e0e7c30b093eff61fdde95a9e2d13aa16c91e40bb02216ba7044"
+    },
+    {
+      "id": "7f81df8a4bd443a18ae256ca5a3c7d12",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "72463b6a01c282d2d2abae8ddbfa3fb47fff90f8f69aa4a9c3702d3f47c6e89c"
+    },
+    {
+      "id": "6fdec347fa3a499b923bb29da37e9e35",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "97e584e70c9f929f4217a9c7e29565502108c8ebce52d1df74c7067fc12d8b14"
+    },
+    {
+      "id": "f5b844fd72f14a36847db1852afffe1c",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "be3f3040eb1dbf97745e75f34bbeca7983916d7e74fea07e749ee0fa1cc54909"
+    },
+    {
+      "id": "f2199bd2826a4c6281f78f61fd064281",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "3e680daa50279871fea66797d26007aef998ebe9fff53e0de18c7a0a8899ddeb"
+    },
+    {
+      "id": "ad04b07295e44ab39e7b19e489bcd4b2",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "1b0c5df6dee898f3a96e1c7581f866da6c77d3adff10af1653afcb42772a206f"
+    },
+    {
+      "id": "62d138f87bf447949e9cd4e74e299de2",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "fcd0bf767bd5a6c7bf2d073f56957b4a0464106d4f838cf7a217addf10c4795c"
+    },
+    {
+      "id": "04ea025e000e4448ae499f573bfe3630",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "5bc6fc7d299fef5cefd0607dce1470024de7fa932a6fbc62545d21f8642fade2"
+    },
+    {
+      "id": "0f3f95ba1b2d414cb149fa79b11d528a",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "0814f4589c4fab68e7e6aa6a4cd1b732128f58a45d6294b0adbe2ace370022ca"
+    },
+    {
+      "id": "d8efc385001d4b49805bf121b10599cf",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "6cf65a8b1071b9d3a8f3e9584ba334097bb219311abae6613fc9f1a0ef586f9c"
+    },
+    {
+      "id": "21150ab9266d4fbf989bdca27d2b939f",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "0aa8c916c59fea629e112250f0f15044a7e6fc9fcb254a9d6ec2ce1284b45261"
+    },
+    {
+      "id": "84dcc1c653a34d18bd0533cd8be327fb",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "357cb9d5ab56ad31430dcfd627b0d72c0ad12730c158ac1f73638774c80b6b30"
+    },
+    {
+      "id": "499044f6b32043a09ece030828a1bd5a",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "0c444f00b41e163392b29e81a783fca28ffd01c15e90470d0ed1a530584521d5"
+    },
+    {
+      "id": "81d2f951adc243c18104b73769154ec6",
+      "question": "Can Computer A reach Server B using only active connections?",
+      "imageSha256": "75bb895dbd5e66f838765c1b71549d8d247fc5d5410eb0728479f4b2ce6e12f4"
+    }
+  ]
+}

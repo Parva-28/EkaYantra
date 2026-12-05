@@ -1,0 +1,130 @@
+{
+  "configuration": {
+    "name": "Controlled Network Benchmark - Holdout",
+    "family": "network-diagrams",
+    "questionType": "reachability",
+    "difficulty": "medium",
+    "taskCount": 4,
+    "seed": "controlled-holdout-v1",
+    "notes": "",
+    "mode": "controlled-network-benchmark"
+  },
+  "fingerprint": {
+    "generatorVersion": "controlled-network-benchmark-v1",
+    "tasks": [
+      {
+        "setIndex": 0,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "b3d7a4725cb8b5d02d8df9110e21526206cd9c762786b2168c34d20fce5bc8ee",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:1"
+      },
+      {
+        "setIndex": 0,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "d9f6cf10dae2490fb2629cd50d08b372c14ff312735da04032540439c955d956",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:1"
+      },
+      {
+        "setIndex": 0,
+        "variant": "essential-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "b842c1b4439b0ac101911817d933ba9f48adfe7b3d42edc5966b5c9441c22b63",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:1"
+      },
+      {
+        "setIndex": 0,
+        "variant": "backup-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "b4272998c086f515b4f548a839c71bd0dbbfc7c951f980b48c0f3c113cfb68ab",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:1"
+      },
+      {
+        "setIndex": 1,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "d626ca97c95ca4b55e2504fe756e1f66bd00b2eb983e6bfea42910ee69b0bc68",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:2"
+      },
+      {
+        "setIndex": 1,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "8be697f1e1a7fb91b02d236c64f7991f1e44abbc4b14e4b9fc64c4103c2e1538",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:2"
+      },
+      {
+        "setIndex": 1,
+        "variant": "essential-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "0a2cbbb071c63972c24873c4676226b9e5e292280846d3ee2e834afa71517fa2",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:2"
+      },
+      {
+        "setIndex": 1,
+        "variant": "backup-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "79ab7d75da77b325e9984f671a3a8382e292a71444b5d7bf52d70e5eaab03c5a",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:2"
+      },
+      {
+        "setIndex": 2,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "34eaaff578bd47e7fefe62e520641a00f60c9468b4c8a40e92481f1d49c512f6",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:3"
+      },
+      {
+        "setIndex": 2,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "85b61f87a4a126a20c51f724d49b22c28eab48ae6d55fbac90f3660869559a5b",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:3"
+      },
+      {
+        "setIndex": 2,
+        "variant": "essential-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "08a0c12a95b619fb3203be8b7ee9b0695c55679e2c87e93bdc73c3a221293102",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:3"
+      },
+      {
+        "setIndex": 2,
+        "variant": "backup-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "7d38870e7f3a996efc3e57a090edf511702b6e2635e8a723fb585776a70d2dc4",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:3"
+      },
+      {
+        "setIndex": 3,
+        "variant": "original",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "b4acd0e35afdbef317b1afa89d6ee8e83bec28ad6ea6489dfc084595d92eb954",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:4"
+      },
+      {
+        "setIndex": 3,
+        "variant": "rearranged",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "f98e7a77d914149e8066e4dcb6685d9d935cf838bceeb6c9a7a12cbc53d03538",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:4"
+      },
+      {
+        "setIndex": 3,
+        "variant": "essential-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "a90f7a403924c2aac8d809e904a1429b755e4237b4ced4b0d590e329a2a6ccfe",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:4"
+      },
+      {
+        "setIndex": 3,
+        "variant": "backup-failure",
+        "question": "Can Computer A reach Server B using only active connections?",
+        "imageSha256": "7420d37fb85947d72a8fcfeaec74cffeff24de43fa7eb8bb4f434da4da0cba43",
+        "setSeed": "controlled-network-benchmark-v1:controlled-holdout-v1:4"
+      }
+    ],
+    "inputFingerprint": "ee81e059f611eeda971dba5fe7af1414f593b6e073c85698ab7d57b2563c6a43"
+  }
+}
