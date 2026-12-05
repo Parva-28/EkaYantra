@@ -235,29 +235,45 @@ On eight failed-link diagrams graded for both hosted models, Qwen got eight righ
 Fourteen of sixteen had gradable replies from both models. A missing or unscorable answer stays visible.
 
 60
-00:06:59,250 --> 00:07:05,926
-Results JSON carries the grading evidence. The benchmark ZIP contains clean inputs for an external evaluator.
+00:06:59,250 --> 00:07:10,930
+On the original network benchmark, Mistral Large 4, an open-weight model of about a trillion parameters, answered all sixteen diagrams correctly. On the unseen holdout it again got sixteen out of sixteen.
 
 61
-00:07:08,250 --> 00:07:14,659
-Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
+00:07:13,250 --> 00:07:29,376
+Beyond networks, the same factory generated all twenty image families and thirty-six question types, and sent them to five models. Mistral got ninety-nine percent of its graded answers right. The smallest model got thirty-seven. Always guessing the commonest answer scores forty-nine.
 
 62
-00:07:16,250 --> 00:07:22,078
-This is the package downloaded in the walkthrough. Expand a task locally to check its answer without the website.
+00:07:31,250 --> 00:07:40,062
+Here is where models differ by skill. Mistral traced all twenty-nine connection questions correctly. The other four models managed between a quarter and a half.
 
 63
-00:07:24,250 --> 00:07:28,639
-A separate blind review lets a human record a verdict without seeing the answer key.
+00:07:42,250 --> 00:07:53,500
+Now difficulty. From easy to hard, the thirty-billion Nemotron falls from seventy-nine percent to fifty. Mistral stays at a hundred. The two small models sit near chance, so I draw no trend from them.
 
 64
-00:07:30,250 --> 00:07:35,312
-The extracted hosted study opens offline. This is the saved case behind the comparison.
+00:07:55,250 --> 00:08:01,926
+Results JSON carries the grading evidence. The benchmark ZIP contains clean inputs for an external evaluator.
 
 65
-00:07:37,250 --> 00:07:42,939
-Open the replies before revealing the answer. The two models disagree about the very same diagram.
+00:08:04,250 --> 00:08:10,659
+Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
 
 66
-00:07:45,250 --> 00:07:54,735
+00:08:12,250 --> 00:08:18,078
+This is the package downloaded in the walkthrough. Expand a task locally to check its answer without the website.
+
+67
+00:08:20,250 --> 00:08:24,639
+A separate blind review lets a human record a verdict without seeing the answer key.
+
+68
+00:08:26,250 --> 00:08:31,312
+The extracted hosted study opens offline. This is the saved case behind the comparison.
+
+69
+00:08:33,250 --> 00:08:38,939
+Open the replies before revealing the answer. The two models disagree about the very same diagram.
+
+70
+00:08:41,250 --> 00:08:50,735
 The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission.

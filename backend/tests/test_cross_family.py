@@ -112,6 +112,36 @@ def test_a_timeout_does_not_end_the_models_run_but_a_quota_error_does(tmp_path, 
     assert done == ["ecg-count"]  # the quota error ended the loop before the second set was sent
 
 
+def test_changing_a_question_types_answer_format_retires_older_replies(tmp_path, monkeypatch):
+    store = Store(tmp_path / "data")
+    study = _study(tmp_path, cross_family.CROSS, monkeypatch, ())
+    monkeypatch.setattr(type(study), "entries", lambda self: [("object-scenes", "occlusion", "medium")])
+    model = cross_family.MISTRAL
+    _fake_models(store, monkeypatch, "occlusion")  # every reply is wrong under the old format
+    cross_family.generate(store, study)
+    experiment_id = json.loads(study.manifest_path.read_text())["combinations"][0]["experimentId"]
+
+    monkeypatch.setattr(cross_family, "format_revision", lambda kind: 1)
+    cross_family.run(store, [model], study)
+    assert cross_family.report(store, study)["totals"][model]["correct"] == 0
+
+    monkeypatch.undo()  # back to the real revision table, where occlusion is revision 2
+    study = _study(tmp_path, cross_family.CROSS, monkeypatch, ())
+    _fake_models(store, monkeypatch, None)  # replies are right under the new format
+    cross_family.run(store, [model], study)
+
+    revisions = sorted(r.get("formatRevision", 1) for r in cross_family.study_runs(store, experiment_id, model, study))
+    assert revisions == [1, 2]
+    assert cross_family.report(store, study)["totals"][model]["correct"] == 2  # only the revision-2 run counts
+
+
+def test_object_scene_questions_ask_for_color_and_shape():
+    from backend.evaluation import answer_instruction
+    for kind in ("occlusion", "relative-position"):
+        text = answer_instruction(dict(questionType=kind))
+        assert "color and shape" in text and "Red Triangle" in text
+
+
 def test_groq_is_skipped_for_the_large_studies_and_left_out_of_reports():
     spec = cross_family.models()[cross_family.GROQ_MODEL]
 

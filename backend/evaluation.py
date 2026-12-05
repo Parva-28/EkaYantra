@@ -19,7 +19,6 @@ from .families.networks import misconception_answers
 OPENROUTER_URL = "https://openrouter.ai/api/v1/responses"
 SCORING_VERSION = "answer-v1"
 MAX_OUTPUT_TOKENS = 1024
-MAX_LABEL_CHARS = 80
 IMAGE_DETAIL = "auto"
 NUMERIC_TYPES = {
     "shortest-route", "ecg-count", "first-overload", "minimum-cut", "threshold", "candlestick", "counting",
@@ -259,8 +258,19 @@ def new_evaluation(experiment, model, provider="OpenRouter", request_settings=No
     }
 
 
+# Revision 2 of a question type means its answer-format instruction changed; replies from an older revision are not comparable.
+FORMAT_REVISIONS = {"occlusion": 2, "relative-position": 2}
+
+
+def format_revision(kind):
+    return FORMAT_REVISIONS.get(kind, 1)
+
+
 def answer_instruction(task):
     kind = task["questionType"]
+    if kind in ("occlusion", "relative-position"):
+        # Several objects in a scene can share a color, so the answer must name color and shape.
+        return "Reply with the object's color and shape, for example Red Triangle."
     if kind in ("reachability", "failover-route", "grid-path", "water-threshold", "cold-duration", "access-route"):
         return "Reply with Yes or No only."
     if kind == "disconnecting-link":
@@ -340,8 +350,9 @@ def score_answer(task, prediction):
             return "unscorable", None, []
         if matches:
             answer = matches[0]
-    if kind != SCENE_MODE and answer is not None and len(answer) > MAX_LABEL_CHARS:
-        # A label question asks for a label. A paragraph of reasoning has no answer to grade, whatever it ends with.
+    if kind != SCENE_MODE and answer is not None and expected is not None and len(answer.split()) > len(expected.split()) + 1:
+        # A label question asks for a bare label. A sentence or paragraph is a format failure, not a wrong answer,
+        # whether or not it mentions the right label, so every model is held to the same rule.
         return "unscorable", None, []
     if expected is None or answer is None:
         return "unscorable", answer, []

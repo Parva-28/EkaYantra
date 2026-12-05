@@ -42,10 +42,16 @@
 
 02:44  Fourteen of sixteen had gradable replies from both models. A missing or unscorable answer stays visible.
 
-02:52  Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
+02:52  On the original network benchmark, Mistral Large 4, an open-weight model of about a trillion parameters, answered all sixteen diagrams correctly. On the unseen holdout it again got sixteen out of sixteen.
 
-03:00  The extracted hosted study opens offline. This is the saved case behind the comparison.
+03:06  Beyond networks, the same factory generated all twenty image families and thirty-six question types, and sent them to five models. Mistral got ninety-nine percent of its graded answers right. The smallest model got thirty-seven. Always guessing the commonest answer scores forty-nine.
 
-03:07  Open the replies before revealing the answer. The two models disagree about the very same diagram.
+03:24  Here is where models differ by skill. Mistral traced all twenty-nine connection questions correctly. The other four models managed between a quarter and a half.
 
-03:15  The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission.
+03:35  Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
+
+03:43  The extracted hosted study opens offline. This is the saved case behind the comparison.
+
+03:50  Open the replies before revealing the answer. The two models disagree about the very same diagram.
+
+03:58  The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission.

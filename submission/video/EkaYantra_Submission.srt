@@ -87,17 +87,29 @@ On eight failed-link diagrams graded for both hosted models, Qwen got eight righ
 Fourteen of sixteen had gradable replies from both models. A missing or unscorable answer stays visible.
 
 23
-00:02:52,250 --> 00:02:58,659
-Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
+00:02:52,250 --> 00:03:03,930
+On the original network benchmark, Mistral Large 4, an open-weight model of about a trillion parameters, answered all sixteen diagrams correctly. On the unseen holdout it again got sixteen out of sixteen.
 
 24
-00:03:00,250 --> 00:03:05,312
-The extracted hosted study opens offline. This is the saved case behind the comparison.
+00:03:06,250 --> 00:03:22,376
+Beyond networks, the same factory generated all twenty image families and thirty-six question types, and sent them to five models. Mistral got ninety-nine percent of its graded answers right. The smallest model got thirty-seven. Always guessing the commonest answer scores forty-nine.
 
 25
-00:03:07,250 --> 00:03:12,939
-Open the replies before revealing the answer. The two models disagree about the very same diagram.
+00:03:24,250 --> 00:03:33,062
+Here is where models differ by skill. Mistral traced all twenty-nine connection questions correctly. The other four models managed between a quarter and a half.
 
 26
-00:03:15,250 --> 00:03:24,735
+00:03:35,250 --> 00:03:41,659
+Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
+
+27
+00:03:43,250 --> 00:03:48,312
+The extracted hosted study opens offline. This is the saved case behind the comparison.
+
+28
+00:03:50,250 --> 00:03:55,939
+Open the replies before revealing the answer. The two models disagree about the very same diagram.
+
+29
+00:03:58,250 --> 00:04:07,735
 The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission.

@@ -1,6 +1,6 @@
 # EkaYantra video handoff
 
-## EkaYantra_Submission · 03:26
+## EkaYantra_Submission · 04:09
 
 | Page or tab | What the viewer learns | Action to capture | Visible outcome | Timestamp |
 |---|---|---|---|---|
@@ -21,17 +21,20 @@
 | Task library · Grids & geometry | In a grid, open tiles and walls determine the answer. | Filter by Grids & geometry | Selected task and clean image | 01:50–01:55 |
 | Verification proof · Human-verified | This reference comes from a person. The reviewer marked the cat and confirmed that its fur is black. | Select Verification proof | Saved oval and confirmed cat colour | 01:55–02:02 |
 | Diagram comparison | The controlled benchmark changes one thing at a time. A rearrangement keeps every link. A different failure can cut the route or leave a backup. | Reveal proof | Four related network diagrams | 02:02–02:12 |
-| Response analysis ? Saved evaluation | Here is a real mistake. Qwen said yes. The gauge reads two point one metres, below the two point two metre warning level. | Open incorrect river response | Verified No and raw Yes | 02:12–02:21 |
+| Response analysis · Saved evaluation | Here is a real mistake. Qwen said yes. The gauge reads two point one metres, below the two point two metre warning level. | Open incorrect river response | Verified No and raw Yes | 02:12–02:21 |
 | Judge’s Challenge | Now the judge can try the question before looking at any model answer. | Choose challenge | Two diagrams to compare | 02:21–02:27 |
 | Judge’s Challenge · Reveal proof | After making a choice, reveal the proof and trace the links yourself. | Choose Network A and reveal | Answer and supporting path | 02:27–02:33 |
 | Method · Hosted comparison on identical inputs | On eight failed-link diagrams graded for both hosted models, Qwen got eight right and Nemotron got three. Both models attempted all sixteen diagrams. | Inspect hosted study | Coverage and common inputs | 02:33–02:44 |
 | Why 2 diagrams were excluded | Fourteen of sixteen had gradable replies from both models. A missing or unscorable answer stays visible. | Expand coverage explanation | Two exclusions explained | 02:44–02:52 |
-| Download judge package | Download judge package bundles the clean inputs, verified answers and saved responses for independent review. | Download judge package | Benchmark evidence ZIP downloaded | 02:52–03:00 |
-| Offline review · Saved evaluation | The extracted hosted study opens offline. This is the saved case behind the comparison. | Open extracted two-reply case | Frozen diagram and saved case | 03:00–03:07 |
-| Offline review · Model replies | Open the replies before revealing the answer. The two models disagree about the very same diagram. | Expand saved answers | Both replies visible | 03:07–03:15 |
-| Offline review · Proof | The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission. | Reveal the working path | Backup route through routers 2, 5 and 6 | 03:15–03:26 |
+| Method · Mistral Large 4 on the frozen benchmark | On the original network benchmark, Mistral Large 4, an open-weight model of about a trillion parameters, answered all sixteen diagrams correctly. On the unseen holdout it again got sixteen out of sixteen. | Inspect the hosted study table | Mistral scores 16/16 on the frozen set | 02:52–03:06 |
+| Method · Cross-family study | Beyond networks, the same factory generated all twenty image families and thirty-six question types, and sent them to five models. Mistral got ninety-nine percent of its graded answers right. The smallest model got thirty-seven. Always guessing the commonest answer scores forty-nine. | Inspect the cross-family scorecard | Five models on 36 question types | 03:06–03:24 |
+| Cross-family study · By visual skill | Here is where models differ by skill. Mistral traced all twenty-nine connection questions correctly. The other four models managed between a quarter and a half. | Compare scores by visual skill | Tracing connections is hardest | 03:24–03:35 |
+| Download judge package | Download judge package bundles the clean inputs, verified answers and saved responses for independent review. | Download judge package | Benchmark evidence ZIP downloaded | 03:35–03:43 |
+| Offline review · Saved evaluation | The extracted hosted study opens offline. This is the saved case behind the comparison. | Open extracted two-reply case | Frozen diagram and saved case | 03:43–03:50 |
+| Offline review · Model replies | Open the replies before revealing the answer. The two models disagree about the very same diagram. | Expand saved answers | Both replies visible | 03:50–03:58 |
+| Offline review · Proof | The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission. | Reveal the working path | Backup route through routers 2, 5 and 6 | 03:58–04:09 |
 
-## EkaYantra_Full_Walkthrough · 07:56
+## EkaYantra_Full_Walkthrough · 08:52
 
 | Page or tab | What the viewer learns | Action to capture | Visible outcome | Timestamp |
 |---|---|---|---|---|
@@ -77,7 +80,7 @@
 | Task library · Accessible floor plans | Inspect the marked quantities and the question in this accessible floor plans example. | Filter by Accessible floor plans | Selected task and clean image | 04:30–04:36 |
 | Task library · River water levels | Inspect the marked quantities and the question in this river water levels example. | Filter by River water levels | Selected task and clean image | 04:36–04:42 |
 | Task library · Grids & geometry | In a grid, open tiles and walls determine the answer. | Filter by Grids & geometry | Selected task and clean image | 04:42–04:47 |
-| Task library ? Reference answer | The library inspector keeps the selected question in view as you reveal its reference answer. | Reveal reference answer | Task inspector displays proof | 04:47–04:54 |
+| Task library · Reference answer | The library inspector keeps the selected question in view as you reveal its reference answer. | Reveal reference answer | Task inspector displays proof | 04:47–04:54 |
 | Describe a scene | Describe a scene creates a picture from a prompt. Here we use an existing image to avoid another provider request. | Open scene generator | Prompt and Generate scene | 04:54–05:03 |
 | Verification proof · Human-verified | This reference comes from a person. The reviewer marked the cat and confirmed that its fur is black. | Select Verification proof | Saved oval and confirmed cat colour | 05:03–05:10 |
 | Human-verified · Marked object | The saved proof places an oval on the cat. That annotation stays with the review while the clean scene is used for evaluation. | Inspect the saved proof image | Marked cat and confirmation appear together | 05:10–05:19 |
@@ -85,8 +88,8 @@
 | Save reviewed experiment | For an imported chart I check the bars myself. February is the highest. Confirming that answer makes this a human-reviewed task. | Confirm the image answer and save | Reviewed upload opens as an experiment | 05:26–05:35 |
 | Diagram comparison | The controlled benchmark changes one thing at a time. A rearrangement keeps every link. A different failure can cut the route or leave a backup. | Reveal proof | Four related network diagrams | 05:35–05:45 |
 | Evaluation results | Evaluation results shows how often the original and its variant were both answered correctly. | Open Evaluation results | Saved runs and paired scores | 05:45–05:52 |
-| Evaluation results ? Compare runs | Choose two saved runs to compare accuracy and paired scores on the same diagrams. | Select a second saved run | Two score columns on the same experiment | 05:52–05:58 |
-| Response analysis ? Saved evaluation | Here is a real mistake. Qwen said yes. The gauge reads two point one metres, below the two point two metre warning level. | Open incorrect river response | Verified No and raw Yes | 05:58–06:07 |
+| Evaluation results · Compare runs | Choose two saved runs to compare accuracy and paired scores on the same diagrams. | Select a second saved run | Two score columns on the same experiment | 05:52–05:58 |
+| Response analysis · Saved evaluation | Here is a real mistake. Qwen said yes. The gauge reads two point one metres, below the two point two metre warning level. | Open incorrect river response | Verified No and raw Yes | 05:58–06:07 |
 | Blind vs. Sighted | This saved investigation is a mock demonstration. The same question is paired with a hidden image and a visible image. | Select Diagram 2 | Hidden and visible replies | 06:07–06:15 |
 | Show Me the Route | A correct verdict is only part of this test. Show Me the Route checks each claimed hop. | Switch investigation | Route investigation opens | 06:15–06:21 |
 | Model’s route | Inspect the path in this labeled demonstration. Each hop is checked against an active edge. | Expand the proposed route | Checked hops drawn on the image | 06:21–06:28 |
@@ -94,25 +97,19 @@
 | Judge’s Challenge · Reveal proof | After making a choice, reveal the proof and trace the links yourself. | Choose Network A and reveal | Answer and supporting path | 06:34–06:40 |
 | Method · Hosted comparison on identical inputs | On eight failed-link diagrams graded for both hosted models, Qwen got eight right and Nemotron got three. Both models attempted all sixteen diagrams. | Inspect hosted study | Coverage and common inputs | 06:40–06:51 |
 | Why 2 diagrams were excluded | Fourteen of sixteen had gradable replies from both models. A missing or unscorable answer stays visible. | Expand coverage explanation | Two exclusions explained | 06:51–06:59 |
-| More actions | Results JSON carries the grading evidence. The benchmark ZIP contains clean inputs for an external evaluator. | Open More actions | Results JSON and benchmark ZIP | 06:59–07:08 |
-| Download judge package | Download judge package bundles the clean inputs, verified answers and saved responses for independent review. | Download judge package | Benchmark evidence ZIP downloaded | 07:08–07:16 |
-| Downloaded judge package ? review.html | This is the package downloaded in the walkthrough. Expand a task locally to check its answer without the website. | Open first task and reveal its proof | Local proof image and verified answer | 07:16–07:24 |
-| Independent review | A separate blind review lets a human record a verdict without seeing the answer key. | Open blind human review | Independent reviewer ballot | 07:24–07:30 |
-| Offline review · Saved evaluation | The extracted hosted study opens offline. This is the saved case behind the comparison. | Open extracted two-reply case | Frozen diagram and saved case | 07:30–07:37 |
-| Offline review · Model replies | Open the replies before revealing the answer. The two models disagree about the very same diagram. | Expand saved answers | Both replies visible | 07:37–07:45 |
-| Offline review · Proof | The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission. | Reveal the working path | Backup route through routers 2, 5 and 6 | 07:45–07:56 |
+| Method · Mistral Large 4 on the frozen benchmark | On the original network benchmark, Mistral Large 4, an open-weight model of about a trillion parameters, answered all sixteen diagrams correctly. On the unseen holdout it again got sixteen out of sixteen. | Inspect the hosted study table | Mistral scores 16/16 on the frozen set | 06:59–07:13 |
+| Method · Cross-family study | Beyond networks, the same factory generated all twenty image families and thirty-six question types, and sent them to five models. Mistral got ninety-nine percent of its graded answers right. The smallest model got thirty-seven. Always guessing the commonest answer scores forty-nine. | Inspect the cross-family scorecard | Five models on 36 question types | 07:13–07:31 |
+| Cross-family study · By visual skill | Here is where models differ by skill. Mistral traced all twenty-nine connection questions correctly. The other four models managed between a quarter and a half. | Compare scores by visual skill | Tracing connections is hardest | 07:31–07:42 |
+| Cross-family study · Difficulty sweep | Now difficulty. From easy to hard, the thirty-billion Nemotron falls from seventy-nine percent to fifty. Mistral stays at a hundred. The two small models sit near chance, so I draw no trend from them. | Read the easy-to-hard table | Accuracy by difficulty | 07:42–07:55 |
+| More actions | Results JSON carries the grading evidence. The benchmark ZIP contains clean inputs for an external evaluator. | Open More actions | Results JSON and benchmark ZIP | 07:55–08:04 |
+| Download judge package | Download judge package bundles the clean inputs, verified answers and saved responses for independent review. | Download judge package | Benchmark evidence ZIP downloaded | 08:04–08:12 |
+| Downloaded judge package · review.html | This is the package downloaded in the walkthrough. Expand a task locally to check its answer without the website. | Open first task and reveal its proof | Local proof image and verified answer | 08:12–08:20 |
+| Independent review | A separate blind review lets a human record a verdict without seeing the answer key. | Open blind human review | Independent reviewer ballot | 08:20–08:26 |
+| Offline review · Saved evaluation | The extracted hosted study opens offline. This is the saved case behind the comparison. | Open extracted two-reply case | Frozen diagram and saved case | 08:26–08:33 |
+| Offline review · Model replies | Open the replies before revealing the answer. The two models disagree about the very same diagram. | Expand saved answers | Both replies visible | 08:33–08:41 |
+| Offline review · Proof | The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission. | Reveal the working path | Backup route through routers 2, 5 and 6 | 08:41–08:52 |
 
 ## Recording notes
 
-Local browser captures edited as before-and-after stills, with motion footage of the Verification proof switch in the sales preview. All inference shown is saved. Blind and route investigation fixtures are labeled demonstrations. Generation and spreadsheet preview were run locally. Hosted inference and fresh FLUX generation were not invoked. The sales model reply belongs to the earlier saved sales task. No external API costs.
+Local browser captures edited as before-and-after stills, with motion footage of the Verification proof switch in the sales preview. All inference shown is saved. Blind and route investigation fixtures are labeled demonstrations. Generation and spreadsheet preview were run locally. Hosted inference and fresh FLUX generation were not invoked. The sales model reply belongs to the earlier saved sales task. The cross-family chapter shows saved hosted runs made on 5 December 2026 before recording (Mistral Large 4 and Nemotron 3.5 Super VL on NVIDIA Build, Qwen 3.8 27B on Groq), all on free tiers; the recording itself made no model requests. No external API costs.
 
-
-### Capture scope and availability
-
-The live build opens directly on Workspace. Its landing action is **Open benchmark**. The header links to Create experiment, Task library, Method and Models. No separate landing screen or Open workspace button appeared. The recording used the saved backend on port 8353 and frontend on 8354 because a different application occupied port 8000.
-
-The 20 family shots show representative library records. The full film covers each routed screen. Repeated entry points, every difficulty setting and every question-type combination are grouped. The upload example uses a file; folder selection shares that review workflow. The full film shows the workspace tour invitation and first step. It does not play all five steps, delete an experiment, reset saved data or trigger a new paid request. The same clean sales chart is reproduced from its visible values before switching to its earlier saved evaluation.
-
-Availability during capture: the app offered hosted evaluation settings. The two local model servers were offline in the options response. The recorded local Qwen replies are historical real runs. Provider status refresh checks configuration and saved status only. New model inference, FLUX regeneration, partial-run resume, and scene editing on a copy were not exercised for the film. Blind vs. Sighted and Show Me the Route use labeled saved investigation examples; the separately named hosted comparison uses real saved replies. The offline hosted two-reply case is from the hosted study; the full film separately opens the primary study ZIP downloaded on camera.
-
-The project audit contains no mandatory video duration. Confirm portal-specific instructions before uploading. The local style references were Submission_Sample.mp4 and Submission_Sample2.mp4; the latter was available without the "(1)" filename suffix.

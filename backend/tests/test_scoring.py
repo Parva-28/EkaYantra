@@ -22,6 +22,17 @@ def test_a_paragraph_of_reasoning_is_not_a_label_answer_even_if_it_ends_with_the
     assert score_answer(_label_task(reference="C"), reasoning)[0] == "unscorable"
 
 
+def test_a_sentence_is_a_format_failure_whether_or_not_it_names_the_right_object():
+    task = dict(questionType="relative-position", referenceAnswer="Teal Diamond", family="object-scenes",
+                question="Which object is positioned farthest to the bottom?", diagram={}, configuration={})
+
+    assert score_answer(task, "Teal Diamond")[0] == "correct"
+    assert score_answer(task, "teal diamond.")[0] == "correct"
+    assert score_answer(task, "Red Diamond")[0] == "incorrect"  # a bare label, wrong
+    assert score_answer(task, "The lowest object is the Teal Diamond.")[0] == "unscorable"
+    assert score_answer(task, "The lowest object is the Red Diamond.")[0] == "unscorable"
+
+
 def test_free_form_scene_answers_are_not_limited_by_the_label_rule():
     from backend.described_scenes import SCENE_MODE
     reference = "a tall brick lighthouse standing on a rocky cliff above a calm sea at sunset with two small boats"

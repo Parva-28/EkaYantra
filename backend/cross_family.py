@@ -17,7 +17,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import time
 
-from .evaluation import LocalVision, new_evaluation, read_question_png, run_evaluation, score_answer
+from .evaluation import LocalVision, format_revision, new_evaluation, read_question_png, run_evaluation, score_answer
 from .generation import FAMILY_QUESTION_TYPES
 from .groq_vision import GroqVision, MODEL as GROQ_MODEL, PROVIDER as GROQ_PROVIDER
 from .nvidia_vision import NvidiaVision, PROVIDER as NVIDIA_PROVIDER
@@ -165,14 +165,17 @@ def verify(store, study=CROSS):
     return not problems
 
 
-def study_runs(store, experiment_id, model, study=CROSS):
-    return [run for run in store.evaluations(experiment_id) if run.get("study") == study.name and run["model"] == model]
+def study_runs(store, experiment_id, model, study=CROSS, kind=None):
+    """Saved attempts for one model. With kind, only attempts made under the current answer-format revision."""
+    runs = [run for run in store.evaluations(experiment_id) if run.get("study") == study.name and run["model"] == model]
+    return [run for run in runs if run.get("formatRevision", 1) == format_revision(kind)] if kind else runs
 
 
 def plan(store, selected, study=CROSS):
     entries = manifest(study)["combinations"]
     for model in selected:
-        pending = [e for e in entries if not any(r["status"] == "completed" for r in study_runs(store, e["experimentId"], model, study))]
+        pending = [e for e in entries if not any(r["status"] == "completed"
+                                                 for r in study_runs(store, e["experimentId"], model, study, e["questionType"]))]
         print(f"{model}: {len(pending)} experiments pending, up to {len(pending) * study.tasks} requests. Zero retries.")
 
 
@@ -187,7 +190,7 @@ def run(store, selected, study=CROSS):
         consecutive_failures = 0
         for entry in manifest(study)["combinations"]:
             eid, label = entry["experimentId"], f"{entry['family']}/{entry['questionType']}/{_level(entry)}"
-            previous = study_runs(store, eid, model, study)
+            previous = study_runs(store, eid, model, study, entry["questionType"])
             if any(r["status"] == "completed" for r in previous):
                 continue
             if len(previous) >= MAX_ATTEMPTS:
@@ -199,8 +202,11 @@ def run(store, selected, study=CROSS):
             record = new_evaluation(store.experiment(eid), model, spec["provider"], dict(spec["settings"]))
             # The run's database lease must outlast its slowest single request, or a long reply marks the run interrupted.
             record.update(providerApi="chat/completions", study=study.name, trackInFlight=True,
-                          leaseSeconds=spec.get("timeout", 75) + 90)
-            saved, created = store.enqueue_evaluation(record, f"{study.name}:{model}:attempt{len(previous) + 1}")
+                          leaseSeconds=spec.get("timeout", 75) + 90, formatRevision=format_revision(entry["questionType"]))
+            revision = format_revision(entry["questionType"])
+            attempt = len(previous) + 1
+            saved, created = store.enqueue_evaluation(
+                record, f"{study.name}:{model}:attempt{attempt}" + (f":format{revision}" if revision > 1 else ""))
             if created:
                 run_evaluation(store, spec["adapter"](), saved, pause_seconds=spec["pause"],
                                request_timeout=spec.get("timeout", 75))
@@ -261,7 +267,7 @@ def build_report(store, study=CROSS):
         row = dict(family=entry["family"], questionType=entry["questionType"], difficulty=_level(entry), group=group,
                    experimentId=entry["experimentId"], tasks=len(tasks), majorityBaseline=max(answers.values()), models={})
         for model in REPORTED_MODELS:
-            done = [r for r in study_runs(store, entry["experimentId"], model, study) if r["status"] == "completed"]
+            done = [r for r in study_runs(store, entry["experimentId"], model, study, entry["questionType"]) if r["status"] == "completed"]
             if not done:
                 continue
             latest = done[0]
@@ -278,7 +284,9 @@ def build_report(store, study=CROSS):
                 bucket.update(stats)
         rows.append(row)
     order = list(dict.fromkeys(row["group"] for row in rows)) if study.sweep else sorted({row["group"] for row in rows})
+    baseline = dict(correct=sum(row["majorityBaseline"] for row in rows), tasks=sum(row["tasks"] for row in rows))
     return dict(study=study.name, title=study.title, groupLabel="By difficulty" if study.sweep else "By visual skill",
+                baseline=baseline,
                 manifestFingerprint=data["fingerprint"], tasksPerCombination=study.tasks, gradeMismatches=mismatches,
                 notes=list(NOTES), rows=rows, totals={m: dict(totals[m]) for m in REPORTED_MODELS if m in totals},
                 groups=[dict(group=g, model=m, **dict(groups[(g, m)])) for g in order for m in REPORTED_MODELS if (g, m) in groups])
@@ -307,11 +315,16 @@ def markdown(body):
              "Each model received the clean PNG, the question, its assumptions and the answer-format instruction. "
              "References come from the generators' independent checkers, not from any model. "
              "Cells show correct / graded. Unscorable replies and request errors are excluded from the denominator and listed.", "",
-             "## Totals", "", "| Model | Correct / graded | Accuracy | Unscorable | Request errors | Attempted |",
-             "|---|---:|---:|---:|---:|---:|"]
+             "## Totals", "", "| Model | Correct / graded | Accuracy | Correct / attempted | Unscorable | Request errors | Attempted |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
     for model, t in body["totals"].items():
         accuracy = f"{100 * t['correct'] / t['graded']:.0f}%" if t["graded"] else "n/a"
-        lines.append(f"| `{model}` | {t['correct']}/{t['graded']} | {accuracy} | {t.get('unscorable', 0)} | {t.get('error', 0)} | {t['attempted']} |")
+        overall = f"{t['correct']}/{t['attempted']} ({100 * t['correct'] / t['attempted']:.0f}%)" if t["attempted"] else "n/a"
+        lines.append(f"| `{model}` | {t['correct']}/{t['graded']} | {accuracy} | {overall} | {t.get('unscorable', 0)} | {t.get('error', 0)} | {t['attempted']} |")
+    base = body["baseline"]
+    lines += ["", f"Always giving the most common answer in each cell would score {base['correct']}/{base['tasks']} "
+                  f"({100 * base['correct'] / base['tasks']:.0f}%). Correct / attempted counts every reply a model sent, so a model with many "
+                  "unscorable replies (answers buried in reasoning or sentences) is not flattered by the graded-only figure."]
     lines += ["", f"## {body['groupLabel']}", "", "| | " + " | ".join(f"`{n}`" for n in names) + " |",
               "|---|" + "---:|" * len(names)]
     for group in dict.fromkeys(g["group"] for g in body["groups"]):

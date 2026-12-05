@@ -35,6 +35,7 @@ interface StudyReport {
   totals: Record<string, Stats>;
   groups: (Stats & { group: string; model: string })[];
   notes?: string[];
+  baseline?: { correct: number; tasks: number };
 }
 
 interface StudyScorecardProps {
@@ -83,10 +84,18 @@ export function StudyScorecard({ slug, heading, intro }: StudyScorecardProps) {
       excluded from the denominator. Saved grades that changed when rescored: {data.gradeMismatches}.</p>
     {models.length === 0 ? <p>No run has completed yet.</p> : <>
       <div className="table-scroll"><table className="score-table">
-        <thead><tr><th scope="col">Model</th><th scope="col">Correct / graded</th><th scope="col">Attempted</th></tr></thead>
-        <tbody>{models.map(model => <tr key={model}><th scope="row">{modelLabel(model)}<small>{model}</small></th>
-          <ScoreCell stats={data.totals[model]} /><td>{data.totals[model].attempted}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">Model</th><th scope="col">Correct / graded</th><th scope="col">Correct / all attempted</th></tr></thead>
+        <tbody>{models.map(model => {
+          const totals = data.totals[model];
+          return <tr key={model}><th scope="row">{modelLabel(model)}<small>{model}</small></th>
+            <ScoreCell stats={totals} />
+            <td>{totals.correct}/{totals.attempted} · {Math.round((100 * totals.correct) / Math.max(1, totals.attempted))}%
+              {totals.unscorable > 0 && <small>{totals.unscorable} unscorable counted as not correct</small>}</td></tr>;
+        })}</tbody>
       </table></div>
+      {data.baseline && <p className="text-sm">Always giving the most common answer in each cell would score {data.baseline.correct}/{data.baseline.tasks}
+        {" "}({Math.round((100 * data.baseline.correct) / data.baseline.tasks)}%). Compare each model with that line, and prefer the
+        all-attempted column when many replies were unscorable.</p>}
       <h3 className="font-semibold">{data.groupLabel}</h3>
       <div className="table-scroll"><table className="score-table wide-scores" style={{ "--model-count": models.length } as CSSProperties}>
         <thead><tr><th scope="col">{sweep ? "Difficulty" : "Skill"}</th>

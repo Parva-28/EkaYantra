@@ -2,7 +2,7 @@ from backend import judge_summary
 
 
 def _row(group, **models):
-    return dict(family="f", questionType="q", group=group, models=models)
+    return dict(family="f", questionType="q", group=group, models=models, majorityBaseline=2, tasks=4)
 
 
 def _stats(correct, graded):
@@ -53,6 +53,7 @@ def test_page_states_only_what_the_reports_contain():
     page = judge_summary.render(None, cross, None)
 
     assert "85% to 25%" in page
+    assert "would score 12/24 (50%)" in page  # six rows x majority count 2, out of six rows x 4 tasks
     assert "spatial reasoning was the hardest skill (50%)" in page  # (24 + 6) / 60 pooled over both models
     assert "read charts the easiest (60%)" in page
     assert "<script" not in page

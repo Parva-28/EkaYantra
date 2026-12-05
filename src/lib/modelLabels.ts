@@ -3,6 +3,7 @@ const modelNames: Record<string, string> = {
   "SmolVLM-500M-Instruct-Q8_0": "SmolVLM 500M Instruct",
   "nemotron-3.5-super-vl": "Nemotron 3.5 Super VL",
   "nemotron-3.5-super-vl-120b-a12b": "Nemotron 3.5 Super VL 120B",
+  "nemotron-3-nano-omni-30b-a3b-reasoning": "Nemotron 3 Nano Omni 30B",
   "qwen3.8-27b": "Qwen 3.8 27B",
   "gemma-4-31b-it": "Gemma 4 31B",
   "gemma-4-26b-a4b-it": "Gemma 4 26B A4B",

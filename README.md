@@ -2,7 +2,7 @@
 
 EkaYantra is a visual reasoning task factory and evaluation workspace built for the **Innodata AI Hackathon — Track 2 (Visual Task Factory)**.
 
-The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study) runs all 20 image families and 36 question types through three hosted vision models.
+The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs all 20 image families and 36 question types through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. [Results at a glance](#results-at-a-glance) summarises both.
 
 ## Quickstart
 
@@ -20,7 +20,7 @@ No credentials are needed to review saved results. To run new evaluations, copy 
 
 ## Project report and reviewer guide
 
-**Status on 4 December 2026.** The core Track 2 workflow is implemented. A user can generate a fresh visual question, inspect its independently derived answer, evaluate a configured vision model and reopen the saved evidence. The primary submission studies network reachability. The other families demonstrate how the factory extends to additional domains.
+**Status on 5 December 2026.** The core Track 2 workflow is implemented. A user can generate a fresh visual question, inspect its independently derived answer, evaluate a configured vision model and reopen the saved evidence. The primary submission studies network reachability. The other families demonstrate how the factory extends to additional domains.
 
 **Problem.** A red cross on a network diagram means one connection failed. An operator still needs to know whether the service is reachable. A false Yes can conceal an outage. A false No can trigger unnecessary escalation. EkaYantra tests the visual skill of tracing active links. The benchmark uses simplified diagrams and makes no operational prediction about a production network.
 
@@ -43,6 +43,52 @@ The [submission film](submission/video/EkaYantra_Submission.mp4) runs 3:26. Foll
 | Backup survives | 4/4 | 4/4 | 2/4 |
 
 Both models attempted 16. One Qwen request had an interrupted outcome and one Nemotron reply was unscorable on a different diagram. Each model therefore graded 15 individually. The table restricts both to their shared gradable inputs. Earlier protocols, local runs, the ten-task pilot and simulated baselines have separate results.
+
+### Results at a glance
+
+Everything below is saved in the repository and reproducible offline. Open **Method** for the live tables, or `submission/READ-IN-2-MINUTES.html` in the release for a two-minute summary.
+
+**Network reachability, the primary study** (16 frozen diagrams and a 16-diagram holdout of different topologies, one-word Yes/No prompt, identical inputs for every model). Always answering Yes scores 12/16 overall and 4/8 on the failed-link diagrams.
+
+| Model | Frozen 16 | Unseen holdout 16 | Failed-link diagrams (8) |
+|---|---:|---:|---:|
+| Mistral Large 4 (about 1T, NVIDIA Build) | 16/16 | 16/16 | 8/8 |
+| Qwen 3.8 (27B, Groq) | 15/15 graded, 1 request interrupted | not run | 8/8 |
+| Nemotron 3.5 Super VL (120B, OpenRouter free route) | 7/15 graded, 1 unscorable | not run | 3/8 |
+| Qwen3-VL (2B, local) | 13/16 | 12/16 | 5/8 |
+| SmolVLM (0.5B, local) | 12/16 | 12/16 | 4/8 |
+
+**Every image family** (20 families, 36 question types, 4 frozen medium-difficulty tasks each, 144 tasks). Always giving the most common answer in each cell would score 70/144 (49%).
+
+| Model | Correct / graded | Correct / all 144 attempted | Unscorable |
+|---|---:|---:|---:|
+| Mistral Large 4 (about 1T) | 137/138 (99%) | 137/144 (95%) | 6 |
+| Nemotron 3.5 Super VL (120B, NVIDIA Build, thinking off) | 86/113 (76%) | 86/144 (60%) | 31 |
+| Nemotron 3 Nano Omni (30B, 3B active) | 100/144 (69%) | 100/144 (69%) | 0 |
+| Qwen3-VL (2B, local) | 69/124 (56%) | 69/144 (48%) | 20 |
+| SmolVLM (0.5B, local) | 50/136 (37%) | 50/144 (35%) | 8 |
+
+**Difficulty sweep** (six question types at easy, medium and hard, 4 tasks per cell, 72 tasks, baseline 33/72). Correct / graded:
+
+| Model | Easy | Medium | Hard |
+|---|---:|---:|---:|
+| Mistral Large 4 | 24/24 | 24/24 | 23/23 |
+| Nemotron 3.5 Super VL (120B) | 19/22 | 16/22 | 15/22 |
+| Nemotron 3 Nano Omni (30B) | 19/24 | 19/24 | 12/24 |
+| Qwen3-VL (2B) | 14/24 | 16/24 | 13/24 |
+| SmolVLM (0.5B) | 11/24 | 10/24 | 16/24 |
+
+**What these results support, and what they do not.**
+
+- Accuracy follows model size in the cross-family study, from 99% at about 1T parameters to 37% at 0.5B. The 0.5B model scored below the always-most-common-answer line, and the 2B model was level with it, so neither is reading these images reliably.
+- Tracing connections was the hardest skill. Pooled over all five models it scored 48%, against 62% for spatial reasoning, 75% for map reading, 76% for charts and 82% for tables and documents. Mistral traced 29/29 while the other four models scored between 25% and 50%.
+- Format discipline is a separate weakness. Nemotron 120B left 22% of its replies unscorable, usually reasoning with the answer buried at the end, so its 76% graded accuracy falls to 60% when every attempt counts. Nano 30B never had that problem and scores higher on the all-attempted measure.
+- Difficulty hurt the middle of the size range: Nano fell from 79% to 50% and Nemotron 120B from 86% to 68% between easy and hard, while Mistral stayed at 100%. The two small models sit near chance at every level, so the sweep says nothing about a trend for them. The small SmolVLM rise at hard is noise.
+- Four tasks per cell, one answer-format instruction per question type and one protocol per model make these screening results. They show where to look. They are not rankings. The skill groups are my own assignment of families to skills.
+- Qwen 3.8 (27B) appears only in the network study: Groq's free plan allows 200,000 tokens a day (about 95 image requests), which cannot cover the 216 tasks of the two broader studies.
+- The organizers do not publish which models count as frontier. Mistral Large 4 is the largest model tested and an open-weight model of about 1T parameters. Eligibility is still unconfirmed.
+
+Three corrections made during these studies are part of the record rather than hidden: a comparison-question answer-format mismatch (references said "Series Alpha" while the instruction asked for "Alpha"), a symmetric rule that a label question needs a bare label (a sentence or paragraph is unscorable for every model), and an ambiguous object-scene prompt (several objects share a colour, so the instruction now asks for colour and shape and replies from the old prompt were retired and re-requested). Each is covered by tests, and rescoring notes are saved on every changed run.
 
 ### Website control guide
 
@@ -73,13 +119,14 @@ Braces in paths denote saved record IDs. Multiple buttons that perform the same 
 
 ### Model inventory
 
-Snapshot from the running backend’s `/api/models` and `/api/evaluation/options` on 4 December. A saved successful check is historical. Availability and quotas can change. Reading these endpoints made no inference requests.
+Snapshot from the running backend’s `/api/models` and `/api/evaluation/options` on 4 December, with the 5 December study runs added. A saved successful check is historical. Availability and quotas can change. Reading these endpoints made no inference requests.
 
 | Provider / runtime | Exact model or role | Operational evidence |
 |---|---|---|
 | OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | Selectable. Last recorded check succeeded. Current matched hosted run has 7 correct on the 14 shared gradable diagrams. |
-| NVIDIA Build | `mistralai/mistral-large-4-1t-a52b` | Selectable. Last recorded check failed. A configured key alone does not establish a successful answer. |
-| Groq | `qwen/qwen3.8-27b` | Dedicated hosted benchmark runner. Saved real study. Inspect it through Method or saved results. Its hosted Qwen is different from the 2B local model. |
+| NVIDIA Build | `mistralai/mistral-large-4-1t-a52b` | About 1T parameters (52B active). Saved real runs: 16/16 on the frozen network benchmark, 16/16 on the holdout, and the cross-family and difficulty studies. Trial credits, no retries. |
+| NVIDIA Build | `nvidia/nemotron-3.5-super-vl-120b-a12b`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Run only through `backend.cross_family`, thinking switched off. They are not offered in the evaluation picker, which lists the configured Mistral model. |
+| Groq | `qwen/qwen3.8-27b` | Dedicated hosted benchmark runner. Saved real study. Inspect it through Method or saved results. Its hosted Qwen is different from the 2B local model. The free plan's 200,000 tokens a day limits it to about 95 image requests, so it is in the network study only. |
 | Google AI Studio / historical OpenRouter | `gemma-4-31b-it` on the direct runner, earlier Gemma routes through OpenRouter | Earlier attempts include access and rate-limit failures. Retained for provenance. Outside the two active hosted picker options above. |
 | Cloudflare Workers AI | `@cf/black-forest-labs/flux-1-schnell` | Text-to-image generator for custom scenes. Last recorded generation check succeeded. Visual answer grading uses a separate evaluator. |
 | Local llama.cpp | `local/Qwen3VL-2B-Instruct-Q4_K_M` and `local/SmolVLM-500M-Instruct-Q8_0` | Both weight files and vision projectors are installed in `.runtime/local-vision/`. Both servers reported offline during this review. The picker can display them disabled. Saved runs remain readable. |
@@ -105,6 +152,8 @@ These are individual saved runs from the focused submission snapshot. A study ca
 | [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `nvidia/nemotron-3.5-super-vl:free` | 7/15 | 16/16 | 1 | 0 |
 | [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `google/gemma-4-31b-it:free` | 0/0 | 1/16 | 0 | 1 |
 | [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `nvidia/nemotron-3.5-super-vl:free` | 13/14 | 16/16 | 2 | 0 |
+| [holdout](http://127.0.0.1:8352/experiments/77fdea2b348b42c9b31a7096d053da79) | `mistralai/mistral-large-4-1t-a52b` | 16/16 | 16/16 | 0 | 0 |
+| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `mistralai/mistral-large-4-1t-a52b` | 16/16 | 16/16 | 0 | 0 |
 | [pilot](http://127.0.0.1:8352/experiments/ed03e8677bd74beaa97d424e461fe8c8) | `google/gemini-2.5-flash-lite` | 6/10 | 10/10 | 0 | 0 |
 | [pilot](http://127.0.0.1:8352/experiments/ed03e8677bd74beaa97d424e461fe8c8) | `openai/gpt-4o-mini` | 7/10 | 10/10 | 0 | 0 |
 
@@ -130,6 +179,29 @@ A 0/0 entry has no graded denominator. Localhost links above use the presentatio
 - **Previously checked:** 120 backend tests passed. Production build, TypeScript and lint passed. The new-user tour was exercised at desktop and phone widths. This report update inspected source, release evidence and current provider status. It did not re-execute every control or run a new inference.
 - **Before submission:** have a new human return the independent-review form, confirm any portal-specific upload limits and accepted frontier models, and rehearse the full site on the presentation machine. Docker startup remains unverified on this workstation. Localhost links work only on the machine running the site.
 - **After submission:** prioritize additional independently frozen topologies, report replicated subgroup results, and investigate grounded route explanations. Keep protocol changes versioned. A model’s wrong reply supports a hypothesis about its mistake, not a claim about its internal reasoning.
+
+### Cross-family study and difficulty sweep
+
+Both studies are frozen the same way as the network benchmark: a manifest in `benchmarks/` fixes every family, question type, seed and the SHA-256 of every clean PNG (`cross-family-v1.json`, `difficulty-sweep-v1.json`). Each model receives the clean image, the question, its assumptions and one answer-format line. Replies are graded locally against the independently computed reference. Request settings, raw replies, per-reply latency and any rescoring note are saved on each run.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.cross_family --verify                  # regenerate all 144 tasks from their seeds and compare every PNG hash
+.\backend\.venv\Scripts\python.exe -m backend.cross_family --plan                    # requests still needed per model, no inference
+.\backend\.venv\Scripts\python.exe -m backend.cross_family --run MODEL               # evaluate one model, zero retries inside a set
+.\backend\.venv\Scripts\python.exe -m backend.cross_family --report                  # write submission/CROSS-FAMILY-FINDINGS.md and the results JSON
+.\backend\.venv\Scripts\python.exe -m backend.cross_family --study difficulty --verify   # the same for the difficulty sweep
+.\backend\.venv\Scripts\python.exe -m backend.nvidia_benchmark --run                 # Mistral Large 4 on the frozen network benchmark and the holdout
+```
+
+Rules that apply to every model alike:
+
+- **One request per task, no retries.** A set that times out is retried in a later pass, never inside the same run. Quota and access errors stop that model.
+- **Label answers must be bare labels.** A sentence or paragraph is unscorable, whether or not it mentions the right label, so a verbose model is neither rewarded nor charged with a wrong answer. Unscorable replies are listed in every table and counted as not correct in the all-attempted column.
+- **Answer formats are versioned.** When an instruction changes, replies from the older format are retired from the scorecard and the set is requested again. Object-scene occlusion and relative-position moved to revision 2 after every model answered with only a colour, which several objects can share.
+- **Free tiers only.** NVIDIA Build trial credits, Groq's free plan and local llama.cpp. Reasoning is switched off where the endpoint supports it, so replies stay short.
+- **Models compared on the same cells.** The Method page, the workspace card and the two-minute page rank only the models that finished the same question types, and drop the least-covered model if that keeps more of the comparison.
+
+Limits worth knowing: four tasks per cell is small, the grouping of families into skills is mine, local models are quantised (Q4_K_M and Q8_0), and thinking-mode settings differ between endpoints, so the 120B Nemotron in the cross-family study (NVIDIA Build, thinking off) is not the same run as the one in the network study (OpenRouter free route).
 
 ### Synthetic generator registry
 
@@ -202,7 +274,7 @@ Run the saved evidence audit with:
 
     .\backend\.venv\Scripts\python.exe -m backend.submission_audit
 
-The report is saved to submission/requirement-evidence.json. The screenshots' requirement for frontier models remains subject to confirmation of model eligibility. The saved hosted pilot uses GPT-4o mini and Gemini 2.5 Flash-Lite. No stronger-model run is claimed.
+The report is saved to submission/requirement-evidence.json. The screenshots' requirement for frontier models remains subject to confirmation of model eligibility, because the organizers publish no list. The saved hosted pilot uses GPT-4o mini and Gemini 2.5 Flash-Lite. The strongest evidence is Mistral Large 4 (an open-weight model of about 1T parameters), which scored 16/16 on the frozen network benchmark and 16/16 on its holdout. Closed models such as GPT-5-class or Gemini Pro were not run because their APIs need paid access.
 
 ## Supported Image Families & Question Types
 

@@ -116,16 +116,24 @@
 
 06:51  Fourteen of sixteen had gradable replies from both models. A missing or unscorable answer stays visible.
 
-06:59  Results JSON carries the grading evidence. The benchmark ZIP contains clean inputs for an external evaluator.
+06:59  On the original network benchmark, Mistral Large 4, an open-weight model of about a trillion parameters, answered all sixteen diagrams correctly. On the unseen holdout it again got sixteen out of sixteen.
 
-07:08  Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
+07:13  Beyond networks, the same factory generated all twenty image families and thirty-six question types, and sent them to five models. Mistral got ninety-nine percent of its graded answers right. The smallest model got thirty-seven. Always guessing the commonest answer scores forty-nine.
 
-07:16  This is the package downloaded in the walkthrough. Expand a task locally to check its answer without the website.
+07:31  Here is where models differ by skill. Mistral traced all twenty-nine connection questions correctly. The other four models managed between a quarter and a half.
 
-07:24  A separate blind review lets a human record a verdict without seeing the answer key.
+07:42  Now difficulty. From easy to hard, the thirty-billion Nemotron falls from seventy-nine percent to fifty. Mistral stays at a hundred. The two small models sit near chance, so I draw no trend from them.
 
-07:30  The extracted hosted study opens offline. This is the saved case behind the comparison.
+07:55  Results JSON carries the grading evidence. The benchmark ZIP contains clean inputs for an external evaluator.
 
-07:37  Open the replies before revealing the answer. The two models disagree about the very same diagram.
+08:04  Download judge package bundles the clean inputs, verified answers and saved responses for independent review.
 
-07:45  The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission.
+08:12  This is the package downloaded in the walkthrough. Expand a task locally to check its answer without the website.
+
+08:20  A separate blind review lets a human record a verdict without seeing the answer key.
+
+08:26  The extracted hosted study opens offline. This is the saved case behind the comparison.
+
+08:33  Open the replies before revealing the answer. The two models disagree about the very same diagram.
+
+08:41  The direct link failed, but routers two, five and six still connect A to B. I am Parva Chhatrola. This is EkaYantra, my Visual Task Factory submission.

@@ -4,13 +4,15 @@ Six question types at easy, medium and hard difficulty. Harder means more struct
 
 ## Totals
 
-| Model | Correct / graded | Accuracy | Unscorable | Request errors | Attempted |
-|---|---:|---:|---:|---:|---:|
-| `mistralai/mistral-large-4-1t-a52b` | 71/71 | 100% | 1 | 0 | 72 |
-| `nvidia/nemotron-3.5-super-vl-120b-a12b` | 50/66 | 76% | 6 | 0 | 72 |
-| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | 50/72 | 69% | 0 | 0 | 72 |
-| `local/Qwen3VL-2B-Instruct-Q4_K_M` | 43/72 | 60% | 0 | 0 | 72 |
-| `local/SmolVLM-500M-Instruct-Q8_0` | 37/72 | 51% | 0 | 0 | 72 |
+| Model | Correct / graded | Accuracy | Correct / attempted | Unscorable | Request errors | Attempted |
+|---|---:|---:|---:|---:|---:|---:|
+| `mistralai/mistral-large-4-1t-a52b` | 71/71 | 100% | 71/72 (99%) | 1 | 0 | 72 |
+| `nvidia/nemotron-3.5-super-vl-120b-a12b` | 50/66 | 76% | 50/72 (69%) | 6 | 0 | 72 |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | 50/72 | 69% | 50/72 (69%) | 0 | 0 | 72 |
+| `local/Qwen3VL-2B-Instruct-Q4_K_M` | 43/72 | 60% | 43/72 (60%) | 0 | 0 | 72 |
+| `local/SmolVLM-500M-Instruct-Q8_0` | 37/72 | 51% | 37/72 (51%) | 0 | 0 | 72 |
+
+Always giving the most common answer in each cell would score 33/72 (46%). Correct / attempted counts every reply a model sent, so a model with many unscorable replies (answers buried in reasoning or sentences) is not flattered by the graded-only figure.
 
 ## By difficulty
 

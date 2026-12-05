@@ -128,7 +128,7 @@ def inspect(store):
         ))
     return dict(primary=PRIMARY,pilot=PILOT,holdout=HOLDOUT,hosted=HOSTED,routeEvidence=route_evidence,
         studies=studies,hostedPair=hosted_pair_metrics(store.tasks(HOSTED),store.evaluations(HOSTED)),experiments=experiments,checks=checks,
-        frontierStatus="Needs confirmation. Saved hosted multimodal evaluations exist. Eligibility as frontier models has not been established.",
+        frontierStatus="Needs confirmation. The organizers publish no list of accepted models. Mistral Large 4 (about 1T parameters) scored 16/16 on the frozen benchmark and its holdout, and several other hosted and local models are saved. Closed frontier models were not run because their APIs need paid access.",
         weights={"Working Implementation":25,"Accuracy & Validation":25,"Meaningful Variation":20,"Originality & Engineering":15,"Practical Impact & Clarity":15})
 
 

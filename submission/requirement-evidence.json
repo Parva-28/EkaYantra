@@ -23,21 +23,21 @@
       "study": "cross-family-v1",
       "totals": {
         "mistralai/mistral-large-4-1t-a52b": {
-          "correct": 100,
-          "graded": 101,
-          "unscorable": 3,
+          "correct": 137,
+          "graded": 138,
+          "unscorable": 6,
           "error": 0,
-          "attempted": 104
+          "attempted": 144
         },
         "nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "correct": 87,
-          "graded": 118,
-          "unscorable": 26,
+          "correct": 86,
+          "graded": 113,
+          "unscorable": 31,
           "error": 0,
           "attempted": 144
         },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
-          "correct": 96,
+          "correct": 100,
           "graded": 144,
           "unscorable": 0,
           "error": 0,
@@ -45,8 +45,8 @@
         },
         "local/Qwen3VL-2B-Instruct-Q4_K_M": {
           "correct": 69,
-          "graded": 132,
-          "unscorable": 12,
+          "graded": 124,
+          "unscorable": 20,
           "error": 0,
           "attempted": 144
         },

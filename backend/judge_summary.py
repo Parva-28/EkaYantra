@@ -122,14 +122,18 @@ def model_table(names, rows):
         s = pool([r["models"][m] for r in rows])
         unscorable = sum(r["models"][m].get("unscorable", 0) for r in rows)
         failed = sum(r["models"][m].get("error", 0) for r in rows)
+        attempted = s["graded"] + unscorable + failed
         cls = " class='weak'" if pct(**s) < 50 else ""
         body.append(f"<tr><td>{escape(short(m))}</td><td{cls}>{s['correct']}/{s['graded']} · {pct(**s)}%</td>"
-                    f"<td>{unscorable}</td><td>{failed}</td></tr>")
+                    f"<td>{s['correct']}/{attempted} · {pct(s['correct'], attempted)}%</td><td>{unscorable}</td><td>{failed}</td></tr>")
+    baseline = sum(r["majorityBaseline"] for r in rows)
+    tasks = sum(r["tasks"] for r in rows)
     return ("<h3>Accuracy on the shared question types</h3><div class='scroll'><table>"
-            "<tr><th>Model</th><th>Correct / graded</th><th>Unscorable</th><th>Request failed</th></tr>"
+            "<tr><th>Model</th><th>Correct / graded</th><th>Correct / all attempted</th><th>Unscorable</th><th>Request failed</th></tr>"
             + "".join(body) + "</table></div>"
-            "<p class='note'>Accuracy is correct over graded replies. Unscorable replies (no usable answer) and failed requests are "
-            "excluded from that denominator and shown here so they cannot inflate a score.</p>")
+            f"<p class='note'>Always giving the most common answer in each cell would score {baseline}/{tasks} ({pct(baseline, tasks)}%). "
+            "Unscorable replies (no usable answer, such as reasoning with the answer buried in it) and failed requests are left out of "
+            "the graded column and counted as not correct in the all-attempted column, so they cannot inflate a score.</p>")
 
 
 def render(evidence, cross, sweep):

@@ -39,6 +39,18 @@ These figures are tied to the exact tasks and protocols in results.json and requ
 
 Whether these models meet the organizer's frontier-model expectation remains to be confirmed. EkaYantra already supports configured hosted vision models, with deliberate request plans and the existing zero-price restriction.
 
+## A frontier-scale model, and every image family
+
+The organizers publish no list of accepted models, so we ran the largest open-weight vision model we could reach at no cost: Mistral Large 4, about one trillion parameters (52B active), through NVIDIA Build trial credits. It received the same frozen 16 diagrams and the same one-word Yes/No prompt as the other models, and scored **16/16**, with 4/4 on essential disconnections and 4/4 on surviving backups. On the unseen holdout of four new topologies it again scored **16/16**. The hosted Qwen 3.8 (27B) scored 15/15 graded and 8/8 on the failed-link diagrams. Nemotron 3.5 Super VL (120B) scored 3/8 there. The 2B and 0.5B local models scored 5/8 and 4/8.
+
+To show the factory is not a one-domain tool, the same pipeline generated **all 20 image families and 36 question types** (four frozen tasks each, 144 tasks, regenerable byte-for-byte from their seeds) and sent them to five models from 0.5B to about 1T parameters. Mistral scored 137/138 graded (99%). Nemotron 120B scored 86/113 graded but 60% when every attempt counts, because 22% of its replies were reasoning with no bare answer. Nano 30B scored 100/144 (69%), the 2B local model 69/124 (56%) and the 0.5B local model 50/136 (37%). Always giving the commonest answer in each cell scores 49%, so the two smallest models are not reading these images reliably. Tracing connections was the hardest skill, at 48% pooled over models, against 82% for tables and documents.
+
+A **difficulty sweep** (six question types at easy, medium and hard) shows where models break. Mistral stayed at 100%. Nemotron 120B fell from 86% to 68% and Nano 30B from 79% to 50%. The two smallest models sat near chance at every level, so no trend is claimed for them.
+
+Auditing the replies found three flaws in our own task design and grading, which are reported rather than hidden. A comparison question's reference said "Series Alpha" while the instruction asked for "Alpha". Label answers were graded inconsistently depending on reply length, so one rule now holds for every model: a label question needs a bare label, and a sentence is unscorable. And object-scene prompts were ambiguous, because several objects share a colour and every model answered with the colour alone, so the instruction now asks for colour and shape and the old replies were retired and requested again. Each fix has tests, and every changed run records a rescoring note.
+
+Limits: four tasks per cell is small, the skill grouping is ours, and Qwen 3.8 (27B) is in the network study only because Groq's free plan allows about 95 image requests a day. Closed frontier models were not run because their APIs need paid access.
+
 ## Investigating mistakes
 
 Judges can inspect the exact clean image, raw response, answer and proof. The judge challenge asks visitors to distinguish an essential failure from a surviving backup, then shows how saved real models answered those two Yes/No questions.

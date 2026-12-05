@@ -2,6 +2,10 @@
   "study": "difficulty-sweep-v1",
   "title": "Difficulty sweep",
   "groupLabel": "By difficulty",
+  "baseline": {
+    "correct": 33,
+    "tasks": 72
+  },
   "manifestFingerprint": "2e724eb0a26242d9a032391c0f516b5282defcb51c5b43efab5d86b1d6b7ca8c",
   "tasksPerCombination": 4,
   "gradeMismatches": 0,

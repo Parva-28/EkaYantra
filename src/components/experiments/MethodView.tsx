@@ -141,7 +141,7 @@ const requirements=[
  ["Reference answers validated independently of the model","NetworkX solves the active graph. A separately implemented BFS traverses its links. A disagreement rejects the generated batch."],
  ["Meaningful variation","Each set controls four conditions — original, rearranged, essential failure, and failure with a surviving backup. Seeds vary topology and failure position."],
  ["Evaluation and investigation of model strengths and weaknesses","Saved replies are graded with coverage counts, paired scores and an eight-failure breakdown. Open an individual reply to inspect its input and proof."],
- ["Frontier multimodal models","Hosted GPT-4o mini, Gemini 2.5 Flash-Lite and Nemotron replies are saved. Whether these meet the organizer’s frontier-model expectation needs confirmation."],
+ ["Frontier multimodal models","Mistral Large 4 (an open-weight model of about 1T parameters) scored 16/16 on the frozen benchmark and 16/16 on its unseen holdout. Qwen 3.8 (27B), Nemotron 3.5 Super VL (120B), Nemotron 3 Nano Omni (30B), GPT-4o mini, Gemini 2.5 Flash-Lite and two local models are also saved. The organizers publish no list of accepted models, so eligibility needs confirmation."],
 ];
 export function MethodView(){
  const {data,loading,error,retry}=useBackend<Audit>("/submission/evidence");
