@@ -24,8 +24,10 @@ interface TaskRow {
 }
 
 export const PASSING = ["Matched", "Pixels identical"];
-// Checks saved before pixels were compared only recorded byte matches.
-export const pixelsMatched = (counts: ReproducibilityRecord["counts"]) => counts.pixelsMatched ?? counts.imagesMatched;
+// Checks saved before pixels were compared only recorded byte matches. Identical bytes imply identical pixels;
+// anything less was never measured, so it is not reported as zero.
+export const pixelsMatched = (counts: ReproducibilityRecord["counts"]) =>
+  counts.pixelsMatched ?? (counts.imagesMatched === counts.expectedTasks ? counts.imagesMatched : undefined);
 
 export interface ReproducibilityRecord {
   id: string;
@@ -148,7 +150,7 @@ export function ReproducibilityPanel({ experimentId, seed, sets, taskCount, gene
     {running && <p role="status">Regenerating every task from the saved seed and settings in scratch storage. Saved images and model results are not touched.</p>}
     {error && <p role="alert">{error}</p>}
     {record && c && record.status !== "incomplete" && record.status !== "error" && <div className="repro-result" role="status">
-      <p><strong>Clean image pixels</strong> — {pixelsMatched(c)} of {c.expectedTasks} identical</p>
+      <p><strong>Clean image pixels</strong> — {pixelsMatched(c) === undefined ? "not measured by this earlier check; run it again" : `${pixelsMatched(c)} of ${c.expectedTasks} identical`}</p>
       <p><strong>PNG file bytes (SHA-256)</strong> — {c.imagesMatched} of {c.expectedTasks} identical{c.imagesMatched !== c.expectedTasks && pixelsMatched(c) === c.expectedTasks ? " · this system compresses PNG files differently; the pictures are the same" : ""}</p>
       <p><strong>Task records</strong> — {c.tasksMatched} of {c.expectedTasks} matched</p>
       <p className="text-sm">Regenerated from the saved seed and settings. Saved PNGs re-hashed: {c.baselineImagesMatched} of {c.expectedTasks} match their frozen hashes.
@@ -170,13 +172,17 @@ export function ReproducibilityPanel({ experimentId, seed, sets, taskCount, gene
         <tbody>{saved.data!.history!.map(item => <tr key={item.id}>
           <th scope="row">{new Date(item.finishedAt).toLocaleString()}</th>
           <td>{item.status === "verified" ? "Verified" : item.status}</td>
-          <td>{pixelsMatched(item.counts) ?? "—"}/{item.counts.expectedTasks}</td>
+          <td>{pixelsMatched(item.counts) === undefined ? "Not measured" : `${pixelsMatched(item.counts)}/${item.counts.expectedTasks}`}</td>
           <td>{item.counts.imagesMatched ?? "—"}/{item.counts.expectedTasks}</td>
           <td>{item.counts.tasksMatched ?? "—"}/{item.counts.expectedTasks}</td>
           <td className="font-mono">{item.regeneratedInputFingerprint?.slice(0, 16) ?? "—"}</td>
         </tr>)}</tbody>
       </table></div>
       <p className="text-sm">Each run regenerates the whole set from the saved seed. The same fingerprint every time is the repeatability evidence.</p>
+      {saved.data!.history!.some(item => (item.counts.imagesMatched ?? 0) < item.counts.expectedTasks) &&
+        <p className="text-sm">Where bytes differ but pixels match, this system compressed the PNG files differently from the one that
+          saved them (the saved images were made on Windows; Docker runs Linux). The pixels are what a model sees. Runs marked
+          “Not measured” were made before pixels were compared.</p>}
     </div>}
     {record && <p className="text-sm text-muted">Last checked {new Date(record.finishedAt).toLocaleString()} · Python {record.environment.python},
       Pillow {record.environment.pillow}, NetworkX {record.environment.networkx}. Full hashes are in the exported reproducibility report.</p>}
