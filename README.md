@@ -725,7 +725,7 @@ From the `ekayantra` folder, run both the frontend and backend together with per
 docker compose up --build
 ```
 
-Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`. Docker was not available on the development PC, so this path was checked by reading the files rather than by a container run.
+Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`. Verified on 5 December 2026 with Docker Desktop 4.101.0 (engine 29.10.1, WSL2) on Windows 11: both images built, the backend passed its health check, a fresh volume seeded all 102 experiments and 884 images, and every page, the study APIs and the six audit checks responded through the frontend container.
 
 ## Folder Guide
 
