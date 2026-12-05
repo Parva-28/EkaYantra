@@ -14,7 +14,6 @@ const steps = [
 const preference = "ekayantra.workspace-tour.v1";
 
 export function WorkspaceTour() {
-  const [seen, setSeen] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -23,15 +22,17 @@ export function WorkspaceTour() {
   const position = useRef(0);
   const step = index === null ? null : steps[index];
 
+  // A first visit opens the tour by itself. Without storage it stays closed, so it cannot reopen on every load.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      try { setSeen(localStorage.getItem(preference) === "seen"); } catch { /* Storage is optional. */ }
+      try { if (localStorage.getItem(preference) === "seen") return; } catch { return; }
+      position.current = window.scrollY;
+      setIndex(0);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
 
   function remember() {
-    setSeen(true);
     try { localStorage.setItem(preference, "seen"); } catch { /* The tour also works in memory. */ }
   }
 
@@ -75,15 +76,11 @@ export function WorkspaceTour() {
   }, [step]);
 
   return <>
-    <aside className={seen ? "workspace-tour-replay" : "workspace-tour-welcome"} aria-label="Workspace guide">
-      {!seen && <div><strong>New to EkaYantra?</strong><p>Follow one diagram from question to verified answer.</p></div>}
+    <aside className="workspace-tour-replay" aria-label="Workspace guide">
       <button ref={launcher} type="button" className="workspace-tour-start" onClick={() => {
         position.current = window.scrollY;
         setIndex(0);
-      }}><span aria-hidden="true">◎</span> {seen ? "Workspace tour" : "Take a quick tour"}</button>
-      {!seen && <button type="button" className="workspace-tour-dismiss" onClick={() => {
-        remember(); launcher.current?.focus();
-      }} aria-label="Dismiss tour invitation">×</button>}
+      }}><span aria-hidden="true">◎</span> Workspace tour</button>
     </aside>
     <dialog ref={dialog} className="workspace-tour-dialog" aria-labelledby="tour-title" aria-describedby="tour-description"
       onCancel={event => { event.preventDefault(); close(); }}>

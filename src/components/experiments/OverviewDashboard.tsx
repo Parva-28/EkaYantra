@@ -101,12 +101,12 @@ export function OverviewDashboard() {
 
   return (
     <div className="space-y-6">
-      <WorkspaceTour />
-      {pipelineItem ? <PipelineStrip experiment={pipelineItem.experiment} tasks={pipelineItem.tasks} />
-        : (remote.loading || remoteTasks.loading) && <p className="panel" role="status">Loading the pipeline: generate → reproduce → verify → evaluate…</p>}
       <BenchmarkOverview experiment={featured?.experiment} tasks={featured?.tasks ?? []}
         library={generatedTasks} loading={remote.loading || remoteTasks.loading}
         unavailable={Boolean(remote.error || remoteTasks.error)}>
+        <WorkspaceTour />
+        {pipelineItem ? <PipelineStrip experiment={pipelineItem.experiment} tasks={pipelineItem.tasks} />
+          : (remote.loading || remoteTasks.loading) && <p className="panel" role="status">Loading the pipeline: generate → reproduce → verify → evaluate…</p>}
         <FindingsCard />
       </BenchmarkOverview>
       <div className="space-y-4">

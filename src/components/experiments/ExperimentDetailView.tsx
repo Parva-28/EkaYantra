@@ -143,7 +143,7 @@ function ExperimentDetailContent({
 
           <div className="experiment-actions">
           {generated && isControlled && <a href={`/api/experiments/${experiment.id}/judge-package`}
-            download onClick={download} className="primary-action">Download judge package</a>}
+            download onClick={download} className="primary-action" title="Extract and open review.html. No install or API key needed.">Download offline evidence</a>}
           <details className="export-menu"><summary>{generated ? "More actions" : "Experiment actions"}</summary><div className="export-list">
             {generated && (
               <>

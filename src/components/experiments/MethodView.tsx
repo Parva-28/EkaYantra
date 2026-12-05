@@ -174,12 +174,12 @@ export function MethodView(){
  </section>
  <section className="panel space-y-4"><h2 className="text-xl font-semibold">Requirement-by-requirement evidence</h2>{requirements.map(([title,body])=><div key={title}><h3 className="font-semibold">{title}</h3><p>{body}</p></div>)}</section>
  <section className="panel space-y-4"><h2 className="text-xl font-semibold">How this addresses the judging criteria</h2><div className="review-images">{Object.entries(data.weights).map(([label,weight])=><div key={label}><h3 className="font-semibold">{label} · {weight}%</h3><p>{{
- "Working Implementation":"Generate, inspect, evaluate, reload and export through the website. The extracted judge package also works offline.",
+ "Working Implementation":"Generate, inspect, evaluate, reload and export through the website. The downloaded evidence package also works offline.",
  "Accuracy & Validation":"Independent graph solvers, render checks, per-image hashes and offline score recomputation make the reference and grading inspectable.",
  "Meaningful Variation":"Topology, layout and failed-link interventions test distinct visual challenges on controlled related diagrams.",
  "Originality & Engineering":"The judge challenge, image-hidden comparison, per-hop route checker and resumable saved investigations extend the core benchmark.",
  "Practical Impact & Clarity":"A concrete incident-triage scenario connects each wrong answer with a missed outage or unnecessary escalation."
  }[label]}</p></div>)}</div></section></>}
- <section className="panel space-y-4"><h2 className="text-xl font-semibold">Inspect and reproduce the evidence</h2><p>Open the judge ZIP, extract it and open review.html. The challenge, proofs and saved replies work without API credentials. The included verifier checks image hashes and recomputes grades. Additional image families, uploads and generated scenes are available as extensions. The submission’s controlled study centers on network diagrams.</p><a className="primary-action" href="/api/experiments/51e7ef3b6f794556bcbd29f3dd992375/judge-package">Download judge package</a></section>
+ <section className="panel space-y-4"><h2 className="text-xl font-semibold">Inspect and reproduce the evidence</h2><p>The offline evidence package holds the main benchmark’s images, proofs, saved replies and the challenge. The project’s verifier can check its image hashes and recompute its grades. Additional image families, uploads and generated scenes are available as extensions. The submission’s controlled study centers on network diagrams.</p><a className="primary-action" href="/api/experiments/51e7ef3b6f794556bcbd29f3dd992375/judge-package">Download offline evidence</a><p className="text-sm">Extract and open review.html. No install or API key needed.</p></section>
  </div>
 }
