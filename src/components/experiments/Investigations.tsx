@@ -75,7 +75,7 @@ export function Investigations(){
  {kind==="challenge"?<ChallengeFrame src={`/api/experiments/${id}/challenge`}/>:<>
  <section className="panel space-y-4"><h2>{kind==="blind"?"Test with the image hidden":"Check the model’s route"}</h2>
  <p>{kind==="blind"?"This comparison requires four frozen sets with eight failure diagrams, four Yes and four No. Always answering Yes scores 4/8 on that balanced set.":"Ask for a verdict and an ordered route. Each hop is checked against the saved graph."}</p>
- {chosen?<label className="form-field">Model<select value={chosen} disabled={busy||active} onChange={e=>{setModel(e.target.value);setPlan(undefined)}}>{models.map(m=><option key={m}>{m}</option>)}</select></label>
+ {chosen?<label className="form-field">Model<select value={chosen} disabled={busy||active} onChange={e=>{setModel(e.target.value);setPlan(undefined)}}>{models.map(m=><option key={m} value={m}>{modelLabel(m)}</option>)}</select></label>
  :options.data?<div role="status"><p><strong>No investigation model is connected in this install, so new requests cannot be sent.</strong></p>
  <p>This screen uses an OpenRouter free model or a local vision model. {history.data?.some(r=>r.kind===kind)?"Saved investigations are shown below, and the":"The"} Judge’s Challenge works without a model.</p>
  <Link className="enlarge" href="/models">See how to connect a model →</Link></div>

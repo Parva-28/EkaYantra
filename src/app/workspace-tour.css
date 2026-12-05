@@ -13,3 +13,6 @@
 .workspace-tour-actions{display:flex;align-items:center;gap:.35rem;margin-top:.8rem}.workspace-tour-actions button:first-child{margin-right:auto}.workspace-tour-actions button:hover,.workspace-tour-dismiss:hover{background:var(--accent-soft);color:var(--accent)}.workspace-tour-start:hover,.workspace-tour-actions .workspace-tour-next:hover{background:#093f30;color:white}
 .workspace-tour-dialog button:focus-visible,.workspace-tour-welcome button:focus-visible,.workspace-tour-replay button:focus-visible{outline:3px solid #578bca;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.workspace-tour-card{animation:tour-arrive .16s ease-out}@keyframes tour-arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+/* The welcome banner follows the dark theme instead of staying a pale block. */
+[data-theme=dark] .workspace-tour-welcome{background:linear-gradient(110deg,#23402f,#182a21 78%);color:#e8f6e0;border-color:#3a5e47;border-inline-start-color:#86ce6a}

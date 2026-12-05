@@ -57,7 +57,7 @@ export function TaskImage({
         <span>
           {explanation
             ? isScene && !task.annotation ? "Saved scene image" : "Explanation image · reviewer proof."
-            : isScene ? "Scene image" : "Clean question PNG · model input."}
+            : isScene ? (task.source === "User-uploaded image" ? "Uploaded image" : "Scene image") : "Clean question PNG · model input."}
         </span>
         <ImageViewer src={(explanation ? task.explanationImage || task.questionImage : task.questionImage)!} label={(explanation ? "Verification proof" : "Clean input") + " · " + task.title}/>
       </figcaption>

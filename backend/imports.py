@@ -29,7 +29,9 @@ def spreadsheet(encoded):
                 if any(values):
                     rows.append(values)
             if rows:
-                sheets.append(dict(name=sheet.title, rows=rows))
+                # Every row is padded to max_col, so drop the empty columns after the last one holding data.
+                width = max(i + 1 for values in rows for i, value in enumerate(values) if value)
+                sheets.append(dict(name=sheet.title, rows=[values[:width] for values in rows]))
         if not sheets:
             raise ValueError("The workbook has no readable data. Save formula results in Excel before importing.")
         return {"sheets": sheets}

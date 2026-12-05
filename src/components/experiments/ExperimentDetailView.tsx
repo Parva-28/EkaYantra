@@ -88,6 +88,7 @@ function ExperimentDetailContent({
   const isControlled = experiment.mode === "controlled-network-benchmark";
   const isComparison = isControlled || experiment.mode === "network-comparison";
   const isDescribedScene = experiment.mode === "described-scene";
+  const isUploaded = experiment.mode === "uploaded-images";
   const badge = getStatusBadgeProps(experiment);
 
   const handleDelete = async () => {
@@ -206,16 +207,16 @@ function ExperimentDetailContent({
             <dd className="mt-0.5 text-sm font-medium text-[#252A30]">
               {isComparison
                 ? (isControlled ? "Controlled Network Benchmark" : "Network comparison")
-                : QUESTION_TYPE_META[experiment.questionType]?.label ??
+                : isUploaded ? "Your own questions" : QUESTION_TYPE_META[experiment.questionType]?.label ??
                   experiment.questionType}
             </dd>
           </div>
           <div className="rounded-md border border-[#E4E1DB] bg-[#FFFEFB] px-3.5 py-2.5">
             <dt className="text-[11px] font-medium uppercase tracking-wide text-[#5A626C]">
-              {experiment.mode === "monthly-sales" || isDescribedScene ? "Verification" : "Difficulty"}
+              {experiment.mode === "monthly-sales" || isDescribedScene || isUploaded ? "Verification" : "Difficulty"}
             </dt>
             <dd className="mt-0.5 text-sm font-medium text-[#252A30]">
-              {experiment.mode === "monthly-sales" ? "Independently checked" : isDescribedScene ? (experiment.verificationStatus==="needs-review" ? "Needs review":"Human-verified") : DIFFICULTY_META[experiment.difficulty].label}
+              {experiment.mode === "monthly-sales" ? "Independently checked" : isUploaded ? "Human-verified" : isDescribedScene ? (experiment.verificationStatus==="needs-review" ? "Needs review":"Human-verified") : DIFFICULTY_META[experiment.difficulty].label}
             </dd>
           </div>
           <div className="rounded-md border border-[#E4E1DB] bg-[#FFFEFB] px-3.5 py-2.5">
@@ -229,10 +230,10 @@ function ExperimentDetailContent({
           </div>
           <div className="rounded-md border border-[#E4E1DB] bg-[#FFFEFB] px-3.5 py-2.5 col-span-2 sm:col-span-1">
             <dt className="text-[11px] font-medium uppercase tracking-wide text-[#5A626C]">
-              {isDescribedScene ? "Provider" : experiment.mode==="monthly-sales"?"Source":"Seed"}
+              {isDescribedScene ? "Provider" : experiment.mode==="monthly-sales"||isUploaded?"Source":"Seed"}
             </dt>
             <dd className="mt-0.5 text-sm font-mono font-medium text-[#252A30] truncate">
-              {isDescribedScene ? (activeTask.provider ?? "Cloudflare FLUX") : experiment.mode==="monthly-sales"?"User-provided data":experiment.seed}
+              {isDescribedScene ? (activeTask.provider ?? "Cloudflare FLUX") : experiment.mode==="monthly-sales"?"User-provided data":isUploaded?"Your uploaded images":experiment.seed}
             </dd>
           </div>
         </dl>)}
@@ -255,8 +256,10 @@ function ExperimentDetailContent({
         <>
           <div className="rounded-md border border-[#E4E1DB] bg-[#FFFEFB] px-4 py-3 text-xs text-[#5A626C] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <span>
-              {generated
-                ? `Generated and independently checked: ${tasks.length} of ${experiment.requestedTaskCount} requested tasks. Task ${selectedTaskIndex + 1} of ${tasks.length}.`
+              {isUploaded
+                ? `Your images, with reference answers you confirmed: task ${selectedTaskIndex + 1} of ${tasks.length}.`
+                : generated
+                ? `Generated and independently checked: ${tasks.length} of ${experiment.requestedTaskCount ?? tasks.length} requested tasks. Task ${selectedTaskIndex + 1} of ${tasks.length}.`
                 : `Example: static fixture preview (${selectedTaskIndex + 1} of ${tasks.length}). Not independently generated or verified.`}
             </span>
 
@@ -303,7 +306,7 @@ function ExperimentDetailContent({
                     Prompt question
                   </h2>
                   <span className="text-xs text-[#5A626C]">
-                    {DIFFICULTY_META[activeTask.difficulty].label}
+                    {isUploaded ? "Your question" : DIFFICULTY_META[activeTask.difficulty].label}
                   </span>
                 </div>
                 <p className="text-base font-medium leading-relaxed text-[#252A30]">

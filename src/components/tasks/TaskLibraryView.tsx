@@ -45,6 +45,10 @@ function getFamilyLabel(familyId: ImageFamilyId): string {
   );
 }
 
+function questionLabel(task: VisualTask): string {
+  return task.source === "User-uploaded image" ? "Your own question" : QUESTION_TYPE_META[task.questionType].label;
+}
+
 export function TaskLibraryView() {
   const remote = useBackend<VisualTask[]>("/tasks");
   const [searchQuery, setSearchQuery] = useState("");
@@ -347,7 +351,7 @@ export function TaskLibraryView() {
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#5A626C]">
                     <span>{getFamilyLabel(task.family)}</span>
                     <span>·</span>
-                    <span>{QUESTION_TYPE_META[task.questionType].label}</span>
+                    <span>{questionLabel(task)}</span>
                     {task.questionType !== "described-scene" && <>
                     <span>·</span>
                     <span>{DIFFICULTY_META[task.difficulty].label}</span>
@@ -370,7 +374,7 @@ export function TaskLibraryView() {
                   </h2>
                   <p className="text-xs text-[#5A626C]">
                     {getFamilyLabel(selectedTask.family)} ·{" "}
-                    {QUESTION_TYPE_META[selectedTask.questionType].label}
+                    {questionLabel(selectedTask)}
                     {selectedTask.source && <> · {selectedTask.source}</>}
                     {selectedTask.questionType !== "described-scene" && !selectedTask.source && <>
                       {" · "}{DIFFICULTY_META[selectedTask.difficulty].label} · Seed{" "}

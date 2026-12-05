@@ -28,9 +28,7 @@ No credentials are needed to review saved results. To run new evaluations, copy 
 
 ### Three-minute demo
 
-For the primary network benchmark, start with the [benchmark demo](submission/video/EkaYantra_Benchmark_Demo.mp4) (2:06, [shot list](submission/video/Benchmark-demo-shots.md)): it shows the Generate → Reproduce → Verify → Evaluate pipeline on the workspace, regenerates the set live, puts a saved and a regenerated image side by side with identical SHA-256 hashes, shows the same fingerprint across repeated runs, follows one task through both solvers, compares the two failed-link cases, shows the saved replies and opens the exported judge package offline.
-
-The [submission film](submission/video/EkaYantra_Submission.mp4) runs 4:09. Follow a monthly sales question from the clean chart to its calculation and saved Qwen reply, then inspect a river-gauge error, a hosted network comparison, Mistral Large 4 on the frozen benchmark and the cross-family results. The [full product walkthrough](submission/video/EkaYantra_Full_Walkthrough.mp4) runs 8:52 and covers all nine frontend routes, all 20 library families and the difficulty sweep. Both films include English narration and captions. The [timestamped shot list](submission/video/Shot-list.md) identifies the screen, action and outcome for each chapter. In the extracted release, open the `video` directory.
+New demonstration videos are being prepared and are not part of this version. The steps below walk through the primary network benchmark live.
 
 1. Open **Workspace**. Ask the judge, “If this link fails, can Computer A still reach Server B?” Let them trace the clean diagram.
 2. Open **Create experiment → Network diagrams**, select the controlled benchmark mode and generate one set. Show the original, rearranged, essential-failure and backup-route images. The original and rearranged share every link. Each failure starts from the original layout and changes a different single link. Expected answers in that order are Yes, Yes, No, Yes.
@@ -374,7 +372,7 @@ Custom inputs add monthly sales charts (`highest-sales`, `lowest-sales`, `larges
   - A **clean question PNG** (`/api/tasks/{id}/image`, named `{opaque_id}.png`) with embedded legend and **zero answer overlays** (model-input image).
   - A separate **explanation PNG** (`/api/tasks/{id}/explanation`) shown only inside the collapsible Reference Answer panel.
 - **Dataset export & persistence:** Experiments, tasks, verification evidence, and rejections persist in SQLite (`ekayantra.sqlite3`) and `backend/data/images/`. Generated batches can be exported as JSON (`/api/experiments/{id}/export`) or deleted (`/api/experiments/{id}`).
-- **Honest fixture & evaluation status:** Built-in static examples remain clearly labeled `Example · fixture`, local uploads remain `Unverified`, and model evaluation is available for backend-generated experiments when configured.
+- **Honest evaluation status:** Saved test-fixture runs are labeled as fixtures, uploads count as verified only after you confirm each reference answer, and model evaluation is available for backend-generated experiments when configured.
 
 ## How data moves through EkaYantra
 
@@ -766,7 +764,7 @@ ekayantra/
 ├── package.json              # Frontend dependencies and scripts
 ├── pytest.ini                # Test discovery limited to backend/tests
 ├── benchmarks/               # Frozen manifests: network benchmark, holdout, comparison, cross-family
-├── submission/               # Problem brief, audits, evidence JSON, judge ZIPs and videos
+├── submission/               # Problem brief, audits, evidence JSON, and judge ZIPs
 ├── backend/
 │   ├── Dockerfile            # Python 3.12 FastAPI + NetworkX + Pillow container
 │   ├── requirements.txt      # Pinned Python backend dependencies

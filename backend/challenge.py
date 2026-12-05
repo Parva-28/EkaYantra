@@ -58,7 +58,14 @@ button:focus-visible{outline:3px solid #315b85;outline-offset:3px}button[aria-pr
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article{background:#fffefb;border:1px solid #d4dce1;border-radius:12px;padding:18px;min-width:0}img{width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.primary{background:#315b85;color:white}dialog{width:min(1100px,96vw);border:1px solid #9baebf;border-radius:12px}dialog::backdrop{background:#182330c0}
 #outcome{font-weight:600}.reply{border-top:1px solid #d4dce1;padding:12px 0}small{display:block;color:#485e70}@media(max-width:650px){.grid{grid-template-columns:1fr}}
-</style><h1>Judge’s Challenge</h1><p id="question"></p><p>Choose Network A or Network B, then reveal the proof.</p>
+/* Follows the website's theme; the diagrams keep their own white background. */
+[data-theme=dark]{color-scheme:dark}[data-theme=dark] body{background:#101921;color:#edf2f5}[data-theme=dark] :is(article,button,dialog){background:#1b2834;color:#edf2f5;border-color:#405260}
+[data-theme=dark] button[aria-pressed=true]{background:#263d50;outline-color:#98c6f0}[data-theme=dark] .primary{background:#355e85;color:white}[data-theme=dark] .reply{border-color:#405260}[data-theme=dark] small{color:#b7c7d3}
+</style>
+<script>
+function theme(){try{document.documentElement.dataset.theme=localStorage.getItem('ekayantra-theme')==='dark'?'dark':'light'}catch{}}
+theme();addEventListener('storage',theme);
+</script><h1>Judge’s Challenge</h1><p id="question"></p><p>Choose Network A or Network B, then reveal the proof.</p>
 <div id="choices" class="grid"></div><p id="outcome" aria-live="polite"></p><div class="actions"><button class="primary" id="reveal" disabled>Reveal proof</button><button id="next">Try another pair</button></div>
 <section id="proof" hidden></section><dialog id="zoom" aria-label="Enlarged network"><form method="dialog"><button>Close</button></form><img id="large" alt="Enlarged network"></dialog>
 <script id="pairs" type="application/json">__DATA__</script>

@@ -23,7 +23,7 @@ export function SceneProof({task,oval,onMark,proof,setProof}:{task:VisualTask;ov
       <button className="choice" aria-pressed={proof} onClick={()=>setProof(true)}>Verification proof</button></div>
     {!proof || reviewed ? <TaskImage task={task} explanation={proof}/> :
     <>
-      <p>Mark the object and confirm the answer.</p>
+      <p>Drag on the image to draw an oval around the object, then confirm the answer.</p>
       <div className="relative touch-none select-none cursor-crosshair" aria-label="Draw an oval on the image"
         onPointerDown={e=>{if (!e.isPrimary || e.button!==0) return; e.currentTarget.setPointerCapture(e.pointerId);anchor.current=position(e);setDrag(bounds(anchor.current,anchor.current));}}
         onPointerMove={e=>{if(anchor.current && e.isPrimary)setDrag(bounds(anchor.current,position(e)));}}

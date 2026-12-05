@@ -13,6 +13,26 @@ from .submission_audit import PRIMARY, PILOT, HOSTED, HOLDOUT, inspect
 from .judge_package import make_judge_package, verify_package
 from .visual_readback import audit_html, hosted_case
 
+WALKTHROUGH = "EkaYantra-walkthrough.mp4"
+
+
+def video_assets(root):
+    """Videos are optional: ship whatever is saved in submission/ (or beside an extracted source folder)."""
+    for base in (root/"submission", root.parent):
+        found = [(base/WALKTHROUGH, WALKTHROUGH)] if (base/WALKTHROUGH).is_file() else []
+        found += [(path, f"video/{path.name}") for path in sorted((base/"video").glob("*")) if path.is_file()]
+        if found:
+            return found
+    return []
+
+
+def video_notes(names):
+    """The review-page link and START-HERE lines for the videos actually shipped."""
+    link = f' &middot; <a href="{WALKTHROUGH}">Watch the walkthrough</a>' if WALKTHROUGH in names else ""
+    films = [name for name in names if name.endswith(".mp4")]
+    text = f"Videos: {', '.join(films)}.\n" if films else ""
+    return link, text
+
 
 def main():
     root=Path(__file__).resolve().parent.parent
@@ -28,6 +48,8 @@ def main():
     (submission/"investigations-judge-package.zip").write_bytes(judge)
     destination=submission/"EkaYantra-submission.zip"
     pending=submission/".EkaYantra-submission.zip.tmp"
+    videos=video_assets(root)
+    video_link,video_text=video_notes([name for _,name in videos])
     studies=[(study,cross_family.report(store,study)) for study in cross_family.STUDIES.values() if study.manifest_path.is_file()]
     judge_summary.OUTPUT.write_text(judge_summary.render(audit,*(judge_summary.load(n) for n in ("cross-family-results.json","difficulty-sweep-results.json"))),encoding="utf-8")
     with TemporaryDirectory() as tmp, ZipFile(pending,"w",compression=ZIP_DEFLATED) as package:
@@ -66,7 +88,7 @@ def main():
                     text=contents.decode("utf-8")
                     links=('<p><a href="READ-IN-2-MINUTES.html"><strong>Read in two minutes</strong></a></p>'
                            '<p><a href="evidence/hosted-controlled/case.html">Inspect one failed link and two real replies</a>'
-                           ' &middot; <a href="EkaYantra-walkthrough.mp4">Watch the walkthrough</a></p>'
+                           f'{video_link}</p>'
                            '<p><a href="evidence/hosted-controlled/review.html#hosted-match">Matched hosted model results</a>'
                            ' &middot; <a href="evidence/holdout/review.html">Unseen holdout results</a></p>'
                            '<p><a href="cross-family/review.html">Cross-family study: every image family across five models</a>'
@@ -86,20 +108,8 @@ def main():
                 package.writestr(prefix + "visual-readback.json", record)
                 package.writestr(prefix + "visual-readback.html", audit_html(secondary["tasks"], json.loads(record)))
                 package.writestr(prefix + "case.html", hosted_case(secondary))
-        movie = submission / "EkaYantra-walkthrough.mp4"
-        if not movie.is_file():
-            movie = root.parent / movie.name  # Extracted release keeps the video beside review.html.
-        package.write(movie, "EkaYantra-walkthrough.mp4")
-        for filename in ("EkaYantra_Submission.mp4", "EkaYantra_Submission.srt", "EkaYantra_Voiceover.txt",
-                         "EkaYantra_Full_Walkthrough.mp4", "EkaYantra_Full_Walkthrough.srt",
-                         "EkaYantra_Full_Walkthrough_Voiceover.txt", "Shot-list.md",
-                         "EkaYantra_Benchmark_Demo.mp4", "EkaYantra_Benchmark_Demo.srt",
-                         "EkaYantra_Benchmark_Demo_Voiceover.txt", "Benchmark-demo-shots.md"):
-            name = f"video/{filename}"
-            asset = submission / name
-            if not asset.is_file():
-                asset = root.parent / name
-            package.write(asset, name)
+        for path,name in videos:
+            package.write(path,name)
         for eid,label in ((PILOT,"hosted-pilot"),):
             exp=store.experiment(eid)
             evidence=dict(experiment=exp,tasks=store.tasks(eid),evaluations=store.evaluations(eid))
@@ -111,10 +121,8 @@ def main():
             "EkaYantra submission\n\nShort on time? Open READ-IN-2-MINUTES.html first: headline results and three things to try.\n"
             "Open review.html to inspect the controlled network study offline.\n"
             "For a single example, open evidence/hosted-controlled/case.html. Show the saved replies, then reveal proof.\n"
-            "Start with video/EkaYantra_Benchmark_Demo.mp4 (the network benchmark, 1:41). The longer film is video/EkaYantra_Submission.mp4; for all pages open video/EkaYantra_Full_Walkthrough.mp4.\n"
             "task.html follows one benchmark task from the clean image to the verified answer and every saved reply.\n"
-            "Matching captions, voiceover scripts and Shot-list.md are in the video directory.\n"
-            "Watch EkaYantra-walkthrough.mp4 for the same example and measured results.\n"
+            f"{video_text}"
             "For the shared-input hosted scores and the two excluded replies, open evidence/hosted-controlled/review.html.\n"
             "Open challenge.html for the interactive challenge.\n"
             "Open cross-family/review.html for the 20 studied image families across five models; CROSS-FAMILY-FINDINGS.md has the scorecard.\n"
