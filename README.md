@@ -165,7 +165,7 @@ Generated from the running FastAPI schema. GET reads data, POST submits a job or
 | Method | Path | Operation |
 |---|---|---|
 | GET | `/api/submission/evidence` | Submission Evidence |
-| GET | `/api/studies/cross-family` | Cross-family scorecard |
+| GET | `/api/studies/{cross-family or difficulty-sweep}` | Saved study scorecard |
 | GET | `/api/health` | Health |
 | GET | `/api/evaluation/options` | Evaluation Options |
 | GET | `/api/models` | Models |

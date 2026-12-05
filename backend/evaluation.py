@@ -19,6 +19,7 @@ from .families.networks import misconception_answers
 OPENROUTER_URL = "https://openrouter.ai/api/v1/responses"
 SCORING_VERSION = "answer-v1"
 MAX_OUTPUT_TOKENS = 1024
+MAX_LABEL_CHARS = 80
 IMAGE_DETAIL = "auto"
 NUMERIC_TYPES = {
     "shortest-route", "ecg-count", "first-overload", "minimum-cut", "threshold", "candlestick", "counting",
@@ -339,6 +340,9 @@ def score_answer(task, prediction):
             return "unscorable", None, []
         if matches:
             answer = matches[0]
+    if kind != SCENE_MODE and answer is not None and len(answer) > MAX_LABEL_CHARS:
+        # A label question asks for a label. A paragraph of reasoning has no answer to grade, whatever it ends with.
+        return "unscorable", None, []
     if expected is None or answer is None:
         return "unscorable", answer, []
     if answer == expected:

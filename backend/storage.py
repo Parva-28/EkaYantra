@@ -116,7 +116,7 @@ class Store:
                 if db.execute("SELECT 1 FROM investigations WHERE status='running' AND lease>?",(time.time(),)).fetchone():
                     raise sqlite3.IntegrityError("An investigation is already running.")
             db.execute("INSERT INTO evaluation_runs VALUES (?, ?, ?, 'queued', ?, ?)",
-                       (run["id"], run["experimentId"], request_key, time.time() + 180, json.dumps(run)))
+                       (run["id"], run["experimentId"], request_key, time.time() + run.get("leaseSeconds", 180), json.dumps(run)))
             return dict(run, status="queued"), True
 
     def save_evaluation(self, run, status):
@@ -124,7 +124,7 @@ class Store:
             updated = db.execute(
                 """UPDATE evaluation_runs SET status=?, lease_until=?, record=?
                    WHERE id=? AND status IN ('queued', 'running') AND lease_until>?""",
-                (status, time.time() + 180, json.dumps(run), run["id"], time.time()),
+                (status, time.time() + run.get("leaseSeconds", 180), json.dumps(run), run["id"], time.time()),
             )
             if updated.rowcount and (run["summary"]["correct"] or run["summary"]["incorrect"]):
                 db.execute("UPDATE experiments SET record=json_set(record, '$.evaluationStatus', 'evaluated') WHERE id=?",

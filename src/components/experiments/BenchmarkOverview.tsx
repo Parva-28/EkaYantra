@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { BenchmarkHero } from "./BenchmarkHero";
 import type { ExperimentRecord, VisualTask } from "@/types/ekayantra";
 
@@ -15,12 +16,13 @@ const families = [
   { id: "object-scenes", title: "Object scenes", description: "Count objects and compare positions." },
 ] as const;
 
-export function BenchmarkOverview({ experiment, tasks, library, loading, unavailable }: {
+export function BenchmarkOverview({ experiment, tasks, library, loading, unavailable, children }: {
   experiment?: ExperimentRecord;
   tasks: VisualTask[];
   library: VisualTask[];
   loading: boolean;
   unavailable: boolean;
+  children?: ReactNode;
 }) {
   const counts = variants.map(([id, label]) => ({
     label,
@@ -45,6 +47,7 @@ export function BenchmarkOverview({ experiment, tasks, library, loading, unavail
   return (
     <>
       <BenchmarkHero experiment={experiment} tasks={tasks} loading={loading} />
+      {children}
       <section id="benchmark-overview" className="benchmark-overview" aria-label="Frozen benchmark composition">
         {experiment ? <>
           <dl className="benchmark-stats">

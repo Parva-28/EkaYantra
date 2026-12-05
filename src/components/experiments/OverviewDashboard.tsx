@@ -5,6 +5,7 @@ import Link from "next/link";
 import { IMAGE_FAMILIES, SAMPLE_TASKS } from "@/data/fixtures";
 import { BenchmarkOverview } from "./BenchmarkOverview";
 import { WorkspaceTour } from "./WorkspaceTour";
+import { FindingsCard } from "./FindingsCard";
 import benchmark from "../../../benchmarks/controlled-network-benchmark-v1.json";
 import { NetworkDiagram } from "@/components/diagram/NetworkDiagram";
 import type { NetworkDiagramSpec } from "@/types/ekayantra";
@@ -99,7 +100,9 @@ export function OverviewDashboard() {
       <WorkspaceTour />
       <BenchmarkOverview experiment={featured?.experiment} tasks={featured?.tasks ?? []}
         library={generatedTasks} loading={remote.loading || remoteTasks.loading}
-        unavailable={Boolean(remote.error || remoteTasks.error)} />
+        unavailable={Boolean(remote.error || remoteTasks.error)}>
+        <FindingsCard />
+      </BenchmarkOverview>
       <div className="space-y-4">
         {remoteTasks.error && (
           <div role="alert" className="analytics-card flex flex-wrap items-center justify-between gap-3">
@@ -194,7 +197,7 @@ export function OverviewDashboard() {
                         <img src={task.questionImage} alt="" loading="lazy"/>
                       ) : task && Array.isArray(task.diagram.nodes) ? <NetworkDiagram diagram={task.diagram as NetworkDiagramSpec} title={task.title}/> : <span>Preview unavailable</span>}
                     </div>
-                    <div className="specimen-info"><small>{getFamilyLabel(experiment.family)} ? {experiment.taskCount} {experiment.taskCount===1?"task":"tasks"}</small>
+                    <div className="specimen-info"><small>{getFamilyLabel(experiment.family)} · {experiment.taskCount} {experiment.taskCount===1?"task":"tasks"}</small>
                     <h3>{experiment.name}</h3>
                     <div><StatusBadge label={status} tone={status==="Needs review"?"warning":"neutral"}/><span>{experiment.evaluationStatus==="evaluated"?"Evaluated":"Not evaluated"}</span></div></div>
                   </Link>

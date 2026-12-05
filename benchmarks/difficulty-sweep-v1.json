@@ -1,0 +1,241 @@
+{
+  "study": "difficulty-sweep-v1",
+  "tasksPerCombination": 4,
+  "combinations": [
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "seed": "difficulty-sweep-v1-network-diagrams-reachability",
+      "experimentId": "222b919ff545483f94855642112824d8",
+      "imageSha256": [
+        "2c546ab5cee4fbd47ecf13c105cedb70fd17ee596a84e4daeb8ec6b70cc901cc",
+        "21bf59513b78aa8ed740d25ce27af2a0eccf8bcde3f30bc83403ed132d0e8dc3",
+        "31fb1bc9b045bf4bb387dce0763dd5e15dddf39775bcc4baa726cabdb3c3968b",
+        "9a020f9ca0cc5eaa2f0db7b8ef93d72ad8ed3171e276bc27b4537e400b83fee6"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "seed": "difficulty-sweep-v1-network-diagrams-reachability",
+      "experimentId": "4515213e137f47a6b0968307632227ca",
+      "imageSha256": [
+        "074478bdc2bab2e8f88e1bc8c510db16e5a0d89b3df3f3223c3315b270f28757",
+        "303786e80563d02ce6ad1151a98e41814e615d833f2580b139278255ecdd27b5",
+        "0aa76acb5d0ad16893f72611f59b211eb9e777881c84be58ff03a5512c635ab7",
+        "711e7451b52a71feb60d36712ddc22697e64f7033dfc12e359b8cf440e72334f"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "seed": "difficulty-sweep-v1-network-diagrams-reachability",
+      "experimentId": "14690472d0324389b514336707f492d1",
+      "imageSha256": [
+        "270d63425dce8d2a131e933eec9c6a54f37c8df001d52dd2e9d6b6087fadf348",
+        "aabedc864e8f250f8f6b19ff21c94cae3d52ee59eae44d5d717f08b3b8552d70",
+        "022abf4aaa0f45688c949e055126b46e225291b4e844b1a58c1687f647e12597",
+        "e1d4d03854bd00609710fa7b6745b2d35535b234a15aec4986663295e06afe71"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "seed": "difficulty-sweep-v1-geometry-grids-grid-path",
+      "experimentId": "e624939fcabc41039801c0ad994649dd",
+      "imageSha256": [
+        "b431be887474d4958b7d5ecae4cf418ddc27d942d7349b265776dcb70ed5b925",
+        "0e3a32047c1be93ed99794c54a0dfe8f5ac08a95bd9a7b462cb4de7a8d523850",
+        "94331c7fd6b8933bbda16db870f06f3f0acbf8e56f47f47b177ea719dbe8dd00",
+        "798d5ad885cc9c0d806a0c418b034d7c624786aa77bc266cb2a8ba8c2483cbcf"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "seed": "difficulty-sweep-v1-geometry-grids-grid-path",
+      "experimentId": "2d5856d2da814a94a83b3b19449210bd",
+      "imageSha256": [
+        "8b5f37bd5bdd04730c5a4538753f3429a55f757a26cec3f9cfa95e21f4e655ae",
+        "d5389c7f36d7db4f391343efe82e0328886d1e99a8d959fbef087a0d70a2c42f",
+        "2bae7f18a478aaeb742eddd7a0fb254d8d5ddbac10109f184b83cb2d533c1f82",
+        "002574d3069b23c2a4f8448eec231a5db27f1dd7d3662e01fa391b24b0df00ab"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "seed": "difficulty-sweep-v1-geometry-grids-grid-path",
+      "experimentId": "6db3b8d5001d4a0399c90766d98b2b65",
+      "imageSha256": [
+        "7a08b30071fef6869ff5d8ede49d4a6c2e8e22e9c477ff748229a83816535a01",
+        "0eafca6f535533b0372a31570326be4b81151c013dcb07d91aaf7e76662f0dd8",
+        "e5686dba2a2229fc588f0aa76a53483ebdc3a719f6019d8c0def0233851e1a6c",
+        "8cb2c80dc8a20abb9faddf492a0d17806441ca83ddfac60c3a8f900f98093296"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "seed": "difficulty-sweep-v1-object-scenes-counting",
+      "experimentId": "8ce759d17f784976970429c9bc1896da",
+      "imageSha256": [
+        "215cb539610c7ba00a250734c2de158babee16cf061a2b52940606a72241ebd4",
+        "5de1585674ad1db3b6b0735364f99d16be9794485e65afaa3e2e2f9ad4db5646",
+        "baccb7d6560ebab433cccd2ca02aea5a0d6ba3216cbf20b394da29c583923690",
+        "265c6c2f276884b591a14ab694710598f419a7d597872aad72a67c2b9371ac14"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "seed": "difficulty-sweep-v1-object-scenes-counting",
+      "experimentId": "b1068a0ef5c34eea85ac64f09c2a1b22",
+      "imageSha256": [
+        "1c1284e149def2b32322be6d0d91429f1d6b2ab54862c06d633873270b29712b",
+        "b085250b8acfe49485d037d9d240ebfb181b66e6b7a5ec9bfbb8a98ea84a9ce6",
+        "b284eabfeb3f23b5596daa8b3348d461ea38fef7eedea7d0ee9ffc3be3fa0a14",
+        "1b6b85315d5f6f95cc698485408f5c90878fb3c36e51d6d2eb64cb09eff2e5f2"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "seed": "difficulty-sweep-v1-object-scenes-counting",
+      "experimentId": "3a9e8251044c4071bdc43427dae5b456",
+      "imageSha256": [
+        "141719bcc1e54eccdc4d85c6c1be7dc55c26e3aa0d89aaa09bbea34cdc901388",
+        "e12f78e6eddc11469e12f110c9077acc3e530e79edfb67c6fd9358cfd8461f83",
+        "e3c6f77c59185454f362d136b0854b1fd875244d465c13e270d979bb5233dbed",
+        "37a8d5693bca3a6d3be4aee285fd5d699c5774bf03306969ef014aef5a7b1f06"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "seed": "difficulty-sweep-v1-table-grids-cell-lookup",
+      "experimentId": "ff56e6fff89442409fdf2c55d135175d",
+      "imageSha256": [
+        "0a5bb39754899cc689b72ca4820236ed758e15542930f646e133722ff693496d",
+        "56b7dbca46b751c6e18040b1977feb8b9bd06a31fda48b46bf6554d5ea82d4ae",
+        "4594c065cb05df2d2c42cc1883d4645184c443379e557641f4bb4a82af24ad44",
+        "747894b5f96786fb09b931f6a831db088402f996c728c56586de8a11b5f48e90"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "seed": "difficulty-sweep-v1-table-grids-cell-lookup",
+      "experimentId": "25c10e3404b243e5ba549b439e3f4c9b",
+      "imageSha256": [
+        "70435ea26da463467c300fb964ed45c775c2eec35bff6a041f6461516879f453",
+        "950e882b0f7633370c2460b0031148b850316ba75685fedaf9ea4e739b3cf07a",
+        "cbf5018216095bc0b9d46f0f03264683b7391b8641d6f769536e83d3722b485c",
+        "bbaeda1f34b86b84f5bf03383ed6844ebcc8e6948ceaf90e1f43d5d986d4e07c"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "seed": "difficulty-sweep-v1-table-grids-cell-lookup",
+      "experimentId": "312d5ea157c04ac1a586ba32a2b2f94e",
+      "imageSha256": [
+        "ff6837e42de231687344658c40399d8292898bdead03c5f96317327faa1621a2",
+        "e162b40e224e8b80b2c73fa55ea1909d1fa22987bb29db2038ce1cf4c5b47577",
+        "efeab600e5697a3c0eaa9241d55c753672ede7e7648a85d4a50cd24a864033a1",
+        "bf8f470a4934ae568c08dad2cedef94611048a5db2d82426bb78927d83da3295"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "seed": "difficulty-sweep-v1-river-gauges-water-threshold",
+      "experimentId": "2a37701e2f8b4d77b2afb5e2bdf422d9",
+      "imageSha256": [
+        "5250565a258f8a043410fa5e74e29db74c66a0d7a3dfccc911a1378620177005",
+        "f1be06dd3d13438c1d743a344a0fe0b307083df203b53b861b42bf8a24ff9cb6",
+        "166d69fda16c80a50ae8ebfd877a1fdd029014b25d7fbe084f20718b9327b277",
+        "11e20db17dc18fa1166ffd948e8f6348a377853d6236691c0d06276829cb92b1"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "seed": "difficulty-sweep-v1-river-gauges-water-threshold",
+      "experimentId": "de3b5c7104d94c4d839b3acee92dd177",
+      "imageSha256": [
+        "987b78c353a992edbba128d26b8fa9a1b70e622ba1aad71e09610bdd8606088e",
+        "2100bb46ac4da0f1c9573e25e12045e3f5df114860f0549e3c1e0b611ed28716",
+        "fb778543026d8518793baee8a9af549cd113e1e23a862c739b33764347288187",
+        "fc93f9bd9866695cccbda990b806e9f0e9659e9fd0f95584ceada406391e46df"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "seed": "difficulty-sweep-v1-river-gauges-water-threshold",
+      "experimentId": "e0302b95a300405db66845636a7ccc2e",
+      "imageSha256": [
+        "549c0069bca943b2f3e976992812716f942142ac12c571fe345b3f955e54c6f3",
+        "09e687b90839add82622d5882e46d45752f3914903299509332032adb9476ec8",
+        "efbfbf1303fc976c25d55c9f96a55efc2adfe07cb94ea1de90398589bd408bb2",
+        "db8a2a5ea2869934c616a8f7b774c8a0a578ed63d041cdbf9ee7b0ab13513b2e"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "seed": "difficulty-sweep-v1-lab-reports-lab-range",
+      "experimentId": "c6e56928de414a57bec8bf15db5f46aa",
+      "imageSha256": [
+        "b3dd1f72ce0220847e0cff120ce7bbb9c61afc0486a45e2e3656119292ffd243",
+        "e5417d6523825c27a43e7b31f6625fd6b533686eaf927559ccaaa2e69cd2b909",
+        "58941d2975298386c8d5136cab914e1b7dfc0a71c1ec7d49cba2b1f42f77b147",
+        "0fcbb5323dd3965b1ea01b91c6d42cdb2b2ce1d1ab6406b16ca111b3d87fa8df"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "seed": "difficulty-sweep-v1-lab-reports-lab-range",
+      "experimentId": "8df240e914c348d086ba55689a670bfe",
+      "imageSha256": [
+        "f22cc29c07ea8dd6d9cd950097665d9c34a8f8c4d1a60cbc70941146f2e4f2fd",
+        "27092b03d658ba2275b26d0df0451a63a3c2223ece340b3a87a3de2c775f3778",
+        "48eeba3d21624d9b90c3dbb47c0acd4627076baae054629191c6b1ec2486ccf4",
+        "5627cad237f33dbb78a41c593ff959713b71f2417c4d1414d68044a0a0c073ab"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "seed": "difficulty-sweep-v1-lab-reports-lab-range",
+      "experimentId": "28a1e0cc5a92476ebd75e7b39f5001c7",
+      "imageSha256": [
+        "4ad66b9e763d0520c31975eebfaf4d8cc64502640ac245fd82ed7da34dbdeae5",
+        "4108e5f512bc69ec7bc9534e643b46ee528b88af243f35db13806fe6a10c1569",
+        "d688235d0bdf7e593c181ea9c5c981b860f2a1023307557b520f09eac2ff148c",
+        "5b053bdff1935e69bfdbe2a55cabb23e0c04cae09766d0bab7434db101dcacfe"
+      ],
+      "difficulty": "hard"
+    }
+  ],
+  "fingerprint": "2e724eb0a26242d9a032391c0f516b5282defcb51c5b43efab5d86b1d6b7ca8c"
+}

@@ -292,7 +292,7 @@ export function NetworkDiagram({
         {hasFailedEdges && (
           <span className="inline-flex items-center gap-1.5 text-[#8B3629]">
             <span className="inline-block w-4 border-t-2 border-dashed border-[#B84A39]" />
-            Failed connection (Ã—)
+            Failed connection (×)
           </span>
         )}
         <span className="inline-flex items-center gap-1.5">

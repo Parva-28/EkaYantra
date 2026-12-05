@@ -17,6 +17,8 @@ PILOT = "ed03e8677bd74beaa97d424e461fe8c8"
 HOSTED = "50f397ee07034b9b922d8d6743ef76b2"
 HOLDOUT = "77fdea2b348b42c9b31a7096d053da79"
 EVIDENCE_EXPERIMENTS = (PRIMARY, HOLDOUT, HOSTED, PILOT)
+HOSTED_STUDIES = ("frontier-comparison-dec2026", "direct-gemma-dec2026", "groq-qwen-dec2026",
+                  "nvidia-mistral-dec2026", "nvidia-mistral-holdout-dec2026")
 
 
 def inspect(store):
@@ -70,13 +72,15 @@ def inspect(store):
                 task = by_id[result["taskId"]]
                 if result.get("imageSha256") and result["imageSha256"]!=task["imageSha256"]:
                     errors.append("Recorded model image hash differs from the verified input.")
-                if run.get("study") in ("frontier-comparison-dec2026","direct-gemma-dec2026","groq-qwen-dec2026"):
+                if run.get("study") in HOSTED_STUDIES:
                     instruction = run["requestSettings"]["responseInstruction"]
                     if result.get("modelInputPrompt") != task["question"]+"\n\n"+instruction:
                         errors.append("Hosted comparison prompt cannot be verified.")
                     if run["provider"]!="Google AI Studio" and result.get("providerModel") and result["providerModel"] != run["model"]:
                         errors.append("Hosted reply identifies a different model.")
-                    if (run["provider"]!="Groq" and not run["requestSettings"].get("freeOnly")) or (result.get("usage") or {}).get("cost",0) > 0:
+                    # Groq's free plan and NVIDIA Build trial credits are zero-price; OpenRouter must pin free routes.
+                    zero_price = run["provider"] in ("Groq","NVIDIA Build") or run["requestSettings"].get("freeOnly")
+                    if not zero_price or (result.get("usage") or {}).get("cost",0) > 0:
                         errors.append("Hosted comparison exceeded its zero-price protocol.")
                 if result["status"] in ("correct","incorrect"):
                     status,_,_=score_answer(by_id[result["taskId"]],result["rawResponse"])
@@ -91,21 +95,24 @@ def inspect(store):
         experiments.append(dict(id=eid,name=experiment["name"],tasks=len(tasks),verified=not errors,errors=errors,runs=summaries))
         checks.append(dict(requirement="Input images, repeatability, independent answers and saved grades",status="passed" if not errors else "failed",detail=eid))
     from . import cross_family  # cross_family -> groq_vision -> hosted_benchmark imports this module
-    cross = None
-    if cross_family.MANIFEST.is_file():
-        cross = cross_family.build_report(store)
+    studies = {}
+    for study in cross_family.STUDIES.values():
+        if not study.manifest_path.is_file():
+            continue
+        body = cross_family.build_report(store, study)
+        studies[study.slug] = dict(study=study.name, totals=body["totals"])
         errors = []
-        for entry in cross_family.manifest()["combinations"]:
+        for entry in cross_family.manifest(study)["combinations"]:
             tasks = store.tasks(entry["experimentId"])
             if [t["imageSha256"] for t in tasks] != entry["imageSha256"]:
                 errors.append(f"Frozen inputs differ: {entry['family']}/{entry['questionType']}")
             for task in tasks:
                 if sha256((store.images/(task["id"]+".png")).read_bytes()).hexdigest() != task["imageSha256"]:
                     errors.append("Clean input hash mismatch "+task["id"])
-        if cross["gradeMismatches"]:
-            errors.append(f"{cross['gradeMismatches']} saved cross-family grades changed on rescoring")
-        checks.append(dict(requirement="Cross-family frozen inputs and reproducible grades",
-                           status="passed" if not errors else "failed", detail="; ".join(errors) or cross_family.STUDY))
+        if body["gradeMismatches"]:
+            errors.append(f"{body['gradeMismatches']} saved grades changed on rescoring")
+        checks.append(dict(requirement=f"{study.title}: frozen inputs and reproducible grades",
+                           status="passed" if not errors else "failed", detail="; ".join(errors) or study.name))
     route_evidence = []
     for run in investigations(store,PRIMARY):
         if run["kind"]!="route" or not run["model"].startswith("local/"):
@@ -120,7 +127,7 @@ def inspect(store):
             example=dict(taskId=invalid["taskId"],explanation=invalid["result"]["explanation"]) if invalid else None,
         ))
     return dict(primary=PRIMARY,pilot=PILOT,holdout=HOLDOUT,hosted=HOSTED,routeEvidence=route_evidence,
-        crossFamily=dict(study=cross["study"],totals=cross["totals"]) if cross else None,hostedPair=hosted_pair_metrics(store.tasks(HOSTED),store.evaluations(HOSTED)),experiments=experiments,checks=checks,
+        studies=studies,hostedPair=hosted_pair_metrics(store.tasks(HOSTED),store.evaluations(HOSTED)),experiments=experiments,checks=checks,
         frontierStatus="Needs confirmation. Saved hosted multimodal evaluations exist. Eligibility as frontier models has not been established.",
         weights={"Working Implementation":25,"Accuracy & Validation":25,"Meaningful Variation":20,"Originality & Engineering":15,"Practical Impact & Clarity":15})
 

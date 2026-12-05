@@ -1,0 +1,1105 @@
+{
+  "study": "difficulty-sweep-v1",
+  "title": "Difficulty sweep",
+  "groupLabel": "By difficulty",
+  "manifestFingerprint": "2e724eb0a26242d9a032391c0f516b5282defcb51c5b43efab5d86b1d6b7ca8c",
+  "tasksPerCombination": 4,
+  "gradeMismatches": 0,
+  "notes": [
+    "Qwen 3.8 27B on Groq is in the 16-diagram network study but not here: Groq's free plan allows 200,000 tokens a day (about 95 image requests), which cannot cover this study's tasks."
+  ],
+  "rows": [
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "easy",
+      "group": "Easy",
+      "experimentId": "222b919ff545483f94855642112824d8",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ed982ec2d9d346e8b771ce0207facc6f"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "5497ae8f58364e209a6d6ee27119d1b2"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "03a4c982e2a04c2baa5fb4b7713f8c00"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "253c063f4b9a4ecfb9ecaece62b6105f"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "4858f07889e54b7497b9ba4243471531"
+        }
+      }
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "medium",
+      "group": "Medium",
+      "experimentId": "4515213e137f47a6b0968307632227ca",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "4d2f2169c4bc4d189d2be7491a530fe4"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "922b92be734f4366ad6c78318478a1e2"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "70b31e5e3afb4363a55c8af4948f621b"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "cf167f34fda94642a5dac510a0a7b406"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ba87a2fc64734c1c84b34bd431b7efb3"
+        }
+      }
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "difficulty": "hard",
+      "group": "Hard",
+      "experimentId": "14690472d0324389b514336707f492d1",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "1673a205e6e54ca48c37c12577517d8d"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "18f0032f625c4f7e800849308d66aaa2"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "c30fcfb0d72f48c286e7eb176e12ef60"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "5a6f5e35de944886aa8e1471bd2b9ff2"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "0e792eb42f304a03ba825a585d97e2b2"
+        }
+      }
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "difficulty": "easy",
+      "group": "Easy",
+      "experimentId": "e624939fcabc41039801c0ad994649dd",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "d2e4b13a2ce245df939955cc4395e0b8"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "6880fb56a0234475b744eca7e5505d70"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "b57eb1fdd2fc4c05917d6ba857ae7610"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "304b443b0649432ba7630e50b6e68642"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ce3a8b73ff514b4eb2d4f44383525c1b"
+        }
+      }
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "difficulty": "medium",
+      "group": "Medium",
+      "experimentId": "2d5856d2da814a94a83b3b19449210bd",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ac5c1c0fc108481abd24bf1ca670271f"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "010a6bbae4984d2fa8db926b11dfadbf"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ae8681f4b96d4026a1e2c8f29505c2d8"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "dc5322224163488f81fc1d157b39e398"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "8c7c036443f44aef84c6418d7bcfe1e9"
+        }
+      }
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "difficulty": "hard",
+      "group": "Hard",
+      "experimentId": "6db3b8d5001d4a0399c90766d98b2b65",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "c3cf6dc358754eb8a7fb45c72a7be5e6"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "6b994c594be64f1f917bfd42d6bb4419"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "a19c21169d6c44acacf22a9b72124eed"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "443082e3ca604cfd97845b45645cd3dd"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "4ffbf55af159434ba0e0b898ebf4d939"
+        }
+      }
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "difficulty": "easy",
+      "group": "Easy",
+      "experimentId": "8ce759d17f784976970429c9bc1896da",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "3e48315312a2496fbbdbdf4c6bdbb1a6"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 2,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "18f0be29e1fe45c8ae0500c0b7a1ed09"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "6b3ca0773d8548639c381dc157672926"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "dba25465a5474714992864caad7cba0d"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "998c12bf60e54b859c06cd196805f724"
+        }
+      }
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "difficulty": "medium",
+      "group": "Medium",
+      "experimentId": "b1068a0ef5c34eea85ac64f09c2a1b22",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "eaf29827e0354772a0d6020b3aecccca"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 1,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "837fbfce778540e380457afadb580707"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "127643dff82041b3aca2512dfa305c71"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "05ff266cc7504c519ebcde119ddbdda9"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "14e34b1d0fff41f0baf456ee57838c30"
+        }
+      }
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "difficulty": "hard",
+      "group": "Hard",
+      "experimentId": "3a9e8251044c4071bdc43427dae5b456",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "3a422814b4f54c9e89fb2ca5ae1a8bf2"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 0,
+          "graded": 2,
+          "unscorable": 2,
+          "error": 0,
+          "attempted": 4,
+          "runId": "f5819cc63d1b438c839920ddee00dbd5"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "498d2f8a3b7d493781aeb2a94e9cd1c4"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "cbb6b9de6112405fa0ea9efd3f01493e"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "1080bb35d5ce48a9b7bf03f6f3eb04d9"
+        }
+      }
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "difficulty": "easy",
+      "group": "Easy",
+      "experimentId": "ff56e6fff89442409fdf2c55d135175d",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "aa4c4d8623a84ce89dcf0cf090d66837"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "8e49e2071c344f9e868d41ac6c78a175"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "71cbe434224a4309be16211a53b1a3ee"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "7a9ab872e771479bae0550eeb5ae791f"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "a7d70e9727854a1e88cd488f48f93943"
+        }
+      }
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "difficulty": "medium",
+      "group": "Medium",
+      "experimentId": "25c10e3404b243e5ba549b439e3f4c9b",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "b7eb61c7d85848db8739e2ee67fb35e6"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "7cb1f54368774e0792cd9f353de482de"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "e5b88afe5ddc440cbe52fb38376957b0"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "a5c55e4cee8b47b4ba988ee36bef33f6"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "3b9b8b9e05d84640a1679665d85bab8b"
+        }
+      }
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "difficulty": "hard",
+      "group": "Hard",
+      "experimentId": "312d5ea157c04ac1a586ba32a2b2f94e",
+      "tasks": 4,
+      "majorityBaseline": 1,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "ac718a1497c14249838282c6dc84d3da"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "b0a03e7d60d44781bee60d4601bb1715"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "c0f2d9fd076946f78ea09df26c67da9f"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "1788822c3a5a412b8a6c0e4fa37758bc"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "afe88e1513d3406092cf0ef2c7537655"
+        }
+      }
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "difficulty": "easy",
+      "group": "Easy",
+      "experimentId": "2a37701e2f8b4d77b2afb5e2bdf422d9",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "59b9baf021624bf78cfbcb8305a571ca"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "836818a2e6044f238c07e19d065c4097"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "1c1817f765d045f18355fd604fcecd7c"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "b9b2b0ecf39044498e26172bd0cbc6b2"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "510600cc86be44628e4231b3690e18fd"
+        }
+      }
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "difficulty": "medium",
+      "group": "Medium",
+      "experimentId": "de3b5c7104d94c4d839b3acee92dd177",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "8dc5c865f63c4db78c56bfdaea5c926c"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "788ae20b582646828a79257e085af8c4"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "50e1b263ffd6447b9dfc0e7aedd7339a"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "5c0a96e518dd4d2bb5f9adca443b56a3"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "9f29445c5d9f4f92a4f480fa9749f4c1"
+        }
+      }
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "difficulty": "hard",
+      "group": "Hard",
+      "experimentId": "e0302b95a300405db66845636a7ccc2e",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 3,
+          "graded": 3,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 4,
+          "runId": "f04374b5e41e4f22a84d3798586d1a58"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "35451a60662843e9868fe3893c0fe288"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "4307f318d6cf438f808a87818bfb9bde"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "7b44bd1f6efb449fab2ed846f32514d8"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "a57aa7efb2b04ba1856bf72d2b1e46c2"
+        }
+      }
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "difficulty": "easy",
+      "group": "Easy",
+      "experimentId": "c6e56928de414a57bec8bf15db5f46aa",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "b7e06d3a4c6f45b4b350e971091685b1"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "54bcfac84e9f460e8a599ff944b17a22"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "fbc7598afae441f891397ff0a68bee5a"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "25bcbea4eb164b03962354d7f0b87ed0"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "b9d7020aaa694b138546c9bc216a9170"
+        }
+      }
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "difficulty": "medium",
+      "group": "Medium",
+      "experimentId": "8df240e914c348d086ba55689a670bfe",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "27ab9a761c654aab95ec3bb39dcf9ed4"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "cc82b6a9239649ee8c0896b133d97e06"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "15ab25d6a834494695d7cf95bb177d28"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "0a762418c1994c3eafce8ba6fa975871"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "0ce93b5791804319b12c253a7002948d"
+        }
+      }
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "difficulty": "hard",
+      "group": "Hard",
+      "experimentId": "28a1e0cc5a92476ebd75e7b39f5001c7",
+      "tasks": 4,
+      "majorityBaseline": 2,
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 4,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "1f1bacf59e924102a58d1533cf68ca07"
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 3,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "d1995f6a926d42cda5c593acada56621"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 2,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "a834391f1df342f9a485a78b94c73d7b"
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "290151b0fcc742e9a8da405ead58f92b"
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 1,
+          "graded": 4,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 4,
+          "runId": "25cdf4b7288347daab81b32b474f427c"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "mistralai/mistral-large-4-1t-a52b": {
+      "correct": 71,
+      "graded": 71,
+      "unscorable": 1,
+      "error": 0,
+      "attempted": 72
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "correct": 50,
+      "graded": 66,
+      "unscorable": 6,
+      "error": 0,
+      "attempted": 72
+    },
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "correct": 50,
+      "graded": 72,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 72
+    },
+    "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+      "correct": 43,
+      "graded": 72,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 72
+    },
+    "local/SmolVLM-500M-Instruct-Q8_0": {
+      "correct": 37,
+      "graded": 72,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 72
+    }
+  },
+  "groups": [
+    {
+      "group": "Easy",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "correct": 24,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Easy",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 19,
+      "graded": 22,
+      "unscorable": 2,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Easy",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "correct": 19,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Easy",
+      "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+      "correct": 14,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Easy",
+      "model": "local/SmolVLM-500M-Instruct-Q8_0",
+      "correct": 11,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Medium",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "correct": 24,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Medium",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 16,
+      "graded": 22,
+      "unscorable": 2,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Medium",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "correct": 19,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Medium",
+      "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+      "correct": 16,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Medium",
+      "model": "local/SmolVLM-500M-Instruct-Q8_0",
+      "correct": 10,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Hard",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "correct": 23,
+      "graded": 23,
+      "unscorable": 1,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Hard",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "correct": 15,
+      "graded": 22,
+      "unscorable": 2,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Hard",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "correct": 12,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Hard",
+      "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+      "correct": 13,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    },
+    {
+      "group": "Hard",
+      "model": "local/SmolVLM-500M-Instruct-Q8_0",
+      "correct": 16,
+      "graded": 24,
+      "unscorable": 0,
+      "error": 0,
+      "attempted": 24
+    }
+  ]
+}

@@ -18,22 +18,85 @@
       }
     }
   ],
-  "crossFamily": {
-    "study": "cross-family-v1",
-    "totals": {
-      "mistralai/mistral-large-4-1t-a52b": {
-        "correct": 28,
-        "graded": 28,
-        "unscorable": 0,
-        "error": 0,
-        "attempted": 28
-      },
-      "nvidia/nemotron-3.5-super-vl-120b-a12b": {
-        "correct": 2,
-        "graded": 4,
-        "unscorable": 0,
-        "error": 0,
-        "attempted": 4
+  "studies": {
+    "cross-family": {
+      "study": "cross-family-v1",
+      "totals": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 100,
+          "graded": 101,
+          "unscorable": 3,
+          "error": 0,
+          "attempted": 104
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 87,
+          "graded": 118,
+          "unscorable": 26,
+          "error": 0,
+          "attempted": 144
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 96,
+          "graded": 144,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 144
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 69,
+          "graded": 132,
+          "unscorable": 12,
+          "error": 0,
+          "attempted": 144
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 50,
+          "graded": 136,
+          "unscorable": 8,
+          "error": 0,
+          "attempted": 144
+        }
+      }
+    },
+    "difficulty-sweep": {
+      "study": "difficulty-sweep-v1",
+      "totals": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 71,
+          "graded": 71,
+          "unscorable": 1,
+          "error": 0,
+          "attempted": 72
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 50,
+          "graded": 66,
+          "unscorable": 6,
+          "error": 0,
+          "attempted": 72
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 50,
+          "graded": 72,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 72
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 43,
+          "graded": 72,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 72
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 37,
+          "graded": 72,
+          "unscorable": 0,
+          "error": 0,
+          "attempted": 72
+        }
       }
     }
   },
@@ -381,6 +444,78 @@
       "errors": [],
       "runs": [
         {
+          "model": "mistralai/mistral-large-4-1t-a52b",
+          "provider": "NVIDIA Build",
+          "runId": "8f3399ec4e584f23aa2c7bd741117aff",
+          "status": "completed",
+          "summary": {
+            "correct": 16,
+            "incorrect": 0,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": "nvidia-mistral-holdout-dec2026",
+          "settings": {
+            "maxOutputTokens": 2048,
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "requestTimeoutSeconds": 240
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 16,
+              "correct": 16,
+              "incorrect": 0,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 8
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
+        {
           "model": "local/SmolVLM-500M-Instruct-Q8_0",
           "provider": "Local llama.cpp",
           "runId": "4e186844972b4ac8a4bbe32baf46f201",
@@ -533,6 +668,78 @@
       "verified": true,
       "errors": [],
       "runs": [
+        {
+          "model": "mistralai/mistral-large-4-1t-a52b",
+          "provider": "NVIDIA Build",
+          "runId": "1ae04da3bc954ab78b27eb193193078f",
+          "status": "completed",
+          "summary": {
+            "correct": 16,
+            "incorrect": 0,
+            "unscorable": 0,
+            "error": 0
+          },
+          "study": "nvidia-mistral-dec2026",
+          "settings": {
+            "maxOutputTokens": 2048,
+            "responseInstruction": "Answer with one word, Yes or No.",
+            "requestTimeoutSeconds": 240
+          },
+          "requestError": null,
+          "attempted": 16,
+          "eligible": 16,
+          "metrics": {
+            "accuracy": {
+              "eligible": 16,
+              "graded": 16,
+              "correct": 16,
+              "incorrect": 0,
+              "unscorable": 0,
+              "failed": 0,
+              "missing": 0,
+              "reportedCost": null,
+              "costReportedFor": 0
+            },
+            "pairs": {
+              "layout": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "criticalFailure": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              },
+              "backupRoute": {
+                "eligible": 4,
+                "scored": 4,
+                "passed": 4
+              }
+            },
+            "failedLinks": {
+              "all": {
+                "eligible": 8,
+                "attempted": 8,
+                "graded": 8,
+                "correct": 8
+              },
+              "essential": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              },
+              "backup": {
+                "eligible": 4,
+                "attempted": 4,
+                "graded": 4,
+                "correct": 4
+              }
+            }
+          },
+          "inputProvenance": "Frozen input hashes recorded per response"
+        },
         {
           "model": "qwen/qwen3.8-27b",
           "provider": "Groq",
@@ -1104,9 +1311,14 @@
       "detail": "ed03e8677bd74beaa97d424e461fe8c8"
     },
     {
-      "requirement": "Cross-family frozen inputs and reproducible grades",
+      "requirement": "Cross-family study: frozen inputs and reproducible grades",
       "status": "passed",
       "detail": "cross-family-v1"
+    },
+    {
+      "requirement": "Difficulty sweep: frozen inputs and reproducible grades",
+      "status": "passed",
+      "detail": "difficulty-sweep-v1"
     }
   ],
   "frontierStatus": "Needs confirmation. Saved hosted multimodal evaluations exist. Eligibility as frontier models has not been established.",

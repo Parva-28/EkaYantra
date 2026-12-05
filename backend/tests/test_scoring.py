@@ -8,6 +8,30 @@ def _comparison(reference):
                 question="Which series reached a higher peak value?", diagram={}, configuration={})
 
 
+def _label_task(kind="air-highest", reference="A"):
+    return dict(questionType=kind, referenceAnswer=reference, family="air-stations",
+                question="Which reporting station is in the highest category shown?", diagram={}, configuration={})
+
+
+def test_a_paragraph_of_reasoning_is_not_a_label_answer_even_if_it_ends_with_the_right_letter():
+    reasoning = "Station A is 21, B is 18 and C is 63, so the highest category is the one marked C, but let me check again. The answer is A."
+
+    assert score_answer(_label_task(), "A")[0] == "correct"
+    assert score_answer(_label_task(), "Station B")[0] == "incorrect"
+    assert score_answer(_label_task(), reasoning)[0] == "unscorable"
+    assert score_answer(_label_task(reference="C"), reasoning)[0] == "unscorable"
+
+
+def test_free_form_scene_answers_are_not_limited_by_the_label_rule():
+    from backend.described_scenes import SCENE_MODE
+    reference = "a tall brick lighthouse standing on a rocky cliff above a calm sea at sunset with two small boats"
+    task = dict(questionType=SCENE_MODE, referenceAnswer=reference, family="object-scenes",
+                question="Describe the main landmark in the picture.", diagram={}, configuration={})
+
+    assert len(reference) > 80
+    assert score_answer(task, reference)[0] == "correct"
+
+
 @pytest.mark.parametrize("reply, status", [
     ("Alpha", "correct"), ("alpha.", "correct"), ("Series Alpha", "correct"),
     ("Beta", "incorrect"), ("Series Beta", "incorrect"), ("", "unscorable"),

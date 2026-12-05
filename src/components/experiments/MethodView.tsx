@@ -1,7 +1,7 @@
 ﻿"use client";
 import Link from "next/link";
 import {useBackend} from "@/lib/useBackend";
-import {CrossFamilyScorecard} from "@/components/experiments/CrossFamilyScorecard";
+import {StudyScorecard} from "@/components/experiments/StudyScorecard";
 type Coverage = { correct: number; graded: number; eligible: number };
 type MatchedCounts = { eligible: number; paired: number; qwenCorrect: number; nemotronCorrect: number };
 type HostedPair = MatchedCounts & {
@@ -95,7 +95,7 @@ function DiagnosticScores({ evidence }: { evidence: Audit }) {
     {evidence.hostedPair && <HostedComparison pair={evidence.hostedPair} experimentId={evidence.hosted} />}
     {studies.map(study => {
       const selected = study.id === evidence.hosted
-        ? study.runs.filter(run => ["frontier-comparison-dec2026","direct-gemma-dec2026","groq-qwen-dec2026"].includes(run.study ?? "") || run.summary.correct + run.summary.incorrect > 0)
+        ? study.runs.filter(run => ["frontier-comparison-dec2026","direct-gemma-dec2026","groq-qwen-dec2026","nvidia-mistral-dec2026"].includes(run.study ?? "") || run.summary.correct + run.summary.incorrect > 0)
         : study.runs.filter((run, index, all) => run.summary.correct + run.summary.incorrect > 0 && all.findIndex(other => other.model === run.model && other.summary.correct + other.summary.incorrect > 0) === index);
       const scoredRuns = selected.filter(run => !blockedBeforeReply(run));
       const blockedRuns = selected.filter(blockedBeforeReply);
@@ -148,7 +148,10 @@ export function MethodView(){
  return <div className="space-y-7">
  <header className="page-heading"><div><p className="section-label">Visual Task Factory · submission evidence</p><h1>Can AI distinguish an outage from a surviving route?</h1></div><Link className="primary-action" href="/experiments/51e7ef3b6f794556bcbd29f3dd992375">Inspect the benchmark</Link></header>
  {data&&<DiagnosticScores evidence={data}/>}
- <CrossFamilyScorecard/>
+ <StudyScorecard slug="cross-family" heading="Where do models succeed or struggle across visual skills?"
+   intro="The same factory generated 36 question types across 20 image families at medium difficulty, 4 frozen tasks each, and ran them on five models from 0.5B to about 1T parameters."/>
+ <StudyScorecard slug="difficulty-sweep" heading="At what difficulty do models start to fail?"
+   intro="Six question types at easy, medium and hard. Harder means more structure (larger networks, grids, tables, more objects) or a smaller visual margin (gauge and lab readings close to the threshold)."/>
  <section className="panel space-y-4"><h2 className="text-xl font-semibold">The problem we chose</h2><p>During an infrastructure incident, an engineer reads a network diagram to decide whether a service remains reachable after a link fails. A mistaken Yes can hide a disconnection. A mistaken No can trigger unnecessary repair or escalation. EkaYantra tests whether a vision model reads the actual connections, recognizes the failed link, and follows an available backup route.</p><p>Our primary submission uses synthetic network diagrams and active-link reachability. Every device forwards traffic, active links work in both directions, and failed links cannot carry traffic. These assumptions appear with the task. The benchmark measures diagram reasoning under these rules.</p></section>
  <section className="panel space-y-4"><h2 className="text-xl font-semibold">How the answer becomes trustworthy</h2>
  <div className="source-studio">{[

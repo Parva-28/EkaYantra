@@ -80,10 +80,10 @@ export function WorkspaceTour() {
       <button ref={launcher} type="button" className="workspace-tour-start" onClick={() => {
         position.current = window.scrollY;
         setIndex(0);
-      }}><span aria-hidden="true">â—Ž</span> {seen ? "Workspace tour" : "Take a quick tour"}</button>
+      }}><span aria-hidden="true">◎</span> {seen ? "Workspace tour" : "Take a quick tour"}</button>
       {!seen && <button type="button" className="workspace-tour-dismiss" onClick={() => {
         remember(); launcher.current?.focus();
-      }} aria-label="Dismiss tour invitation">Ã—</button>}
+      }} aria-label="Dismiss tour invitation">×</button>}
     </aside>
     <dialog ref={dialog} className="workspace-tour-dialog" aria-labelledby="tour-title" aria-describedby="tour-description"
       onCancel={event => { event.preventDefault(); close(); }}>
@@ -91,7 +91,7 @@ export function WorkspaceTour() {
         <div aria-hidden="true" ref={halo} className="workspace-tour-halo" />
         <div ref={card} className="workspace-tour-card">
           <div aria-live="polite" aria-atomic="true">
-            <small>Workspace tour Â· {index + 1} of {steps.length}</small>
+            <small>Workspace tour · {index + 1} of {steps.length}</small>
             <h2 id="tour-title">{step.title}</h2><p id="tour-description">{step.text}</p>
           </div>
           <div className="workspace-tour-actions">

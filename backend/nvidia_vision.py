@@ -32,6 +32,8 @@ def validation_message(response):
 
 
 class NvidiaVision:
+    endpoint_name = "chat/completions"
+
     def __init__(self, model=MODEL, max_tokens=MAX_TOKENS, extra_body=None, reported_models=()):
         self._key = read_settings(("NVIDIA_API_KEY",))["NVIDIA_API_KEY"]
         self.model = model

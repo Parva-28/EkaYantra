@@ -242,12 +242,12 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
             raise HTTPException(503, "Generate the submission audit using python -m backend.submission_audit.")
         return json.loads(path.read_text(encoding="utf-8"))
 
-    @router.get("/studies/cross-family")
-    def cross_family_study():
+    @router.get("/studies/{slug}")
+    def saved_study(slug: Literal["cross-family", "difficulty-sweep"]):
         import json
-        path=Path(__file__).resolve().parent.parent / "submission" / "cross-family-results.json"
+        path=Path(__file__).resolve().parent.parent / "submission" / f"{slug}-results.json"
         if not path.is_file():
-            raise HTTPException(503, "Generate the cross-family report using python -m backend.cross_family --report.")
+            raise HTTPException(503, "Generate the report using python -m backend.cross_family --report.")
         return json.loads(path.read_text(encoding="utf-8"))
 
     @router.get("/health")

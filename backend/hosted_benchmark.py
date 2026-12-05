@@ -10,18 +10,19 @@ from .storage import Store
 from .submission_audit import HOSTED
 
 
-def run_frozen_hosted(*, model, provider, api, settings, study, credential, launch, pause_seconds, resume=False):
+def run_frozen_hosted(*, model, provider, api, settings, study, credential, launch, pause_seconds, resume=False,
+                      experiment_id=HOSTED, manifest_name="controlled-network-benchmark-v1.json", request_timeout=75):
     root = Path(__file__).resolve().parent.parent
     store = Store(root / "backend" / "data")
-    experiment = store.experiment(HOSTED)
-    tasks = store.tasks(HOSTED)
-    manifest_path = root / "benchmarks" / "controlled-network-benchmark-v1.json"
+    experiment = store.experiment(experiment_id)
+    tasks = store.tasks(experiment_id)
+    manifest_path = root / "benchmarks" / manifest_name
     expected = json.loads(manifest_path.read_text(encoding="utf-8"))["fingerprint"]
     if not experiment or len(tasks)!=16 or fingerprint(dict(experiment=experiment,tasks=tasks))!=expected:
         raise SystemExit("The saved hosted experiment does not match the 16-diagram frozen manifest.")
     for task in tasks:
         read_question_png(store, task)
-    previous = next((run for run in store.evaluations(HOSTED) if run.get("study")==study), None)
+    previous = next((run for run in store.evaluations(experiment_id) if run.get("study")==study), None)
     resuming = previous and previous["status"] == "interrupted" and resume
     requests = len(tasks) if previous is None else 0
     if resuming:
@@ -48,8 +49,9 @@ def run_frozen_hosted(*, model, provider, api, settings, study, credential, laun
     except sqlite3.IntegrityError:
         raise SystemExit("Another evaluation is active. Wait for it to finish.") from None
     if created:
-        run_evaluation(store, api, saved, pause_seconds=pause_seconds, max_new_tasks=requests)
-    print_summary(next(record for record in store.evaluations(HOSTED) if record["id"]==saved["id"]))
+        run_evaluation(store, api, saved, pause_seconds=pause_seconds, max_new_tasks=requests,
+                       request_timeout=request_timeout)
+    print_summary(next(record for record in store.evaluations(experiment_id) if record["id"]==saved["id"]))
 
 
 def requeue_interrupted(store, run_id, tasks):

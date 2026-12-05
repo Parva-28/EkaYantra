@@ -1,64 +1,68 @@
 # Cross-family study (cross-family-v1)
 
-Every generator family and question type, 4 frozen tasks each. Each model received the clean PNG, the question, its assumptions and the answer-format instruction. References come from the generators' independent checkers, not from any model. Cells show correct / graded. Unscorable replies and request errors are excluded from the denominator and listed.
+Every generator family and question type at medium difficulty. 4 frozen tasks per cell. Each model received the clean PNG, the question, its assumptions and the answer-format instruction. References come from the generators' independent checkers, not from any model. Cells show correct / graded. Unscorable replies and request errors are excluded from the denominator and listed.
 
 ## Totals
 
 | Model | Correct / graded | Accuracy | Unscorable | Request errors | Attempted |
 |---|---:|---:|---:|---:|---:|
-| `mistralai/mistral-large-4-1t-a52b` | 28/28 | 100% | 0 | 0 | 28 |
+| `mistralai/mistral-large-4-1t-a52b` | 100/101 | 99% | 3 | 0 | 104 |
 | `nvidia/nemotron-3.5-super-vl-120b-a12b` | 87/123 | 71% | 21 | 0 | 144 |
-| `qwen/qwen3.8-27b` | 2/4 | 50% | 0 | 0 | 4 |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | 96/144 | 67% | 0 | 0 | 144 |
+| `local/Qwen3VL-2B-Instruct-Q4_K_M` | 69/132 | 52% | 12 | 0 | 144 |
+| `local/SmolVLM-500M-Instruct-Q8_0` | 50/136 | 37% | 8 | 0 | 144 |
 
 ## By visual skill
 
-| Skill | `mistralai/mistral-large-4-1t-a52b` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `qwen/qwen3.8-27b` |
-|---|---:|---:|---:|
-| Map reading | 4/4 | 8/8 | — |
-| Read charts | 16/16 | 34/38 | — |
-| Read tables and documents | — | 16/18 | — |
-| Spatial reasoning | 4/4 | 15/31 | — |
-| Trace connections | 4/4 | 14/28 | 2/4 |
+| | `mistralai/mistral-large-4-1t-a52b` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | `local/Qwen3VL-2B-Instruct-Q4_K_M` | `local/SmolVLM-500M-Instruct-Q8_0` |
+|---|---:|---:|---:|---:|---:|
+| Map reading | 8/8 | 8/8 | 8/8 | 3/8 | 3/8 |
+| Read charts | 44/44 | 34/38 | 40/48 | 29/47 | 21/46 |
+| Read tables and documents | 4/4 | 16/18 | 19/20 | 13/18 | 9/20 |
+| Spatial reasoning | 18/19 | 15/31 | 21/36 | 17/36 | 9/36 |
+| Trace connections | 26/26 | 14/28 | 8/32 | 7/23 | 8/26 |
 
-## By family and question type
+## By question type
 
-| Family | Question | Majority-answer baseline | `mistralai/mistral-large-4-1t-a52b` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `qwen/qwen3.8-27b` |
-|---|---|---:|---:|---:|---:|
-| access-plans | access-route | 2/4 | 4/4 | 2/4 | 2/4 |
-| air-stations | air-highest | 2/4 | 4/4 | 4/4 | — |
-| bar-pie-charts | bar-comparison | 3/4 | 4/4 | 4/4 | — |
-| bar-pie-charts | bar-difference | 2/4 | 4/4 | 1/1 (3 unscorable) | — |
-| bar-pie-charts | pie-share | 3/4 | 4/4 | 4/4 | — |
-| chest-phantoms | phantom-region | 2/4 | 4/4 | 3/4 | — |
-| cold-chain | cold-duration | 2/4 | 4/4 | 1/4 | — |
-| earthquakes | quake-window | 2/4 | — | 4/4 | — |
-| ecg-strips | ecg-count | 1/4 | — | 2/3 (1 unscorable) | — |
-| electricity | first-overload | 1/4 | — | 3/3 (1 unscorable) | — |
-| financial-charts | trend | 2/4 | — | 4/4 | — |
-| financial-charts | threshold | 1/4 | — | 0/0 (4 unscorable) | — |
-| financial-charts | comparison | 2/4 | — | 4/4 | — |
-| financial-charts | candlestick | 3/4 | — | 3/3 (1 unscorable) | — |
-| flood-maps | flood-road | 2/4 | — | 4/4 | — |
-| flowcharts | decision-trace | 1/4 | — | 2/4 | — |
-| flowcharts | branch-count | 1/4 | — | 0/1 (3 unscorable) | — |
-| geometry-grids | grid-path | 2/4 | — | 2/4 | — |
-| geometry-grids | grid-area | 2/4 | — | 0/0 (4 unscorable) | — |
-| geometry-grids | grid-symmetry | 2/4 | — | 1/4 | — |
-| inspection | missing-part | 2/4 | — | 4/4 | — |
-| lab-reports | lab-range | 2/4 | — | 4/4 | — |
-| network-diagrams | reachability | 2/4 | — | 3/4 | — |
-| network-diagrams | failover-route | 2/4 | — | 2/4 | — |
-| network-diagrams | disconnecting-link | 2/4 | — | 3/4 | — |
-| network-diagrams | shortest-route | 1/4 | — | 0/4 | — |
-| network-diagrams | minimum-cut | 2/4 | — | 2/3 (1 unscorable) | — |
-| object-scenes | counting | 2/4 | — | 2/3 (1 unscorable) | — |
-| object-scenes | occlusion | 2/4 | — | 1/4 | — |
-| object-scenes | relative-position | 2/4 | — | 1/4 | — |
-| river-gauges | water-threshold | 2/4 | — | 4/4 | — |
-| solar-thermal | hottest-panel | 2/4 | — | 1/4 | — |
-| table-grids | cell-lookup | 1/4 | — | 2/2 (2 unscorable) | — |
-| table-grids | row-aggregate | 2/4 | — | 4/4 | — |
-| table-grids | schedule-free | 4/4 | — | 4/4 | — |
-| water-reports | water-limit | 2/4 | — | 2/4 | — |
+| Family | Question | Majority-answer baseline | `mistralai/mistral-large-4-1t-a52b` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | `local/Qwen3VL-2B-Instruct-Q4_K_M` | `local/SmolVLM-500M-Instruct-Q8_0` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| access-plans | access-route | 2/4 | 4/4 | 2/4 | 2/4 | 2/4 | 2/4 |
+| air-stations | air-highest | 2/4 | 4/4 | 4/4 | 4/4 | 2/4 | 2/4 |
+| bar-pie-charts | bar-comparison | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| bar-pie-charts | bar-difference | 2/4 | 4/4 | 1/1 (3 unscorable) | 4/4 | 4/4 | 1/4 |
+| bar-pie-charts | pie-share | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 | 3/4 |
+| chest-phantoms | phantom-region | 2/4 | 4/4 | 3/4 | 4/4 | 4/4 | 2/4 |
+| cold-chain | cold-duration | 2/4 | 4/4 | 1/4 | 3/4 | 2/4 | 4/4 |
+| earthquakes | quake-window | 2/4 | 4/4 | 4/4 | 3/4 | 3/4 | 1/4 |
+| ecg-strips | ecg-count | 1/4 | 4/4 | 2/3 (1 unscorable) | 0/4 | 0/4 | 0/4 |
+| electricity | first-overload | 1/4 | 4/4 | 3/3 (1 unscorable) | 4/4 | 1/3 (1 unscorable) | 0/2 (2 unscorable) |
+| financial-charts | trend | 2/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| financial-charts | threshold | 1/4 | 4/4 | 0/0 (4 unscorable) | 3/4 | 1/4 | 0/4 |
+| financial-charts | comparison | 2/4 | 4/4 | 4/4 | 4/4 | 4/4 | 2/4 |
+| financial-charts | candlestick | 3/4 | 4/4 | 3/3 (1 unscorable) | 4/4 | 0/4 | 0/4 |
+| flood-maps | flood-road | 2/4 | 4/4 | 4/4 | 4/4 | 1/4 | 1/4 |
+| flowcharts | decision-trace | 1/4 | 4/4 | 2/4 | 1/4 | 1/4 | 0/4 |
+| flowcharts | branch-count | 1/4 | 2/2 (2 unscorable) | 0/1 (3 unscorable) | 1/4 | 0/1 (3 unscorable) | 1/4 |
+| geometry-grids | grid-path | 2/4 | 4/4 | 2/4 | 2/4 | 2/4 | 2/4 |
+| geometry-grids | grid-area | 2/4 | 4/4 | 0/0 (4 unscorable) | 1/4 | 0/4 | 0/4 |
+| geometry-grids | grid-symmetry | 2/4 | 2/3 (1 unscorable) | 1/4 | 2/4 | 1/4 | 2/4 |
+| inspection | missing-part | 2/4 | 4/4 | 4/4 | 4/4 | 4/4 | 1/4 |
+| lab-reports | lab-range | 2/4 | 4/4 | 4/4 | 3/4 | 2/4 | 2/4 |
+| network-diagrams | reachability | 2/4 | 4/4 | 3/4 | 2/4 | 2/4 | 0/2 (2 unscorable) |
+| network-diagrams | failover-route | 2/4 | 4/4 | 2/4 | 1/4 | 2/4 | 2/4 |
+| network-diagrams | disconnecting-link | 2/4 | 4/4 | 3/4 | 0/4 | 0/4 | 0/0 (4 unscorable) |
+| network-diagrams | shortest-route | 1/4 | 4/4 | 0/4 | 0/4 | 0/0 (4 unscorable) | 1/4 |
+| network-diagrams | minimum-cut | 2/4 | — | 2/3 (1 unscorable) | 1/4 | 0/2 (2 unscorable) | 2/4 |
+| object-scenes | counting | 2/4 | — | 2/3 (1 unscorable) | 4/4 | 2/4 | 0/4 |
+| object-scenes | occlusion | 2/4 | — | 1/4 | 0/4 | 0/4 | 0/4 |
+| object-scenes | relative-position | 2/4 | — | 1/4 | 0/4 | 0/4 | 0/4 |
+| river-gauges | water-threshold | 2/4 | — | 4/4 | 3/4 | 2/4 | 2/4 |
+| solar-thermal | hottest-panel | 2/4 | — | 1/4 | 4/4 | 4/4 | 2/4 |
+| table-grids | cell-lookup | 1/4 | — | 2/2 (2 unscorable) | 4/4 | 4/4 | 4/4 |
+| table-grids | row-aggregate | 2/4 | — | 4/4 | 4/4 | 4/4 | 1/4 |
+| table-grids | schedule-free | 4/4 | — | 4/4 | 4/4 | 0/2 (2 unscorable) | 0/4 |
+| water-reports | water-limit | 2/4 | — | 2/4 | 4/4 | 3/4 | 2/4 |
 
-Small samples (four tasks per question type) show where to look, not stable rankings. Open a run in the app (experiment → Run details & task review) to see each image, raw reply and proof.
+Small samples (four tasks per cell) show where to look, not stable rankings. Open a run in the app (experiment → Run details & task review) to see each image, raw reply and proof.
+
+Note: Qwen 3.8 27B on Groq is in the 16-diagram network study but not here: Groq's free plan allows 200,000 tokens a day (about 95 image requests), which cannot cover this study's tasks.
