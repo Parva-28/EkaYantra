@@ -72,7 +72,7 @@ Limits: four tasks per cell is small, the skill grouping is ours, and Qwen 3.8 (
 
 Judges can inspect the exact clean image, raw response, answer and proof. The judge challenge asks visitors to distinguish an essential failure from a surviving backup, then shows how saved real models answered those two Yes/No questions.
 
-Blind vs. Sighted compares a real diagram with a same-size blank image using identical prompts and settings. Show Me the Route checks every hop in a model's claimed path. The image-hidden demonstration uses labeled fixtures. The route check includes saved real replies from local Qwen.
+Blind vs. Sighted compares a real diagram with a same-size blank image using identical prompts and settings. Show Me the Route checks every hop in a model's claimed path. A real local run of Qwen3-VL 2B on 6 December (16 requests) answered Yes to all eight blank images, which scores 4/8, and scored 3/8 with the diagrams visible. On these eight diagrams the model did no better with the image than without it. Eight diagrams are a small sample. The route check also includes saved real replies from local Qwen.
 
 ## Reproduce and review
 

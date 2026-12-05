@@ -887,7 +887,7 @@ Judge’s Challenge uses two clean failure diagrams from the same frozen set, co
 
 Show Me the Route sends a separate route prompt. The checker preserves a clear verdict even if a route is malformed, accepts any legal walk, checks direction and failed links, and counts missing paths among correctly answered Yes cases. The model-route view marks the first invalid hop. Dashed magenta lines identify a proposed edge that does not exist. A red cross identifies an invalid hop. These overlays are displayed only in the review.
 
-The development demonstrations are labeled Fixture responses. Real local and hosted model results retain their origin labels. Existing real local benchmark runs remain visible inside the judge challenge. The new investigation demonstrations were generated without hosted or local inference requests.
+A real local run of Qwen3-VL 2B on 6 December (16 requests) answered Yes to all eight blank images, which scores 4/8, and scored 3/8 with the diagrams visible. On these eight diagrams the model did no better with the image than without it. Eight diagrams are a small sample. Earlier development demonstrations remain saved and are labeled Fixture responses. Real local and hosted model results retain their origin labels. Existing real local benchmark runs remain visible inside the judge challenge.
 
 Implementation lives in backend/investigations.py, backend/challenge.py and src/components/experiments/Investigations.tsx. Focused regression tests live in backend/tests/test_investigations.py.
 
@@ -897,7 +897,7 @@ From the project directory, verify the exported ZIP without provider credentials
 
 The verifier checks benchmark inputs and scores as well as investigation input hashes and saved grades. Extract the ZIP, open review.html, and choose Try the judge’s challenge. It needs no running app.
 
-A 60-second demonstration can open the benchmark, select Judge’s Challenge, choose a network and reveal the route proof. Then show the saved Qwen and SmolVLM replies, open Blind vs. Sighted to inspect the labeled hidden-image fixture, and switch to Show Me the Route to inspect the labeled route examples. Real investigation runs can be launched from Review request plan when a configured model is available.
+A 60-second demonstration can open the benchmark, select Judge’s Challenge, choose a network and reveal the route proof. Then show the saved Qwen and SmolVLM replies, open Blind vs. Sighted to compare the real local run with the image hidden and visible, and switch to Show Me the Route to check each hop of the saved Qwen routes. Real investigation runs can be launched from Review request plan when a configured model is available.
 
 ### Holdout and focused route evaluation
 

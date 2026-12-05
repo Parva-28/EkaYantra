@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useId, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { api } from "@/lib/backend";
+import { useBackend } from "@/lib/useBackend";
 import { ExperimentRecord } from "@/types/ekayantra";
 
 const subscribe = () => () => {};
@@ -12,6 +13,8 @@ export function DescribeSceneForm({ initialPrompt = "" }: { initialPrompt?: stri
   const router = useRouter();
   const fieldId = useId();
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
+  const providers = useBackend<{ provider: string; status: string }[]>("/models");
+  const needsKey = providers.data?.some((p) => p.provider === "Cloudflare" && p.status === "Missing configuration") ?? false;
   const [prompt, setPrompt] = useState(initialPrompt);
   const [generating, setGenerating] = useState(false);
   const [navigating, startTransition] = useTransition();
@@ -73,9 +76,10 @@ export function DescribeSceneForm({ initialPrompt = "" }: { initialPrompt?: stri
           Cloudflare FLUX generates one image from your description. You’ll review it before evaluation.
         </p>
       </div>
+      {needsKey && <p role="status" className="text-sm">Generating a new scene needs your own Cloudflare Workers AI key. The programmatic image families need no key. <Link className="underline" href="/models">Connect Cloudflare (optional)</Link></p>}
       {busy && <p role="status" className="text-sm text-[#2A537A]">Generating your scene…</p>}
       {error && <p role="alert" className="rounded-md border border-[#E9C8BE] bg-[#FDF1ED] px-4 py-3 text-sm text-[#9E3B2B]">{error}</p>}
-      <button type="submit" disabled={!hydrated || busy}
+      <button type="submit" disabled={!hydrated || busy || needsKey}
         className="rounded-md bg-[#4779A8] px-4 py-2 text-sm font-medium text-white disabled:opacity-60">
         {busy ? "Generating…" : "Generate scene"}
       </button>

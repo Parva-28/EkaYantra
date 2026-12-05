@@ -103,10 +103,10 @@ export function EvaluationPanel({ experimentId, taskId, comparisonTasks, tasks, 
       {history.error && <p role="alert" className="text-sm text-[#9E3B2B]">{history.error} <button type="button" className="underline" onClick={history.retry}>Reload runs</button></p>}
       {options.data && models.length === 0 && (
         <p className="text-sm text-[#5A626C]">
-          Configure a vision provider on the Models page to start an evaluation.
+          Saved runs open without an API key. To send new requests, <Link className="underline" href="/models">connect your own model</Link>.
         </p>
       )}
-      {options.data && (models.length > 0 || options.data.nvidiaModel || Boolean(options.data.localModels?.length)) && (
+      {options.data && models.length > 0 && (
         <form onSubmit={startEvaluation} className="space-y-4">
           <VisionModelPicker options={options.data} selected={selectedModel}
             disabled={submitting || Boolean(activeRun)}
@@ -147,7 +147,7 @@ export function EvaluationPanel({ experimentId, taskId, comparisonTasks, tasks, 
           {activeRun.id !== selectedRun?.id && <button className="choice ml-2" type="button" onClick={()=>setSelectedRunId(activeRun.id)}>View running result</button>}
         </div>
       )}
-      {!history.loading && !history.error && runs?.length===0 && <p className="text-sm">No saved evaluations yet. Configure a vision model in Models, then start a run here.</p>}
+      {!history.loading && !history.error && runs?.length===0 && <p className="text-sm">No saved evaluations for this task set yet.</p>}
       {selectedRun && (
         <div className="space-y-3 border-t border-[#E4E1DB] pt-3">
           {taskId && <div aria-label="Evaluation result" className="rounded-lg border border-[#DCE7EE] bg-[#F4F8FB] p-4">

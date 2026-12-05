@@ -6,6 +6,7 @@ import {api,ExperimentDetail} from "@/lib/backend";
 import {useBackend} from "@/lib/useBackend";
 import {EvaluationOptions,VisualTask} from "@/types/ekayantra";
 import {modelLabel} from "@/lib/modelLabels";
+import {PRIMARY_BENCHMARK_ID} from "@/lib/primaryBenchmark";
 import {TaskImage} from "@/components/tasks/TaskImage";
 type Attempt={taskId:string;condition:string;prompt:string;task:VisualTask;result?:{status:string;rawResponse?:string;error?:string;verdict?:string;routeStatus?:string;explanation?:string;reusedFrom?:string}};
 type Run={id:string;kind:string;scope?:"failed-links";model:string;provider:string;status:string;requests:number;reused:number;items:Attempt[]};
@@ -76,12 +77,14 @@ export function Investigations(){
  <section className="panel space-y-4"><h2>{kind==="blind"?"Test with the image hidden":"Check the model’s route"}</h2>
  <p>{kind==="blind"?"This comparison requires four frozen sets with eight failure diagrams, four Yes and four No. Always answering Yes scores 4/8 on that balanced set.":"Ask for a verdict and an ordered route. Each hop is checked against the saved graph."}</p>
  {chosen?<label className="form-field">Model<select value={chosen} disabled={busy||active} onChange={e=>{setModel(e.target.value);setPlan(undefined)}}>{models.map(m=><option key={m} value={m}>{modelLabel(m)}</option>)}</select></label>
- :options.data?<div role="status"><p><strong>No investigation model is connected in this install, so new requests cannot be sent.</strong></p>
- <p>This screen uses an OpenRouter free model or a local vision model. {history.data?.some(r=>r.kind===kind)?"Saved investigations are shown below, and the":"The"} Judge’s Challenge works without a model.</p>
- <Link className="enlarge" href="/models">See how to connect a model →</Link></div>
+ :options.data?<div role="status" className="space-y-2"><p><strong>Reviewing needs no API key. Only sending new requests does.</strong></p>
+ {history.data&&(history.data.some(r=>r.kind===kind)?<p>Saved investigations are shown below.</p>
+ :id!==PRIMARY_BENCHMARK_ID?<p><Link className="primary-action inline-block" href={`/experiments/${PRIMARY_BENCHMARK_ID}/investigate?view=${kind}`}>Open the saved results on the main benchmark</Link></p>
+ :<p>No saved run for this screen. The Judge’s Challenge works without a model.</p>)}
+ <Link className="enlarge" href="/models">Connect your own model (optional) →</Link></div>
  :!options.error&&<p role="status">Checking for connected models…</p>}
- {kind==="route"&&controlled&&<label className="form-field">Diagrams<select value={allRouteTasks?"all":"failures"} disabled={busy||active} onChange={e=>{setAllRouteTasks(e.target.value==="all");setPlan(undefined)}}><option value="failures">Failed-link diagrams</option><option value="all">All diagrams</option></select></label>}
- <button className="choice" disabled={!chosen||busy||active} onClick={()=>void action("/plan",{kind,model:chosen,scope:requestScope})}>Review request plan</button>
+ {chosen&&<>{kind==="route"&&controlled&&<label className="form-field">Diagrams<select value={allRouteTasks?"all":"failures"} disabled={busy||active} onChange={e=>{setAllRouteTasks(e.target.value==="all");setPlan(undefined)}}><option value="failures">Failed-link diagrams</option><option value="all">All diagrams</option></select></label>}
+ <button className="choice" disabled={busy||active} onClick={()=>void action("/plan",{kind,model:chosen,scope:requestScope})}>Review request plan</button></>}
  {plan&&<div><p>{plan.items.length} scheduled inputs · {plan.reused} matching visible replies reused · <strong>{plan.requests} new requests</strong> · {plan.model}</p><p>{kind==="blind"?"Both conditions use the same question, model and settings. Requests run in a reproducible mixed order.":"The model gives a reachability verdict and an ordered route. Each hop is checked against the graph."}</p><button className="primary-action" disabled={busy||active} onClick={()=>void action("",{kind,model:chosen,scope:requestScope})}>Run {plan.requests} requests</button></div>}
  {error&&<p role="alert">{error}</p>}{options.error&&<p role="alert">{options.error}</p>}
  </section>
