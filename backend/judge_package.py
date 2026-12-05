@@ -94,18 +94,10 @@ def recompute(report):
         # Earlier exports predate the failed-link breakdown.
         saved_metrics = dict(run["metrics"])
         saved_metrics.setdefault("failedLinks", metrics["failedLinks"])
+        saved_metrics.setdefault("failurePair", metrics["failurePair"])
         if metrics != saved_metrics or counted != run["summary"]:
             raise ValueError(f"Score totals mismatch for run {run['id']}.")
-        statuses = {row["taskId"]: row["status"] for row in rescored}
-        failure_sets = {}
-        for task in tasks:
-            variant = task["comparison"]["variant"]
-            if variant in ("essential-failure", "backup-failure"):
-                pair = failure_sets.setdefault(task["comparison"]["setIndex"], {})
-                pair[variant] = statuses.get(task["id"])
-        pairs = [(pair.get("essential-failure"), pair.get("backup-failure")) for pair in failure_sets.values()]
-        matched = {"eligible": len(pairs), "scored": sum(all(s in ("correct", "incorrect") for s in pair) for pair in pairs),
-                   "passed": pairs.count(("correct", "correct"))}
+        matched = {key: metrics["failurePair"][key] for key in ("eligible", "scored", "passed")}
         totals.append({"id": run["id"], "provider": run["provider"], "model": run["model"],
                        **metrics, "matchedFailures": matched,
                        "responseInstruction": (run.get("requestSettings") or {}).get("responseInstruction"),

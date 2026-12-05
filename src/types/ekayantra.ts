@@ -94,6 +94,9 @@ export interface ComparisonTask {
   failureType?: "critical" | "backup";
 }
 
+/** A set's two failed-link diagrams scored together: passed only when both answers are correct. */
+export interface FailurePair { eligible: number; scored: number; passed: number; singleCorrect: number }
+
 export interface EvaluationMetrics {
   accuracy: {
     eligible: number;
@@ -107,6 +110,7 @@ export interface EvaluationMetrics {
     costReportedFor: number;
   };
   failedLinks?: Record<"all" | "essential" | "backup", { correct: number; graded: number; attempted: number; eligible: number }>;
+  failurePair?: FailurePair;
   pairs: Record<
     "layout" | "criticalFailure" | "backupRoute",
     { eligible: number; scored: number; passed: number }

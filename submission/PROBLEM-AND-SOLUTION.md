@@ -29,6 +29,23 @@ Each of four sets contains the same devices and question in four conditions.
 
 The 16 images therefore contain twelve Yes and four No answers. Always answering Yes gets 75% overall. The eight failure images contain four Yes and four No answers, which exposes that shortcut. Paired scores require the original and its variant both to be correct.
 
+## How this relates to VQA and ChartQA
+
+Two public benchmarks frame this work. EkaYantra uses none of their images, questions or code.
+
+| | [VQA](https://visualqa.org/) | [ChartQA](https://aclanthology.org/2022.findings-acl.177/) | EkaYantra |
+|---|---|---|---|
+| Images | Photos and abstract scenes | Bar, line and pie charts collected from the web | Generated from structured data |
+| Reference answers | Ten human answers per question | Human-written and machine-generated | Computed by code; networks are checked by two methods |
+| Grading | [Credit by agreement with human answers](https://visualqa.org/evaluation.html) | Numbers within 5%, text exact | Exact match after light normalisation; unscorable replies counted separately |
+| Guard against shortcuts | VQA v2 pairs one question with two images that have different answers | Not its focus | Essential-failure and backup-route pairs, repeated-answer baselines, hidden-image test |
+
+**Paired score.** In each controlled set, one failed link disconnects Server B (No) and another leaves a backup route (Yes). The paired score counts a set only when both are answered correctly, the same principle as VQA v2's complementary pairs. A model that repeats one answer gets half of those diagrams right and passes no pair. On the unseen holdout SmolVLM answered 4/8 failed-link diagrams correctly and passed 0/4 pairs. On the frozen hosted set, the current-protocol Nemotron run answered 3/8 and passed 0/4; an earlier run with different request settings could score only two sets and passed both. Mistral Large 4 and Qwen 3.8 passed 4/4. Four sets are a small sample.
+
+**Why the grading stays strict.** Our references are exact values, so a tolerance would accept wrong answers. We checked the saved replies: of 125 wrong numeric replies, ChartQA's 5% tolerance would accept none, and of 127 unscorable replies, a simplified VQA-style cleanup (articles, number words zero to ten, commas, percent signs) would grade none as correct. That cleanup is our approximation, not the official VQA evaluator. Reproduce both counts with `python -m backend.metric_check`.
+
+**What we do not cover yet.** Chart questions that refer to marks by colour or position, multi-step chart calculations, and unanswerable questions such as those in [ChartQAPro](https://arxiv.org/abs/2504.05506). We have not evaluated any model on VQA or ChartQA data.
+
 ## What the real evaluations show
 
 The completed ten-task hosted pilot saved GPT-4o mini at 7/10 and Gemini 2.5 Flash-Lite at 6/10. The completed local controlled runs saved Qwen3-VL-2B at 13/16 and SmolVLM-500M at 12/16. Saved partial or unscorable runs remain visible with their coverage.
@@ -43,7 +60,7 @@ Whether these models meet the organizer's frontier-model expectation remains to 
 
 The organizers publish no list of accepted models, so we ran the largest open-weight vision model we could reach at no cost: Mistral Large 4, about one trillion parameters (52B active), through NVIDIA Build trial credits. It received the same frozen 16 diagrams and the same one-word Yes/No prompt as the other models, and scored **16/16**, with 4/4 on essential disconnections and 4/4 on surviving backups. On the unseen holdout of four new topologies it again scored **16/16**. The hosted Qwen 3.8 (27B) scored 15/15 graded and 8/8 on the failed-link diagrams. Nemotron 3.5 Super VL (120B) scored 3/8 there. The 2B and 0.5B local models scored 5/8 and 4/8.
 
-To show the factory is not a one-domain tool, the same pipeline generated **all 20 image families and 36 question types** (four frozen tasks each, 144 tasks, regenerable byte-for-byte from their seeds) and sent them to five models from 0.5B to about 1T parameters. Mistral scored 137/138 graded (99%). Nemotron 120B scored 86/113 graded but 60% when every attempt counts, because 22% of its replies were reasoning with no bare answer. Nano 30B scored 100/144 (69%), the 2B local model 69/124 (56%) and the 0.5B local model 50/136 (37%). Always giving the commonest answer in each cell scores 49%, so the two smallest models are not reading these images reliably. Tracing connections was the hardest skill, at 48% pooled over models, against 82% for tables and documents.
+To show the factory is not a one-domain tool, the same pipeline generated **all 20 image families and 36 question types** (four frozen tasks each, 144 tasks, regenerable from their seeds with identical pixels, and identical file bytes on the original Windows system) and sent them to five models from 0.5B to about 1T parameters. Mistral scored 137/138 graded (99%). Nemotron 120B scored 86/113 graded but 60% when every attempt counts, because 22% of its replies were reasoning with no bare answer. Nano 30B scored 100/144 (69%), the 2B local model 69/124 (56%) and the 0.5B local model 50/136 (37%). Always giving the commonest answer in each cell scores 49%, so the two smallest models are not reading these images reliably. Tracing connections was the hardest skill, at 48% pooled over models, against 82% for tables and documents.
 
 A **difficulty sweep** (six question types at easy, medium and hard) shows where models break. Mistral stayed at 100%. Nemotron 120B fell from 86% to 68% and Nano 30B from 79% to 50%. The two smallest models sat near chance at every level, so no trend is claimed for them.
 

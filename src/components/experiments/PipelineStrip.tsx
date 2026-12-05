@@ -84,8 +84,9 @@ export function PipelineStrip({ experiment, tasks }: { experiment: ExperimentRec
       <li data-state={shown.length ? "done" : "pending"}>
         <span className="step-no">Step 4</span><h3>Evaluate</h3>
         {shown.length === 0 ? <strong>{runs.loading ? "Loading saved runs…" : "No graded runs yet"}</strong> :
-          shown.map(run => <strong key={run.id}>{modelLabel(run.model)} · {run.summary.correct}/{run.summary.correct + run.summary.incorrect} correct</strong>)}
-        <p>Each model gets only the clean image and question. Replies are graded against the verified answer.</p>
+          shown.map(run => <strong key={run.id}>{modelLabel(run.model)} · {run.summary.correct}/{run.summary.correct + run.summary.incorrect} correct
+            {run.metrics?.failurePair?.scored ? ` · ${run.metrics.failurePair.passed}/${run.metrics.failurePair.scored} pairs` : ""}</strong>)}
+        <p>Each model gets only the clean image and question. Replies are graded against the verified answer. A pair passes only when both failed-link versions of a set are right.</p>
         <Link className="enlarge" href={`${path}#scores`}>Compare saved runs →</Link>
       </li>
     </ol>

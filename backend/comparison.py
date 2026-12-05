@@ -159,6 +159,16 @@ def input_fingerprint(experiment, tasks):
     return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
 
+def _failure_pair(sets, by_task):
+    """Score each set's two failed-link diagrams together, so one repeated answer can never pass."""
+    outcomes = [[by_task.get(variants[v]["id"], {}).get("status") for v in ("essential-failure", "backup-failure")]
+                for variants in sets.values()]
+    scored = [pair for pair in outcomes if all(status in GRADED for status in pair)]
+    return {"eligible": len(outcomes), "scored": len(scored),
+            "passed": sum(pair == ["correct", "correct"] for pair in scored),
+            "singleCorrect": sum(pair.count("correct") for pair in scored)}
+
+
 def run_metrics(tasks, results):
     by_task = {result["taskId"]: result for result in results}
     statuses = [by_task.get(task["id"], {}).get("status") for task in tasks]
@@ -214,6 +224,7 @@ def run_metrics(tasks, results):
             "essential": counts([t for t in failures if t["comparison"]["variant"] == "essential-failure"]),
             "backup": counts([t for t in failures if t["comparison"]["variant"] == "backup-failure"]),
         }
+        metrics["failurePair"] = _failure_pair(sets, by_task)
     return metrics
 
 

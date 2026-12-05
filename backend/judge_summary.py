@@ -63,6 +63,7 @@ def common(report):
 NAMES = {
     "mistral-large-4-1t-a52b": "Mistral Large 4 (~1T)", "nemotron-3.5-super-vl-120b-a12b": "Nemotron 3.5 Super VL (120B)",
     "nemotron-3-nano-omni-30b-a3b-reasoning": "Nemotron 3 Nano Omni (30B)", "qwen3.8-27b": "Qwen 3.8 (27B)",
+    "nemotron-3.5-super-vl": "Nemotron 3.5 Super VL (120B)",
     "Qwen3VL-2B-Instruct-Q4_K_M": "Qwen3-VL (2B, local)", "SmolVLM-500M-Instruct-Q8_0": "SmolVLM (0.5B, local)",
 }
 
@@ -76,6 +77,26 @@ def tile(headline, label, detail):
     return f"<li class='tile'><b>{escape(headline)}</b><span>{escape(label)}</span><small>{escape(detail)}</small></li>"
 
 
+def paired_findings(evidence):
+    """One line per frozen network study: sets where both failed-link diagrams were answered correctly."""
+    evidence = evidence or {}
+    experiments = {item["id"]: item for item in evidence.get("experiments", [])}
+    lines = []
+    for key, label in (("hosted", "frozen hosted set"), ("holdout", "unseen holdout")):
+        best = {}
+        for run in experiments.get(evidence.get(key), {}).get("runs", []):
+            pair = run.get("metrics", {}).get("failurePair", {})
+            # Runs arrive newest first; keep each model's run with the most scorable sets.
+            if pair.get("scored", 0) > best.get(run["model"], {}).get("scored", 0):
+                best[run["model"]] = pair
+        if best:
+            ranked = sorted(best.items(), key=lambda item: -item[1]["passed"] / item[1]["scored"])
+            scores = ", ".join(f"{short(model.removesuffix(':free'))} {pair['passed']}/{pair['scored']}" for model, pair in ranked)
+            lines.append(f"Paired score on the {label} (a set counts only if both failed-link diagrams are right, "
+                         f"so one repeated answer scores zero): {scores}.")
+    return lines
+
+
 def build(evidence, cross, sweep):
     tiles, findings = [], []
     pair = (evidence or {}).get("hostedPair") or {}
@@ -84,6 +105,7 @@ def build(evidence, cross, sweep):
         tiles.append(tile(f"{fl['qwenCorrect']}/{fl['paired']} vs {fl['nemotronCorrect']}/{fl['paired']}",
                           "Failed-link diagrams, Qwen 27B vs Nemotron",
                           "Same frozen images and prompt; always answering Yes scores 4/8 here"))
+    findings.extend(paired_findings(evidence))
     names, rows = common(cross)
     if names:
         ranked = sorted(((m, pool([r["models"][m] for r in rows])) for m in names), key=lambda x: -pct(**x[1]))
@@ -159,7 +181,7 @@ def render(evidence, cross, sweep):
 <section><h2>Why the answers are trustworthy</h2><ul>
 <li>Two independently implemented checks must agree before a task is saved (for networks, NetworkX and a separate BFS).</li>
 <li>The model receives the clean image and question. The answer key and proof overlay stay on the server.</li>
-<li>Clean images are fingerprinted with SHA-256 and regenerate byte-for-byte from their seeds.</li>
+<li>Clean images are fingerprinted with SHA-256 and regenerate pixel for pixel from their seeds. The PNG file bytes also match on the original Windows system; Linux compresses the files differently.</li>
 <li>An AI visual audit read the 16 clean network diagrams before opening the key and matched all 16.</li>
 <li>Unscorable replies and request failures are counted separately, never hidden in the denominator.</li>
 <li>The included verifier recomputes grades offline: <code>python -m backend.judge_package</code>.</li>

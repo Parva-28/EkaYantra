@@ -222,6 +222,12 @@
                 "graded": 4,
                 "correct": 4
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 0,
+              "singleCorrect": 4
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -294,6 +300,12 @@
                 "graded": 4,
                 "correct": 3
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 2,
+              "singleCorrect": 5
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -362,6 +374,12 @@
                 "graded": 0,
                 "correct": 0
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 0,
+              "passed": 0,
+              "singleCorrect": 0
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -430,6 +448,12 @@
                 "graded": 2,
                 "correct": 2
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 2,
+              "passed": 0,
+              "singleCorrect": 2
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -511,6 +535,12 @@
                 "graded": 4,
                 "correct": 4
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 4,
+              "singleCorrect": 8
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -583,6 +613,12 @@
                 "graded": 4,
                 "correct": 4
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 0,
+              "singleCorrect": 4
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -655,6 +691,12 @@
                 "graded": 4,
                 "correct": 2
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 1,
+              "singleCorrect": 4
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -736,6 +778,12 @@
                 "graded": 4,
                 "correct": 4
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 4,
+              "singleCorrect": 8
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -808,6 +856,12 @@
                 "graded": 4,
                 "correct": 4
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 4,
+              "singleCorrect": 8
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -880,6 +934,12 @@
                 "graded": 0,
                 "correct": 0
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 0,
+              "passed": 0,
+              "singleCorrect": 0
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -955,6 +1015,12 @@
                 "graded": 0,
                 "correct": 0
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 0,
+              "passed": 0,
+              "singleCorrect": 0
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -1031,6 +1097,12 @@
                 "graded": 4,
                 "correct": 2
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 4,
+              "passed": 0,
+              "singleCorrect": 3
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -1104,6 +1176,12 @@
                 "graded": 0,
                 "correct": 0
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 0,
+              "passed": 0,
+              "singleCorrect": 0
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"
@@ -1177,6 +1255,12 @@
                 "graded": 4,
                 "correct": 3
               }
+            },
+            "failurePair": {
+              "eligible": 4,
+              "scored": 2,
+              "passed": 2,
+              "singleCorrect": 4
             }
           },
           "inputProvenance": "Frozen input hashes recorded per response"

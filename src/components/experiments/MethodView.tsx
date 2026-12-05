@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {useBackend} from "@/lib/useBackend";
 import {StudyScorecard} from "@/components/experiments/StudyScorecard";
+import type {FailurePair} from "@/types/ekayantra";
 type Coverage = { correct: number; graded: number; eligible: number };
 type MatchedCounts = { eligible: number; paired: number; qwenCorrect: number; nemotronCorrect: number };
 type HostedPair = MatchedCounts & {
@@ -21,7 +22,7 @@ type Run = {
   summary: {correct:number;incorrect:number;unscorable:number;error:number};
   attempted: number;
   eligible: number;
-  metrics: {failedLinks: {all: Coverage; essential: Coverage; backup: Coverage}};
+  metrics: {failedLinks: {all: Coverage; essential: Coverage; backup: Coverage}; failurePair?: FailurePair};
 };
 type Audit = {
   frontierStatus: string;
@@ -91,7 +92,7 @@ function DiagnosticScores({ evidence }: { evidence: Audit }) {
   const studies = evidence.experiments.filter(exp => exp.id !== evidence.pilot);
   return <section className="panel space-y-4" aria-labelledby="diagnostic-scores">
     <h2 id="diagnostic-scores" className="text-xl font-semibold">How often did models miss a real disconnection?</h2>
-    <p>Always answering Yes scores 12/16 overall and 0/4 on actual disconnections. These columns show where each model earned its score.</p>
+    <p>Always answering Yes scores 12/16 overall and 0/4 on actual disconnections. These columns show where each model earned its score. The last column counts a set only when both its failed-link diagrams are right, so one repeated answer scores zero.</p>
     {evidence.hostedPair && <HostedComparison pair={evidence.hostedPair} experimentId={evidence.hosted} />}
     {studies.map(study => {
       const selected = study.id === evidence.hosted
@@ -104,11 +105,12 @@ function DiagnosticScores({ evidence }: { evidence: Audit }) {
         <h3 className="font-semibold"><Link href={`/experiments/${study.id}`} className="enlarge">{title}</Link></h3>
         {scoredRuns.length === 0 ? <p>No scored comparison is saved for this study yet.</p> :
           <div className="table-scroll"><table className="score-table"><thead><tr>
-            <th scope="col">Model</th><th scope="col">Overall</th><th scope="col">Actual disconnections</th><th scope="col">Surviving backups</th>
+            <th scope="col">Model</th><th scope="col">Overall</th><th scope="col">Actual disconnections</th><th scope="col">Surviving backups</th><th scope="col">Both of a pair right</th>
           </tr></thead><tbody>{scoredRuns.map(run => {
             const overall = {correct:run.summary.correct,graded:run.summary.correct+run.summary.incorrect,eligible:run.eligible};
             return <tr key={run.runId}><th scope="row">{run.model}<small>{run.provider} · {run.attempted}/{run.eligible} attempted</small>{study.id===evidence.hosted && <small>{run.study ? "Current protocol" : "Earlier protocol"} / {run.settings?.maxOutputTokens ?? "Unknown"}-token ceiling{run.settings?.reasoningEffort==="none"?" / reasoning disabled on request":""}</small>}{run.requestError && <small>{run.requestError}</small>}</th>
-              <td>{scoreText(overall)}</td><td>{scoreText(run.metrics.failedLinks.essential)}</td><td>{scoreText(run.metrics.failedLinks.backup)}</td></tr>;
+              <td>{scoreText(overall)}</td><td>{scoreText(run.metrics.failedLinks.essential)}</td><td>{scoreText(run.metrics.failedLinks.backup)}</td>
+              <td>{run.metrics.failurePair?.scored ? `${run.metrics.failurePair.passed}/${run.metrics.failurePair.scored} sets` : "No scorable set"}</td></tr>;
           })}</tbody></table></div>}
         {blockedRuns.length > 0 && <section className="space-y-2 border-t border-border pt-3">
           <h4 className="font-semibold">Provider requests that returned no reply</h4>

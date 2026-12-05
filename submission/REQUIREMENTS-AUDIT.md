@@ -7,7 +7,7 @@ The primary submission is the Controlled Network Benchmark. Its chosen image fam
 | Requirement from the screenshots | Evidence and status |
 |---|---|
 | Choose an image family and a visual-understanding problem with meaningful practical impact | Implemented. Network diagrams and service reachability during an infrastructure incident. Problem & evidence explains the application and consequences. |
-| Build an automated pipeline generating synthetic images | Verified. The network graph generator and PNG renderer produce reproducible diagrams from configuration and a seed. The audit regenerated the primary study and matched all 16 clean hashes. |
+| Build an automated pipeline generating synthetic images | Verified. The network graph generator and PNG renderer produce reproducible diagrams from configuration and a seed. On Windows, the audit regenerated the primary study and matched all 16 clean hashes; in Linux the pixels match and the PNG file bytes differ. |
 | Generate questions about those images | Implemented. The question builder uses source/destination device labels and the active-link convention. The question requires tracing visible links. |
 | Generate verifiable reference answers | Verified. NetworkX and separate BFS agreed with all 58 saved reference answers across the audited controlled experiments and hosted pilot. |
 | Explain the application the chosen problem supports | Added to the website, README and problem brief. The application is incident triage and checking whether a service remains reachable after a failed link. |

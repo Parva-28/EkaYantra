@@ -230,11 +230,17 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
                 }
                 return <td key={r.id}>{value}</td>;
               })}</tr>)}
+              {inputFingerprint && <tr><th scope="row">Both failed-link versions right<small>Essential and backup in the same set</small></th>{selectedRuns.map(r => {
+                const pair = r.metrics?.failurePair;
+                return <td key={r.id}>{!pair ? "Unavailable" : pair.scored
+                  ? `${pair.passed}/${pair.scored} sets · ${pair.singleCorrect}/${pair.scored * 2} single diagrams · ${pair.scored}/${pair.eligible} sets scorable`
+                  : `No set with both replies graded (0/${pair.eligible})`}</td>;
+              })}</tr>}
               {second && <tr><th scope="row">Graded by both models<small>Same frozen image and question</small></th>{selectedRuns.map(r =>
                 <td key={r.id}>{shared.length ? `${correctOn(r, shared)}/${shared.length} correct on the ${shared.length} shared tasks` : "No shared graded tasks"}</td>)}</tr>}
             </tbody></table></div>
           {inputFingerprint && <p className="sm:col-span-2 text-sm">Baseline calculated from this benchmark: always answering Yes scores {yes}/{tasks.length} overall
-            and {failedYes}/{failedTasks.length} on the failed-link diagrams.</p>}
+            and {failedYes}/{failedTasks.length} on the failed-link diagrams. A model that always gives the same answer passes no failed-link pair.</p>}
         </section>
       )}
 
