@@ -53,8 +53,11 @@ export function Investigations(){
  {kind==="challenge"?<iframe title="Judge’s Challenge" className="challenge-frame" src={`/api/experiments/${id}/challenge`}/>:<>
  <section className="panel space-y-4"><h2>{kind==="blind"?"Test with the image hidden":"Check the model’s route"}</h2>
  <p>{kind==="blind"?"This comparison requires four frozen sets with eight failure diagrams, four Yes and four No. Always answering Yes scores 4/8 on that balanced set.":"Ask for a verdict and an ordered route. Each hop is checked against the saved graph."}</p>
- <label className="form-field">Model<select value={chosen??""} disabled={busy||active} onChange={e=>{setModel(e.target.value);setPlan(undefined)}}>{models.map(m=><option key={m}>{m}</option>)}</select></label>
- {!chosen&&<p>Open Models to connect a model. Saved results and the judge’s challenge remain available.</p>}
+ {chosen?<label className="form-field">Model<select value={chosen} disabled={busy||active} onChange={e=>{setModel(e.target.value);setPlan(undefined)}}>{models.map(m=><option key={m}>{m}</option>)}</select></label>
+ :options.data?<div role="status"><p><strong>No investigation model is connected in this install, so new requests cannot be sent.</strong></p>
+ <p>This screen uses an OpenRouter free model or a local vision model. {history.data?.some(r=>r.kind===kind)?"Saved investigations are shown below, and the":"The"} Judge’s Challenge works without a model.</p>
+ <Link className="enlarge" href="/models">See how to connect a model →</Link></div>
+ :!options.error&&<p role="status">Checking for connected models…</p>}
  {kind==="route"&&controlled&&<label className="form-field">Diagrams<select value={allRouteTasks?"all":"failures"} disabled={busy||active} onChange={e=>{setAllRouteTasks(e.target.value==="all");setPlan(undefined)}}><option value="failures">Failed-link diagrams</option><option value="all">All diagrams</option></select></label>}
  <button className="choice" disabled={!chosen||busy||active} onClick={()=>void action("/plan",{kind,model:chosen,scope:requestScope})}>Review request plan</button>
  {plan&&<div><p>{plan.items.length} scheduled inputs · {plan.reused} matching visible replies reused · <strong>{plan.requests} new requests</strong> · {plan.model}</p><p>{kind==="blind"?"Both conditions use the same question, model and settings. Requests run in a reproducible mixed order.":"The model gives a reachability verdict and an ordered route. Each hop is checked against the graph."}</p><button className="primary-action" disabled={busy||active} onClick={()=>void action("",{kind,model:chosen,scope:requestScope})}>Run {plan.requests} requests</button></div>}
