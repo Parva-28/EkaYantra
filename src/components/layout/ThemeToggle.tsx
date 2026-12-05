@@ -4,7 +4,11 @@ export function ThemeToggle() {
   function toggle() {
     const root = document.documentElement;
     const theme = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = theme;
+    const apply = () => { root.dataset.theme = theme; };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Crossfade the two themes where the browser can.
+    if (still || !document.startViewTransition) apply();
+    else document.startViewTransition(apply);
     try { localStorage.setItem("ekayantra-theme", theme); } catch { /* Private browsing */ }
   }
 

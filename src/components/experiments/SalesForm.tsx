@@ -5,6 +5,7 @@ import { api } from "@/lib/backend";
 import { VisualTask } from "@/types/ekayantra";
 import { WorkbookImport } from "./WorkbookImport";
 import { TaskPreview } from "./TaskPreview";
+import { Select } from "@/components/ui/Select";
 
 const sample = [
   {period:"January 2026", amount:"40,000"}, {period:"February 2026", amount:"55,000"}, {period:"March 2026", amount:"50,000"}
@@ -68,7 +69,7 @@ export function SalesForm() {
         <button type="button" className="choice" onClick={()=>{setRows(sample);setUnit("INR");setError("");}}>Load sample</button></div>
         <details><summary>Paste spreadsheet rows</summary><label className="form-field">Two columns, separated by tabs<textarea value={paste} onChange={e=>setPaste(e.target.value)} /></label>
         <button type="button" className="choice" onClick={applyPaste}>Apply rows</button></details>
-        <label className="form-field">Question type<select value={questionType} onChange={e=>setType(e.target.value)}><option value="highest-sales">Highest sales</option><option value="lowest-sales">Lowest sales</option><option value="largest-increase">Largest increase</option></select></label>
+        <label className="form-field">Question type<Select aria-label="Question type" value={questionType} onChange={e=>setType(e.target.value)}><option value="highest-sales">Highest sales</option><option value="lowest-sales">Lowest sales</option><option value="largest-increase">Largest increase</option></Select></label>
         {error && <p role="alert" className="text-red-800">{error}</p>}
         <div className="flex flex-wrap gap-2"><button className={current ? "choice" : "primary-action"} type="submit">Preview chart</button><button className={current ? "primary-action" : "choice"} type="button" disabled={!current} onClick={()=>void submit(true)}>Save task</button></div>
       </fieldset>

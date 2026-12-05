@@ -8,10 +8,9 @@ import { useBackend } from "@/lib/useBackend";
 import { EvaluationOptions, EvaluationRun, VisualTask } from "@/types/ekayantra";
 import { ModelResult, NetworkComparisonView } from "./NetworkComparisonView";
 import { VisionModelPicker } from "./VisionModelPicker";
+import { Select } from "@/components/ui/Select";
 
 const isActive = (run: EvaluationRun) => run.status === "queued" || run.status === "running";
-const fieldStyle = "w-full rounded-md border border-[#D9D5CD] bg-white px-3 py-2 text-sm";
-
 export function EvaluationPanel({ experimentId, taskId, comparisonTasks, tasks, inputFingerprint }: {
   experimentId: string;
   tasks?: VisualTask[];
@@ -113,14 +112,14 @@ export function EvaluationPanel({ experimentId, taskId, comparisonTasks, tasks, 
             onSelect={id => {setModel(id);setDirect(undefined);setTokenLimit(undefined);setStop(undefined);}} />
           {isOpenRouter && <details className="rounded-lg border border-[#E4E8EB] bg-[#FAFBFC] px-4 py-3 text-sm"><summary className="cursor-pointer font-medium text-[#315B85]">Evaluation settings</summary><div className="mt-3 space-y-3">
           <label className="form-field">Output limit per request
-            <select value={tokenLimit} disabled={submitting || Boolean(activeRun)} onChange={e=>setTokenLimit(Number(e.target.value))}>
+            <Select aria-label="Output limit per request" value={tokenLimit} disabled={submitting || Boolean(activeRun)} onChange={e=>setTokenLimit(Number(e.target.value))}>
               {[1024,4096,8192].map(n=><option key={n} value={n}>{n.toLocaleString()} tokens</option>)}
-            </select>
+            </Select>
           </label>
           {canSetReasoning && <label className="form-field">Answer mode
-            <select disabled={submitting || Boolean(activeRun)} value={direct ? "direct" : "default"} onChange={e=>setDirect(e.target.value==="direct")}>
+            <Select aria-label="Answer mode" disabled={submitting || Boolean(activeRun)} value={direct ? "direct" : "default"} onChange={e=>setDirect(e.target.value==="direct")}>
               <option value="default">Model default</option><option value="direct">Direct answer (reasoning off)</option>
-            </select>
+            </Select>
           </label>}
           {isOpenRouter && allTasks.length > 1 && <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={stopOnEmptyLimit} disabled={submitting || Boolean(activeRun)} onChange={e=>setStop(e.target.checked)}/>
@@ -155,12 +154,12 @@ export function EvaluationPanel({ experimentId, taskId, comparisonTasks, tasks, 
           </div>}
           {runs && runs.length > 1 && <div className="grid gap-1.5">
             <label htmlFor="evaluation-run" className="text-xs font-medium">Saved runs</label>
-            <select id="evaluation-run" className={fieldStyle} value={selectedRun.id}
+            <Select id="evaluation-run" value={selectedRun.id}
               onChange={(event) => setSelectedRunId(event.target.value)}>
               {runs.map((run, index) => (
                 <option key={run.id} value={run.id}>{savedRunLabel(run.model, runs.length - index)}</option>
               ))}
-            </select>
+            </Select>
           </div>}
           {!taskId && <p className="text-sm font-medium text-[#315B85]">
             {graded ? selectedRun.summary.correct + "/" + graded + " correct" : "No graded answers"} · {selectedRun.results.length}/{selectedRun.taskCount} attempted

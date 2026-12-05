@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ViewTransition } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navigation = [
@@ -19,7 +20,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="workspace emerald-shell" data-view={view}>
       <a className="skip-link" href="#content">Skip to content</a>
-      <header className="workspace-header">
+      <header className="workspace-header" style={{ viewTransitionName: "site-header" }}>
         <Link href="/" className="brand">
           <svg viewBox="0 0 32 28" width="32" height="28" fill="currentColor" aria-hidden="true">
             <path d="M16 5 4 23h24L16 5Z" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -41,7 +42,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <ThemeToggle />
       </header>
       <main id="content" tabIndex={-1} className="work-main">
-        <div key={path} className="work-page">{children}</div>
+        <ViewTransition key={path} enter="page-in" exit="page-out" default="none">
+          <div className="work-page">{children}</div>
+        </ViewTransition>
       </main>
     </div>
   );

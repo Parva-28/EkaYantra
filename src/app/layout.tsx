@@ -6,6 +6,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 import "./emerald.css";
 import "./workspace-tour.css";
+import "./motion.css";
 
 export const metadata: Metadata = {
   title: "EkaYantra — Visual Task Factory",

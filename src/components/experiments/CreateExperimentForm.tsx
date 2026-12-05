@@ -23,6 +23,7 @@ import { ImageImport } from "./ImageImport";
 import { SalesForm } from "./SalesForm";
 import { DescribeSceneForm } from "./DescribeSceneForm";
 import { TaskPreview } from "./TaskPreview";
+import { Select } from "@/components/ui/Select";
 
 function generateSeed(): string {
   const num = Math.floor(1000 + Math.random() * 9000);
@@ -266,7 +267,7 @@ export function CreateExperimentForm() {
               >
                 Experiment mode
               </label>
-              <select
+              <Select
                 id="experiment-mode"
                 value={mode}
                 onChange={(event) => {
@@ -274,12 +275,11 @@ export function CreateExperimentForm() {
                   setMode(nextMode);
                   if (nextMode !== "standard") setQuestionType("reachability");
                 }}
-                className="w-full rounded-md border border-[#D9D5CD] bg-[#FFFEFB] px-3 py-2 text-sm text-[#252A30]"
               >
                 <option value="standard">Individual tasks</option>
                 <option value="network-comparison">Network comparison</option>
                 <option value="controlled-network-benchmark">Controlled Network Benchmark</option>
-              </select>
+              </Select>
               {comparison && (
                 <p className="text-xs text-[#5A626C]">
                   {controlled
@@ -299,19 +299,18 @@ export function CreateExperimentForm() {
               >
                 Question type
               </label>
-              <select
+              <Select
                 id="question-type"
                 disabled={comparison}
                 value={questionType}
                 onChange={(e) => setQuestionType(e.target.value as QuestionType)}
-                className="w-full rounded-md border border-[#D9D5CD] bg-[#FFFEFB] px-3 py-2 text-sm text-[#252A30]"
               >
                 {allowedQuestionTypes.map((key) => (
                   <option key={key} value={key}>
                     {QUESTION_TYPE_META[key].label}
                   </option>
                 ))}
-              </select>
+              </Select>
               <p className="text-xs text-[#5A626C] leading-relaxed">
                 {QUESTION_TYPE_META[questionType].shortDescription}
               </p>
@@ -324,13 +323,12 @@ export function CreateExperimentForm() {
               >
                 Difficulty
               </label>
-              <select
+              <Select
                 id="difficulty"
                 value={difficulty}
                 onChange={(e) =>
                   setDifficulty(e.target.value as DifficultyLevel)
                 }
-                className="w-full rounded-md border border-[#D9D5CD] bg-[#FFFEFB] px-3 py-2 text-sm text-[#252A30]"
               >
                 {(Object.keys(DIFFICULTY_META) as DifficultyLevel[]).map(
                   (key) => (
@@ -339,7 +337,7 @@ export function CreateExperimentForm() {
                     </option>
                   ),
                 )}
-              </select>
+              </Select>
               <p className="text-xs text-[#5A626C] leading-relaxed">
                 {difficultyHint(family, difficulty)}
               </p>

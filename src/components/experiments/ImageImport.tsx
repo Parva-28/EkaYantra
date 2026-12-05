@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { IMAGE_FAMILIES } from "@/data/fixtures";
 import { api } from "@/lib/backend";
 import type { ImageFamilyId } from "@/types/ekayantra";
+import { Select } from "@/components/ui/Select";
 
 type Item = { name: string; image: string; question: string; answer: string; confirmed: boolean };
 
@@ -112,11 +113,11 @@ export function ImageImport({ family }: { family?: ImageFamilyId }) {
               onChange={event => { requestKey.current = null; setName(event.target.value); }} />
           </label>
           {!family && <label className="form-field">Image family
-            <select value={selectedFamily} disabled={busy}
+            <Select aria-label="Image family" value={selectedFamily} disabled={busy}
               onChange={event => { requestKey.current = null; setSelectedFamily(event.target.value as ImageFamilyId); }}>
               {IMAGE_FAMILIES.filter(option => option.available).map(option =>
                 <option key={option.id} value={option.id}>{option.label}</option>)}
-            </select>
+            </Select>
           </label>}
         </div>
         <div className="upload-review">

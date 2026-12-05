@@ -1,0 +1,70 @@
+/* Themed dropdowns. */
+.workspace .ey-select,.ey-select{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-width:0;min-height:42px;padding:.5rem .8rem;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--foreground);font:inherit;font-size:.9rem;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgb(16 45 36 / 6%)}
+.workspace .ey-select:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.workspace .ey-select[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.workspace .ey-select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.workspace .ey-select:disabled{opacity:.55;cursor:not-allowed}
+.ey-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ey-select-chevron{flex:none;color:var(--accent)}
+.workspace .bench-actions .ey-select{width:auto;min-width:10rem}
+.workspace .gallery-heading .ey-select{min-width:13rem}
+.ey-pop{position:fixed;z-index:60;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--foreground);box-shadow:0 24px 60px -12px rgb(7 28 21 / 32%),0 4px 12px rgb(7 28 21 / 10%)}
+.ey-pop-shade{display:none}
+.ey-pop-search{padding:.65rem .65rem .2rem}
+.ey-pop-search input{width:100%;min-height:42px;padding:.5rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--background);color:inherit;font:inherit;font-size:.9rem}
+.ey-pop-search input:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.ey-pop-list{flex:0 1 auto;min-height:0;margin:0;padding:.45rem;overflow-y:auto;overscroll-behavior:contain;list-style:none;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.ey-pop-list:focus{outline:none}
+.ey-pop-columns{column-count:2;column-gap:.45rem}
+.ey-pop li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;break-inside:avoid;min-height:40px;padding:.5rem .75rem;border-radius:10px;font-size:.9rem;line-height:1.3;cursor:pointer}
+.ey-pop li svg{flex:none;opacity:0;color:var(--accent)}
+.ey-pop li[data-active=true]{background:var(--accent-soft)}
+.ey-pop li[aria-selected=true]{color:var(--accent);font-weight:650;box-shadow:inset 3px 0 0 var(--accent)}
+.ey-pop li[aria-selected=true] svg{opacity:1}
+.ey-pop-empty{margin:0;padding:.4rem 1.2rem 1.1rem;font-size:.88rem;color:var(--muted-foreground)}
+@media (max-width:560px){
+  .ey-pop-shade{display:block;position:fixed;inset:0;z-index:59;background:rgb(5 20 15 / 45%)}
+  .ey-pop{inset:auto 0 0 0!important;width:auto!important;max-height:72dvh!important;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .ey-pop-columns{column-count:1}
+  .ey-pop li{min-height:48px}
+}
+
+/* Motion. Everything below is skipped when the visitor asks for reduced motion. */
+::view-transition{pointer-events:none}
+::view-transition-group(site-header){animation:none;z-index:10}
+::view-transition-old(site-header){display:none}
+::view-transition-new(site-header){animation:none}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-out){animation:page-leave 130ms ease-in both}
+  ::view-transition-new(.page-in){animation:page-enter 360ms cubic-bezier(.2,.75,.25,1) 90ms both}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:260ms}
+  @keyframes page-leave{to{opacity:0;translate:0 -8px}}
+  @keyframes page-enter{from{opacity:0;translate:0 18px}}
+  @keyframes rise{from{opacity:0;translate:0 12px}}
+  @keyframes fade-in{from{opacity:0}}
+  @keyframes pop-in{from{opacity:0;translate:0 -6px;scale:.97}}
+  @keyframes sheet-in{from{translate:0 100%}}
+
+  /* Content that arrives after loading, or after a click, eases in. */
+  .work-page :is(.panel,.review-observation,.score-wrap,.table-scroll,.repro-pair,.pipeline>li,[role=alert]){animation:rise 420ms cubic-bezier(.2,.75,.25,1) backwards}
+  .work-page .pipeline>li:nth-child(2){animation-delay:70ms}
+  .work-page .pipeline>li:nth-child(3){animation-delay:140ms}
+  .work-page .pipeline>li:nth-child(4){animation-delay:210ms}
+  .work-page img{animation:fade-in 320ms ease-out backwards}
+
+  .ey-pop{animation:pop-in 180ms cubic-bezier(.2,.75,.25,1) backwards;transform-origin:top}
+  .ey-pop li{animation:fade-in 200ms ease-out backwards;animation-delay:calc(var(--order) * 18ms)}
+  .ey-pop li{transition:background-color 120ms ease,color 120ms ease}
+  .ey-select-chevron{transition:rotate 220ms cubic-bezier(.2,.75,.25,1)}
+  .ey-select[aria-expanded=true] .ey-select-chevron{rotate:180deg}
+  .ey-pop-shade{animation:fade-in 200ms ease-out}
+  @media (max-width:560px){.ey-pop{animation:sheet-in 280ms cubic-bezier(.2,.75,.25,1) backwards}}
+
+  /* Every press answers back. */
+  .workspace :is(button,summary,.primary-action,.secondary-action,.choice,.theme-switch,.workspace-header nav a){transition:background-color 170ms ease,color 170ms ease,border-color 170ms ease,box-shadow 190ms ease,filter 150ms ease,translate 190ms cubic-bezier(.2,.75,.25,1),scale 140ms ease}
+  .workspace :is(button,.primary-action,.secondary-action,.choice,.workspace-header nav a):active:not(:disabled){scale:.97}
+  .workspace :is(.primary-action,.secondary-action):hover{translate:0 -1px}
+  .workspace details>summary{cursor:pointer}
+  details[open]>:not(summary){animation:rise 260ms cubic-bezier(.2,.75,.25,1) backwards}
+  dialog[open]:not(.workspace-tour-dialog){animation:pop-in 220ms cubic-bezier(.2,.75,.25,1) backwards}
+}

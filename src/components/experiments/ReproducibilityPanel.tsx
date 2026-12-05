@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { api } from "@/lib/backend";
 import { useBackend } from "@/lib/useBackend";
+import { Select } from "@/components/ui/Select";
 
 interface Difference {
   field: string;
@@ -74,9 +75,9 @@ function SideBySide({ experimentId, record }: { experimentId: string; record: Re
     <div className="page-heading">
       <h3 className="font-semibold">See it for yourself: saved image beside the regenerated one</h3>
       <label className="form-field text-xs">Task
-        <select value={row.taskId ?? ""} onChange={event => setChosen(event.target.value)}>
+        <Select aria-label="Task" value={row.taskId ?? ""} onChange={event => setChosen(event.target.value)}>
           {rows.map(item => <option key={item.taskId} value={item.taskId!}>Set {(item.setIndex ?? 0) + 1} · {variantNames[item.variant ?? ""] ?? item.variant}</option>)}
-        </select>
+        </Select>
       </label>
     </div>
     <div className="repro-pair">

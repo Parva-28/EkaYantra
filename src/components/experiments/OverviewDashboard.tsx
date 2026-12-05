@@ -25,6 +25,7 @@ import {
   VisualTask,
 } from "@/types/ekayantra";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Select } from "@/components/ui/Select";
 function getFamilyLabel(familyId: ExperimentRecord["family"]): string {
   return (
     IMAGE_FAMILIES.find((item) => item.id === familyId)?.label ?? familyId
@@ -171,7 +172,7 @@ export function OverviewDashboard() {
 
         <section id="experiments" tabIndex={-1} aria-label="Experiment gallery" className="experiment-gallery">
           <header className="gallery-heading"><h2>Recent experiments</h2>
-            <label className="form-field"><span className="sr-only">Filter experiments by family</span><select value={selectedFamily} onChange={e=>{setSelectedFamily(e.target.value as typeof selectedFamily);setLimit(8);}}><option value="all">All families</option>{IMAGE_FAMILIES.map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</select></label>
+            <label className="form-field"><span className="sr-only">Filter experiments by family</span><Select aria-label="Filter experiments by family" value={selectedFamily} onChange={e=>{setSelectedFamily(e.target.value as typeof selectedFamily);setLimit(8);}}><option value="all">All families</option>{IMAGE_FAMILIES.map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</Select></label>
           </header>
           {filteredExperiments.length === 0 ? (
             <div className="px-6 py-12 text-center space-y-3">

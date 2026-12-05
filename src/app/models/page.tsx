@@ -6,6 +6,7 @@ import { modelLabel } from "@/lib/modelLabels";
 import { PRIMARY_BENCHMARK_ID } from "@/lib/primaryBenchmark";
 import { useBackend } from "@/lib/useBackend";
 import { ExperimentRecord } from "@/types/ekayantra";
+import { Select } from "@/components/ui/Select";
 type Provider = {provider:string;model:string;status:string;check?:{message:string;checked_at:string}};
 // A missing key is the normal state of a fresh install, so it is not worded as a fault.
 const statusLabel=(status:string)=>status==="Missing configuration"?"Not connected":status;
@@ -38,7 +39,7 @@ export default function ModelsPage(){
 
     <section className="panel space-y-3">
       <h2 className="font-semibold">{keyless?"Browse saved task sets":"Run evaluation"}</h2>
-      {eligible.length ? <><label className="form-field">Saved task set<select value={id} onChange={e=>setSelected(e.target.value)}>{eligible.map(e=><option key={e.id} value={e.id}>{experimentName(e.name)} · {e.taskCount} tasks</option>)}</select></label>
+      {eligible.length ? <><label className="form-field">Saved task set<Select aria-label="Saved task set" value={id} onChange={e=>setSelected(e.target.value)}>{eligible.map(e=><option key={e.id} value={e.id}>{experimentName(e.name)} · {e.taskCount} tasks</option>)}</Select></label>
       <Link className="primary-action inline-block" href={"/experiments/"+id}>{keyless?"Open task set and saved runs":"Open evaluation and saved runs"}</Link></> : <Link className="underline" href="/experiments/new">Create a verified task set to run an evaluation</Link>}
     </section>
   </div>;

@@ -19,6 +19,7 @@ import { ImageImport } from "@/components/experiments/ImageImport";
 import { TaskImage, VerificationEvidence } from "@/components/tasks/TaskImage";
 import { useBackend } from "@/lib/useBackend";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Select } from "@/components/ui/Select";
 
 function getVerificationBadge(status: VerificationStatus): {
   label: string;
@@ -202,13 +203,12 @@ export function TaskLibraryView() {
           >
             Image family
           </label>
-          <select
+          <Select
             id="filter-family"
             value={familyFilter}
             onChange={(e) =>
               setFamilyFilter(e.target.value as "all" | ImageFamilyId)
             }
-            className="w-full rounded-md border border-[#D9D5CD] bg-[#FFFEFB] px-3 py-1.5 text-sm text-[#252A30]"
           >
             <option value="all">All families</option>
             {IMAGE_FAMILIES.map((item) => (
@@ -216,7 +216,7 @@ export function TaskLibraryView() {
                 {item.label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="space-y-1">
@@ -226,13 +226,12 @@ export function TaskLibraryView() {
           >
             Question type
           </label>
-          <select
+          <Select
             id="filter-type"
             value={typeFilter}
             onChange={(e) =>
               setTypeFilter(e.target.value as "all" | QuestionType)
             }
-            className="w-full rounded-md border border-[#D9D5CD] bg-[#FFFEFB] px-3 py-1.5 text-sm text-[#252A30]"
           >
             <option value="all">All question types</option>
             {(Object.keys(QUESTION_TYPE_META) as QuestionType[]).map((key) => (
@@ -240,7 +239,7 @@ export function TaskLibraryView() {
                 {QUESTION_TYPE_META[key].label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="space-y-1">
@@ -250,13 +249,12 @@ export function TaskLibraryView() {
           >
             Difficulty
           </label>
-          <select
+          <Select
             id="filter-difficulty"
             value={difficultyFilter}
             onChange={(e) =>
               setDifficultyFilter(e.target.value as "all" | DifficultyLevel)
             }
-            className="w-full rounded-md border border-[#D9D5CD] bg-[#FFFEFB] px-3 py-1.5 text-sm text-[#252A30]"
           >
             <option value="all">All difficulties</option>
             {(Object.keys(DIFFICULTY_META) as DifficultyLevel[]).map((key) => (
@@ -264,7 +262,7 @@ export function TaskLibraryView() {
                 {DIFFICULTY_META[key].label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="space-y-1">
@@ -274,20 +272,19 @@ export function TaskLibraryView() {
           >
             Verification status
           </label>
-          <select
+          <Select
             id="filter-status"
             value={statusFilter}
             onChange={(e) =>
               setStatusFilter(e.target.value as "all" | VerificationStatus)
             }
-            className="w-full rounded-md border border-[#D9D5CD] bg-[#FFFEFB] px-3 py-1.5 text-sm text-[#252A30]"
           >
             <option value="all">All statuses</option>
             <option value="verified">Generated · verified</option>
             <option value="needs-review">Needs review</option>
             <option value="human-verified">Human-verified</option>
             <option value="unverified">Unverified</option>
-          </select>
+          </Select>
         </div>
       </section>
 

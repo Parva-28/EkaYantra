@@ -5,6 +5,7 @@ import { useState } from "react";
 import { TaskImage, VerificationEvidence } from "@/components/tasks/TaskImage";
 import { modelLabel, savedRunLabel } from "@/lib/modelLabels";
 import { ComparisonVariant, EvaluationResult, EvaluationRun, VisualTask } from "@/types/ekayantra";
+import { Select } from "@/components/ui/Select";
 
 const variants: [ComparisonVariant, string][] = [
   ["original", "Original"],
@@ -129,7 +130,6 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
   const selectedRuns = [first, second].filter((run): run is EvaluationRun => Boolean(run));
   const group = groups.get(selectedSet) ?? [];
   const question = group[0]?.question;
-  const commonSelect = "w-full rounded-md border border-[#D9D5CD] bg-white px-3 py-2 text-sm";
   const yes = tasks.filter(task => task.referenceAnswer === "Yes").length;
   const failedTasks = tasks.filter(task => task.comparison?.failureType);
   const failedYes = failedTasks.filter(task => task.referenceAnswer === "Yes").length;
@@ -147,12 +147,12 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
           </div>
 <div className="bench-actions"><label htmlFor="comparison-set" className="form-field text-xs">
           Comparison set
-          <select id="comparison-set" className={commonSelect} value={selectedSet} onChange={(event) => {
+          <Select id="comparison-set" value={selectedSet} onChange={(event) => {
             setSelectedSet(Number(event.target.value));
             setProof(false);
           }}>
             {[...groups.keys()].sort((a, b) => a - b).map((index) => <option key={index} value={index}>Set {index + 1} of {groups.size}</option>)}
-          </select>
+          </Select>
         </label>          <button type="button" aria-expanded={proof} aria-controls="comparison-diagrams"
             className="rounded-md border border-[#C7DBEE] bg-[#E8F1FA] px-4 py-2 text-sm font-medium text-[#2A537A]"
             onClick={() => setProof(!proof)}>
@@ -201,7 +201,7 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
               <div key={label} className="min-w-0 space-y-2 rounded-lg border border-[#E4E1DB] bg-[#FFFEFB] p-4">
                 <label className="block text-xs font-medium">
                   {label}
-                  <select className={commonSelect} value={run?.id ?? "none"}
+                  <Select aria-label={label} value={run?.id ?? "none"}
                     onChange={(event) => (index === 0 ? setFirstId : setSecondId)(event.target.value)}>
                     {index === 1 && <option value="none">None selected</option>}
                     {options.map((option) => (
@@ -209,7 +209,7 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
                         {savedRunLabel(option.model, runs.length - runs.indexOf(option))}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </label>
 
               </div>
