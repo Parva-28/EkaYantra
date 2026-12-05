@@ -359,6 +359,19 @@ def make_judge_package(store, report, *, include_submission=True):
             proofs[path] = sha256(png).hexdigest()
         archive.writestr("proof-hashes.json", json.dumps(proofs, indent=2))
         archive.writestr("results.json", json.dumps(report, ensure_ascii=False, indent=2))
+        from . import judge_evidence, reproducibility
+        experiment, tasks = report["experiment"], report["tasks"]
+        records = judge_evidence.verification_records(tasks)
+        archive.writestr("verification.json", json.dumps(records, ensure_ascii=False, indent=2))
+        archive.writestr("manifest.json", json.dumps(judge_evidence.manifest(
+            experiment, tasks, proofs, clean_path, proof_path, reproducibility.manifest_match(experiment, tasks)), ensure_ascii=False, indent=2))
+        repro = reproducibility.latest(store, experiment["id"])
+        if repro:
+            archive.writestr("reproducibility.json", json.dumps(repro, ensure_ascii=False, indent=2))
+        featured = judge_evidence.featured_task(tasks, report["evaluations"])
+        archive.writestr("task.html", judge_evidence.walkthrough_html(
+            experiment, featured, report["evaluations"], next(r for r in records if r["taskId"] == featured["id"]),
+            repro, clean_path(featured), proof_path(featured)))
         matched = hosted_pair_metrics(report["tasks"], report["evaluations"])
         if matched:
             archive.writestr("matched-hosted.json", json.dumps(matched, indent=2))
@@ -377,28 +390,52 @@ def make_judge_package(store, report, *, include_submission=True):
                 if run["kind"]=="route" and item.get("result"):
                     archive.writestr(f"investigations/{run['id']}/{index}-route.png",route_image(store,item))
         archive.writestr("investigations.json", json.dumps(saved_investigations,ensure_ascii=False,indent=2))
-        review = review_html(report, totals).replace("</body>", '<p><a href="challenge.html">Try the judge?s challenge</a></p></body>')
+        review = review_html(report, totals).replace("</body>", '<p><a href="challenge.html">Try the judge’s challenge</a></p></body>')
         if 'href="challenge.html"' not in review:
-            review = review.replace("</html>", '<p><a href="challenge.html">Try the judge?s challenge</a></p></html>')
-        review=review.replace("<h1>Controlled Network Benchmark</h1>", '<h1>Controlled Network Benchmark</h1><p><a href="challenge.html">Try the judge?s challenge</a></p>')
+            review = review.replace("</html>", '<p><a href="challenge.html">Try the judge’s challenge</a></p></html>')
+        review=review.replace("<h1>Controlled Network Benchmark</h1>", '<h1>Controlled Network Benchmark</h1><p><a href="challenge.html">Try the judge’s challenge</a></p>')
+        repro_line = ""
+        if repro:
+            c = repro.get("counts", {})
+            repro_line = (f' · Reproducibility <strong>{escape(repro["status"])}</strong>: clean images {c.get("imagesMatched", 0)} of {c.get("expectedTasks", 0)}, '
+                          f'task records {c.get("tasksMatched", 0)} of {c.get("expectedTasks", 0)} (<a href="reproducibility.json">report</a>)')
+        review=review.replace("<h1>Controlled Network Benchmark</h1>", '<h1>Controlled Network Benchmark</h1>'
+            f'<p><a href="task.html"><strong>Follow one task end to end</strong></a> · <a href="manifest.json">Frozen manifest</a> · '
+            f'<a href="verification.json">Solver evidence</a>{repro_line}</p>', 1)
         if include_submission and (submission / "PROBLEM-AND-SOLUTION.md").is_file():
-            review=review.replace("<h1>Controlled Network Benchmark</h1>", '<h1>Controlled Network Benchmark</h1><p><a href="PROBLEM-AND-SOLUTION.md">Problem and solution</a> ? <a href="REQUIREMENTS-AUDIT.md">Requirements audit</a></p>')
+            review=review.replace("<h1>Controlled Network Benchmark</h1>", '<h1>Controlled Network Benchmark</h1><p><a href="PROBLEM-AND-SOLUTION.md">Problem and solution</a> · <a href="REQUIREMENTS-AUDIT.md">Requirements audit</a></p>')
         route_review = route_review_html(saved_investigations)
         if route_review:
             review = review.replace("<h1>Controlled Network Benchmark</h1>", "<h1>Controlled Network Benchmark</h1>"+route_review,1)
         archive.writestr("review.html", review)
-        archive.writestr("README.md", """# Review this benchmark
+        archive.writestr("README.md", f"""# Review this benchmark
 
 Extract the ZIP. Open review.html in a browser and use Reveal proof beneath a
-diagram to inspect the answer and route. findings.md summarizes the saved
-scores. results.json contains the answer key, verification and raw responses.
+diagram to inspect the answer and route. task.html follows one task from the
+clean input through the verified answer, both solvers and every saved reply.
 
-From the EkaYantra project folder run the verifier against the original ZIP:
+| File | What it holds |
+|---|---|
+| review.html, task.html, challenge.html | Offline pages, relative links only |
+| images/, proofs/ | Clean model inputs and reviewer proofs, named by task ID |
+| manifest.json | Seed, configuration, generator version, task identities, clean and proof SHA-256 |
+| verification.json | Primary solver route and independent search result for every task |
+| reproducibility.json | Latest regeneration check: counts, timestamp, per-task results and full hashes |
+| results.json | Answer key, graphs, saved model runs, raw replies and grades |
+| tasks.jsonl | Clean inputs only (image and question), for running an external evaluation |
+| findings.md | Saved scores and what the sample supports |
+
+From the EkaYantra project folder run the verifier against this ZIP or its extracted folder:
 
     python -m backend.judge_package PATH_TO_JUDGE_PACKAGE.zip
 
-The verifier runs locally using the project's Python dependencies.
-It makes no provider requests.
+A successful run starts with:
+
+    Verified {len(tasks)} clean images and {len(tasks)} proof images.
+    Manifest, solver evidence and reproducibility report agree with results.json.
+
+It then recomputes every saved grade per model. It exits with an error if an image,
+hash, solver answer, grade or stored total differs. It makes no provider requests.
 """)
     return buffer.getvalue()
 
@@ -468,6 +505,8 @@ def verify_package(filename):
                     if status!=result["status"]:
                         raise ValueError("Investigation score mismatch.")
         totals = recompute(report)
+        from .judge_evidence import verify_extras
+        verify_extras(names, read, report, clean_path, proof_path)
         if "matched-hosted.json" in names and json.loads(read("matched-hosted.json")) != hosted_pair_metrics(tasks, report["evaluations"]):
             raise ValueError("Matched hosted coverage or score mismatch.")
         return len(tasks), totals
@@ -482,6 +521,7 @@ def main():
     except (BadZipFile, OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(1, f"Verification failed: {error}\n")
     print(f"Verified {number} clean images and {number} proof images.")
+    print("Manifest, solver evidence and reproducibility report agree with results.json.")
     for run in totals:
         print(f"{run['model']} ({run['provider']}): {count_line(run)}.")
         for line in failure_lines(run):

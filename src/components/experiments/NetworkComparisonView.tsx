@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { TaskImage, VerificationEvidence } from "@/components/tasks/TaskImage";
 import { modelLabel, savedRunLabel } from "@/lib/modelLabels";
@@ -16,6 +17,12 @@ const controlledVariants: [ComparisonVariant, string][] = [
   ["essential-failure", "Essential link failure"],
   ["backup-failure", "Backup route survives"],
 ];
+const variantPurpose: Partial<Record<ComparisonVariant, string>> = {
+  original: "Can the model identify a working route in the starting diagram?",
+  rearranged: "Same links, new positions: does the model follow the links rather than the layout?",
+  "essential-failure": "Does the model notice that this failed connection cuts the only route?",
+  "backup-failure": "Another link visibly failed: can the model still find the surviving route?",
+};
 const pairLabels = [
   ["layout", "Layout pair pass rate"],
   ["criticalFailure", "Critical failure pair pass rate"],
@@ -123,6 +130,12 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
   const group = groups.get(selectedSet) ?? [];
   const question = group[0]?.question;
   const commonSelect = "w-full rounded-md border border-[#D9D5CD] bg-white px-3 py-2 text-sm";
+  const yes = tasks.filter(task => task.referenceAnswer === "Yes").length;
+  const failedTasks = tasks.filter(task => task.comparison?.failureType);
+  const failedYes = failedTasks.filter(task => task.referenceAnswer === "Yes").length;
+  const gradedIds = (run?: EvaluationRun) => new Set((run?.results ?? []).filter(r => r.status === "correct" || r.status === "incorrect").map(r => r.taskId));
+  const shared = first && second ? [...gradedIds(first)].filter(taskId => gradedIds(second).has(taskId)) : [];
+  const correctOn = (run: EvaluationRun, ids: string[]) => run.results.filter(r => ids.includes(r.taskId) && r.status === "correct").length;
 
   return (
     <section id="diagrams" className="space-y-5" aria-label={title}>
@@ -148,6 +161,9 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
 
       </div>
 
+      {inputFingerprint && <p className="review-observation text-sm">A failed link can trigger an outage report. A surviving backup route can mean
+        the service is still reachable. The two failed-link tasks in each set test whether the model can tell the difference from the diagram.
+        Try each one, then use Reveal proof.</p>}
       <div id="comparison-diagrams" className={`grid items-start gap-4 ${inputFingerprint ? "md:grid-cols-2" : "lg:grid-cols-3"}`}>
         {(inputFingerprint ? controlledVariants : variants).map(([variant, label]) => {
           const task = group.find((item) => item.comparison?.variant === variant);
@@ -155,7 +171,9 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
           return (
             <article key={task.id} className="min-w-0 space-y-3 rounded-lg border border-[#E4E1DB] bg-[#FFFEFB] p-3">
               <h3 className="font-semibold text-[#252A30]">{label}</h3>
+              {inputFingerprint && variantPurpose[variant] && <p className="variant-purpose">{variantPurpose[variant]}</p>}
               <TaskImage task={task} explanation={proof} />
+              {task.experimentId && <Link className="enlarge" href={`/experiments/${task.experimentId}/tasks/${task.id}`}>Inspect full evidence →</Link>}
               {proof && (
                 <div className="space-y-2 rounded-md bg-[#E8F1FA]/60 p-3 text-sm">
                   <p><strong>Verified answer:</strong> {task.referenceAnswer}</p>
@@ -211,7 +229,12 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
                   else {const x=m.pairs[(["layout","criticalFailure","backupRoute"] as const)[i-5]];value=x.passed+" / "+x.scored+" / "+x.eligible;}
                 }
                 return <td key={r.id}>{value}</td>;
-              })}</tr>)}</tbody></table></div>
+              })}</tr>)}
+              {second && <tr><th scope="row">Graded by both models<small>Same frozen image and question</small></th>{selectedRuns.map(r =>
+                <td key={r.id}>{shared.length ? `${correctOn(r, shared)}/${shared.length} correct on the ${shared.length} shared tasks` : "No shared graded tasks"}</td>)}</tr>}
+            </tbody></table></div>
+          {inputFingerprint && <p className="sm:col-span-2 text-sm">Baseline calculated from this benchmark: always answering Yes scores {yes}/{tasks.length} overall
+            and {failedYes}/{failedTasks.length} on the failed-link diagrams.</p>}
         </section>
       )}
 

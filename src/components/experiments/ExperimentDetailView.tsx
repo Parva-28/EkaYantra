@@ -21,6 +21,7 @@ import { useBackend } from "@/lib/useBackend";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { DescribedSceneDetails } from "./DescribedSceneDetails";
 import { EvaluationPanel } from "./EvaluationPanel";
+import { ReproducibilityPanel } from "./ReproducibilityPanel";
 
 const emptySubscribe = () => () => {};
 
@@ -233,8 +234,11 @@ function ExperimentDetailContent({
             </dd>
           </div>
         </dl>)}
-        {isComparison && <nav className="section-nav" aria-label="Benchmark sections"><a href="#diagrams">Diagrams</a><a href="#scores">Evaluation results</a><a href="#run-evaluation">Run evaluation</a><Link href={`/experiments/${experiment.id}/investigate?view=challenge`}>Try the judge’s challenge</Link><Link href={`/experiments/${experiment.id}/investigate`}>Blind vs. Sighted</Link><Link href={`/experiments/${experiment.id}/investigate?view=route`}>Show Me the Route</Link></nav>}
+        {isComparison && <nav className="section-nav" aria-label="Benchmark sections">{experiment.inputFingerprint && <a href="#reproducibility">Reproducibility</a>}<a href="#diagrams">Diagrams</a><a href="#scores">Evaluation results</a><a href="#run-evaluation">Run evaluation</a><Link href={`/experiments/${experiment.id}/investigate?view=challenge`}>Try the judge’s challenge</Link><Link href={`/experiments/${experiment.id}/investigate`}>Blind vs. Sighted</Link><Link href={`/experiments/${experiment.id}/investigate?view=route`}>Show Me the Route</Link></nav>}
       </section>
+
+      {experiment.mode === "controlled-network-benchmark" && <ReproducibilityPanel experimentId={experiment.id} seed={experiment.seed}
+        sets={experiment.comparisonSetCount} taskCount={tasks.length} generatorVersion={experiment.generatorVersion} />}
 
       {isDescribedScene ? (
         <DescribedSceneDetails

@@ -128,6 +128,7 @@ export interface EvaluationResult {
   latencyMs: number;
   matchedMisconceptions?: string[];
   usage?: { total_tokens?: number; cost?: number };
+  modelInputPrompt?: string;
 }
 
 export interface EvaluationRun {

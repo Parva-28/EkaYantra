@@ -548,6 +548,23 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
             raise HTTPException(404, "Experiment not found in backend storage.")
         return {"experiment": record, "tasks": store.tasks(experiment_id)}
 
+    @router.get("/experiments/{experiment_id}/reproducibility")
+    def reproducibility_latest(experiment_id: str):
+        from . import reproducibility
+        if not store.experiment(experiment_id):
+            raise HTTPException(404, "Experiment not found in backend storage.")
+        return {"latest": reproducibility.latest(store, experiment_id)}
+
+    @router.post("/experiments/{experiment_id}/reproducibility")
+    def reproducibility_check(experiment_id: str):
+        from . import reproducibility
+        try:
+            return {"latest": reproducibility.run_check(store, experiment_id)}
+        except KeyError:
+            raise HTTPException(404, "Experiment not found in backend storage.") from None
+        except reproducibility.CheckRunning as error:
+            raise HTTPException(409, str(error)) from None
+
     def experiment_report(experiment_id: str):
         record = store.experiment(experiment_id)
         if not record:
