@@ -28,6 +28,8 @@ No credentials are needed to review saved results. To run new evaluations, copy 
 
 ### Three-minute demo
 
+For the primary network benchmark, start with the [benchmark demo](submission/video/EkaYantra_Benchmark_Demo.mp4) (1:41, [shot list](submission/video/Benchmark-demo-shots.md)): it runs the reproducibility check, follows one task through both solvers, compares the two failed-link cases, shows the saved replies and opens the exported judge package offline.
+
 The [submission film](submission/video/EkaYantra_Submission.mp4) runs 4:09. Follow a monthly sales question from the clean chart to its calculation and saved Qwen reply, then inspect a river-gauge error, a hosted network comparison, Mistral Large 4 on the frozen benchmark and the cross-family results. The [full product walkthrough](submission/video/EkaYantra_Full_Walkthrough.mp4) runs 8:52 and covers all nine frontend routes, all 20 library families and the difficulty sweep. Both films include English narration and captions. The [timestamped shot list](submission/video/Shot-list.md) identifies the screen, action and outcome for each chapter. In the extracted release, open the `video` directory.
 
 1. Open **Workspace**. Ask the judge, “If this link fails, can Computer A still reach Server B?” Let them trace the clean diagram.

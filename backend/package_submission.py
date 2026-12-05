@@ -96,7 +96,9 @@ def main():
         package.write(movie, "EkaYantra-walkthrough.mp4")
         for filename in ("EkaYantra_Submission.mp4", "EkaYantra_Submission.srt", "EkaYantra_Voiceover.txt",
                          "EkaYantra_Full_Walkthrough.mp4", "EkaYantra_Full_Walkthrough.srt",
-                         "EkaYantra_Full_Walkthrough_Voiceover.txt", "Shot-list.md"):
+                         "EkaYantra_Full_Walkthrough_Voiceover.txt", "Shot-list.md",
+                         "EkaYantra_Benchmark_Demo.mp4", "EkaYantra_Benchmark_Demo.srt",
+                         "EkaYantra_Benchmark_Demo_Voiceover.txt", "Benchmark-demo-shots.md"):
             name = f"video/{filename}"
             asset = submission / name
             if not asset.is_file():
@@ -113,7 +115,8 @@ def main():
             "EkaYantra submission\n\nShort on time? Open READ-IN-2-MINUTES.html first: headline results and three things to try.\n"
             "Open review.html to inspect the controlled network study offline.\n"
             "For a single example, open evidence/hosted-controlled/case.html. Show the saved replies, then reveal proof.\n"
-            "Start with video/EkaYantra_Submission.mp4. For all pages, open video/EkaYantra_Full_Walkthrough.mp4.\n"
+            "Start with video/EkaYantra_Benchmark_Demo.mp4 (the network benchmark, 1:41). The longer film is video/EkaYantra_Submission.mp4; for all pages open video/EkaYantra_Full_Walkthrough.mp4.\n"
+            "task.html follows one benchmark task from the clean image to the verified answer and every saved reply.\n"
             "Matching captions, voiceover scripts and Shot-list.md are in the video directory.\n"
             "Watch EkaYantra-walkthrough.mp4 for the same example and measured results.\n"
             "For an independent human review, send ONLY independent-review.html to a new reader.\n"
