@@ -1321,7 +1321,7 @@
       "detail": "difficulty-sweep-v1"
     }
   ],
-  "frontierStatus": "Needs confirmation. Saved hosted multimodal evaluations exist. Eligibility as frontier models has not been established.",
+  "frontierStatus": "Needs confirmation. The organizers publish no list of accepted models. Mistral Large 4 (about 1T parameters) scored 16/16 on the frozen benchmark and its holdout, and several other hosted and local models are saved. Closed frontier models were not run because their APIs need paid access.",
   "weights": {
     "Working Implementation": 25,
     "Accuracy & Validation": 25,
