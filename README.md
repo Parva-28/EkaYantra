@@ -2,7 +2,7 @@
 
 EkaYantra is a visual reasoning task factory and evaluation workspace built for the **Innodata AI Hackathon — Track 2 (Visual Task Factory)**.
 
-The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs all 20 image families and 36 question types through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. [Results at a glance](#results-at-a-glance) summarises both.
+The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs 20 of the 25 image families (36 question types) through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. [Results at a glance](#results-at-a-glance) summarises both.
 
 ## Quickstart
 
@@ -60,7 +60,7 @@ Everything below is saved in the repository and reproducible offline. Open **Met
 | Qwen3-VL (2B, local) | 13/16 | 12/16 | 5/8 |
 | SmolVLM (0.5B, local) | 12/16 | 12/16 | 4/8 |
 
-**Every image family** (20 families, 36 question types, 4 frozen medium-difficulty tasks each, 144 tasks). Always giving the most common answer in each cell would score 70/144 (49%).
+**Cross-family study** (20 of the 25 families, 36 question types, 4 frozen medium-difficulty tasks each, 144 tasks). Always giving the most common answer in each cell would score 70/144 (49%).
 
 | Model | Correct / graded | Correct / all 144 attempted | Unscorable |
 |---|---:|---:|---:|
@@ -163,7 +163,7 @@ Snapshot from the running backend’s `/api/models` and `/api/evaluation/options
 | Local llama.cpp | `local/Qwen3VL-2B-Instruct-Q4_K_M` and `local/SmolVLM-500M-Instruct-Q8_0` | Both weight files and vision projectors are installed in `.runtime/local-vision/`. Both servers reported offline during this review. The picker can display them disabled. Saved runs remain readable. |
 | Historical pilot / mock providers | GPT-4o mini and Gemini 2.5 Flash-Lite on ten shared pilot tasks. Labeled mock providers exercise deterministic test behavior. | The pilot is separate real evidence with older provenance. Mock replies test the application and do not count as live accuracy. |
 
-On this PC the model directory is `C:\Users\Parva\OneDrive\Desktop\EkaYantra\ekayantra\.runtime\local-vision`. The launcher uses `bin/llama-server.exe` and a matching `mmproj-*.gguf` for each model. Start Qwen with `.\start-local-vision.ps1 -Model Qwen -Port 8340` and SmolVLM in a second terminal with `.\start-local-vision.ps1 -Model SmolVLM -Port 8341`. Check the backend local-vision settings below and refresh the picker. The submission excludes runtime binaries, model weights and credentials. Reviewing past runs needs none of them.
+On the original PC the model directory is `ekayantra\.runtime\local-vision`. The launcher uses `bin/llama-server.exe` and a matching `mmproj-*.gguf` for each model. Start Qwen with `.\start-local-vision.ps1 -Model Qwen -Port 8340` and SmolVLM in a second terminal with `.\start-local-vision.ps1 -Model SmolVLM -Port 8341`. Check the backend local-vision settings below and refresh the picker. The submission excludes runtime binaries, model weights and credentials. Reviewing past runs needs none of them.
 
 ### Saved studies and run ledger
 
@@ -773,7 +773,7 @@ ekayantra/
 │   ├── main.py               # FastAPI app factory; seeds an empty data folder
 │   ├── routes.py             # All /api endpoints (see Backend HTTP inventory)
 │   ├── service.py            # Atomic batch generation, idempotency, and rollback
-│   ├── generation.py         # Dispatcher for all 20 families and 36 question types
+│   ├── generation.py         # Dispatcher for all 25 families and 41 question types
 │   ├── verification.py       # Dual independent answer verifier dispatcher
 │   ├── rendering.py          # Layout constraint & PNG renderer dispatcher
 │   ├── storage.py            # SQLite persistence (experiments, tasks, runs, rejections)

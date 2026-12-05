@@ -17,6 +17,28 @@ const transition=(hidden?:Attempt["result"],visible?:Attempt["result"])=>{
  if(hidden.status==="correct"&&visible.status==="incorrect")return "Correct with image hidden, wrong with image visible";
  return `Hidden ${hidden.status} · visible ${visible.status}`;
 };
+// Grow the same-origin challenge frame with its content so the page has one scrollbar.
+// An effect is used because the frame can finish loading before React attaches handlers.
+function ChallengeFrame({ src }: { src: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const frame = ref.current;
+    if (!frame) return;
+    let observer: ResizeObserver | undefined;
+    const fit = () => {
+      const body = frame.contentDocument?.body;
+      if (!body?.childElementCount) return;
+      observer?.disconnect();
+      observer = new ResizeObserver(() => { frame.style.height = `${body.scrollHeight + 2}px`; });
+      observer.observe(body);
+    };
+    frame.addEventListener("load", fit);
+    fit();
+    return () => { frame.removeEventListener("load", fit); observer?.disconnect(); };
+  }, [src]);
+  return <iframe ref={ref} title="Judge’s Challenge" className="challenge-frame" src={src} />;
+}
+
 export function Investigations(){
  const {id}=useParams<{id:string}>();
  const search=useSearchParams();
@@ -50,7 +72,7 @@ export function Investigations(){
  }catch(e){setError(e instanceof Error?e.message:"Request failed")}finally{lock.current=false;setBusy(false)}}
  return <div className="space-y-6"><Link href={`/experiments/${id}`} className="enlarge">← Back to benchmark</Link><h1>Investigate the evidence</h1>
  <div className="source-studio">{[["blind","Blind vs. Sighted"],["challenge","Judge’s Challenge"],["route","Show Me the Route"]].map(([value,label])=><button type="button" className="source-card" aria-pressed={kind===value} key={value} onClick={()=>{setKind(value as typeof kind);setPlan(undefined);setError("");setProof(false)}}>{label}</button>)}</div>
- {kind==="challenge"?<iframe title="Judge’s Challenge" className="challenge-frame" src={`/api/experiments/${id}/challenge`}/>:<>
+ {kind==="challenge"?<ChallengeFrame src={`/api/experiments/${id}/challenge`}/>:<>
  <section className="panel space-y-4"><h2>{kind==="blind"?"Test with the image hidden":"Check the model’s route"}</h2>
  <p>{kind==="blind"?"This comparison requires four frozen sets with eight failure diagrams, four Yes and four No. Always answering Yes scores 4/8 on that balanced set.":"Ask for a verdict and an ordered route. Each hop is checked against the saved graph."}</p>
  {chosen?<label className="form-field">Model<select value={chosen} disabled={busy||active} onChange={e=>{setModel(e.target.value);setPlan(undefined)}}>{models.map(m=><option key={m}>{m}</option>)}</select></label>

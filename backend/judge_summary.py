@@ -109,7 +109,7 @@ def build(evidence, cross, sweep):
     names, rows = common(cross)
     if names:
         ranked = sorted(((m, pool([r["models"][m] for r in rows])) for m in names), key=lambda x: -pct(**x[1]))
-        tiles.append(tile(f"{len(cross['rows'])} question types", f"{len({r['family'] for r in cross['rows']})} image families",
+        tiles.append(tile(f"{len(cross['rows'])} question types", f"{len({r['family'] for r in cross['rows']})} image families studied",
                           "Reference answers computed before any model is asked"))
         best, worst = ranked[0], ranked[-1]
         if len(ranked) > 1:
@@ -176,7 +176,7 @@ def render(evidence, cross, sweep):
     parts.append("""<section><h2>Three things to try</h2><ol>
 <li><b>Answer a question yourself.</b> Open <a href='challenge.html'>challenge.html</a>, pick the network where a failed link cuts off Server B, then reveal the proof.</li>
 <li><b>Check one reply against its proof.</b> Open <a href='review.html'>review.html</a>, show the saved model replies, then reveal the proof.</li>
-<li><b>Browse every family.</b> Open <a href='cross-family/review.html'>cross-family/review.html</a> for all 20 image families, or <a href='difficulty-sweep/review.html'>difficulty-sweep/review.html</a> for easy, medium and hard.</li>
+<li><b>Browse every family.</b> Open <a href='cross-family/review.html'>cross-family/review.html</a> for the 20 image families in that study, or <a href='difficulty-sweep/review.html'>difficulty-sweep/review.html</a> for easy, medium and hard.</li>
 </ol></section>
 <section><h2>Why the answers are trustworthy</h2><ul>
 <li>Two independently implemented checks must agree before a task is saved (for networks, NetworkX and a separate BFS).</li>

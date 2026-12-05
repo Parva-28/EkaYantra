@@ -1,4 +1,4 @@
-"""Unified generator dispatcher across all 20 visual task families."""
+"""Unified generator dispatcher across all 25 visual task families."""
 from .families import applied_visuals, river_gauges, technical_sheets
 from .families.bar_pie import (
     BAR_PIE_ASSUMPTIONS,

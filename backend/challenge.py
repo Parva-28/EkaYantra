@@ -3,6 +3,7 @@ from base64 import b64encode
 import json
 from .comparison import CONTROLLED_MODE, input_fingerprint
 from .evaluation import read_question_png
+from .judge_summary import short
 
 
 def challenge_html(store, report):
@@ -40,7 +41,7 @@ def challenge_html(store, report):
             rows=[next((r for r in run["results"] if r["taskId"]==choice["id"]),None) for choice in choices]
             if not any(rows):
                 continue
-            models.append(dict(model=run["model"],origin="Real · local" if run["model"].startswith("local/") else "Real · hosted",
+            models.append(dict(model=short(run["model"].removesuffix(":free")),savedOn=run.get("createdAt","")[:10],origin="Real · local" if run["model"].startswith("local/") else "Real · hosted",
                 replies=[dict(raw=r.get("rawResponse") or r.get("error") or "No reply saved.",status=r["status"]) if r else dict(raw="No reply saved.",status="missing") for r in rows],
                 passed=all(r and r["status"]=="correct" for r in rows)))
         pairs.append(dict(choices=choices,models=models,destination=labels[graph["target"]]))
@@ -65,13 +66,17 @@ button:focus-visible{outline:3px solid #315b85;outline-offset:3px}button[aria-pr
 const pairs=JSON.parse(document.getElementById('pairs').textContent);let round=0,choice=null;
 const el=id=>document.getElementById(id);
 function text(tag,value){const node=document.createElement(tag);node.textContent=value;return node}
-function image(src,label){const box=document.createElement('div'),img=document.createElement('img'),button=text('button','Enlarge');img.src=src;img.alt=label;button.onclick=()=>{el('large').src=src;el('zoom').showModal()};box.append(img,button);return box}
+function enlarge(src){el('large').src=src;const zoom=el('zoom'),frame=window.frameElement;
+// Inside the website the frame is as tall as its content, so keep the dialog in the part of it that is on screen.
+if(frame){const top=Math.max(0,-frame.getBoundingClientRect().top)+16;zoom.style.margin='0 auto';zoom.style.top=top+'px';zoom.style.maxHeight=(window.parent.innerHeight-32)+'px'}
+zoom.showModal()}
+function image(src,label){const box=document.createElement('div'),img=document.createElement('img'),button=text('button','Enlarge');img.src=src;img.alt=label;button.onclick=()=>enlarge(src);box.append(img,button);return box}
 function draw(){if(!pairs.length){el('question').textContent='No eligible frozen pairs saved.';return}
 const pair=pairs[round];choice=null;el('question').textContent='Which network can still reach '+pair.destination+'?';el('choices').replaceChildren();el('proof').hidden=true;el('proof').replaceChildren();el('outcome').textContent='';el('reveal').disabled=true;
 pair.choices.forEach((c,i)=>{const name='Network '+String.fromCharCode(65+i),card=document.createElement('article'),pick=text('button','Choose '+name);card.append(text('h2',name),image(c.image,name+' clean diagram'),pick);pick.setAttribute('aria-pressed','false');pick.onclick=()=>{choice=i;el('choices').querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));pick.setAttribute('aria-pressed','true');el('reveal').disabled=false};el('choices').append(card)})}
 el('reveal').onclick=()=>{const pair=pairs[round],correct=pair.choices.findIndex(c=>c.answer==='Yes');el('outcome').textContent='You chose Network '+String.fromCharCode(65+choice)+'. Correct choice: Network '+String.fromCharCode(65+correct)+'.';el('proof').hidden=false;el('proof').replaceChildren();
-const grid=document.createElement('div');grid.className='grid';pair.choices.forEach((c,i)=>{const card=document.createElement('article');card.append(text('h2','Network '+String.fromCharCode(65+i)+' · '+c.answer),image(c.proof,'Network '+String.fromCharCode(65+i)+' proof'),text('p',c.explanation));grid.append(card)});el('proof').append(grid,text('h2','Saved model replies'),text('p','You chose between two diagrams. Models answered a separate Yes/No question for each diagram.'));
+const grid=document.createElement('div');grid.className='grid';pair.choices.forEach((c,i)=>{const card=document.createElement('article');card.append(text('h2','Network '+String.fromCharCode(65+i)+' · '+c.answer),image(c.proof,'Network '+String.fromCharCode(65+i)+' proof'),text('p',c.explanation));grid.append(card)});el('proof').append(grid,text('h2','Saved model replies'),text('p','You chose between two diagrams. Models answered a separate Yes/No question for each diagram. A model listed more than once has more than one saved run, each with its own provider settings.'));
 if(!pair.models.length)el('proof').append(text('p','No saved model replies for this pair.'));
-pair.models.forEach(m=>{const box=document.createElement('div');box.className='reply';box.append(text('strong',m.model),text('small',m.origin),text('p',m.passed?'Correct on both diagrams':'Both diagrams were not answered correctly'));m.replies.forEach((r,i)=>box.append(text('p','Network '+String.fromCharCode(65+i)+' · '+r.status),text('pre',r.raw)));el('proof').append(box)})};
+pair.models.forEach(m=>{const box=document.createElement('div');box.className='reply';box.append(text('strong',m.model),text('small',m.origin+(m.savedOn?' · saved run of '+m.savedOn:'')),text('p',m.passed?'Correct on both diagrams':'Not correct on both diagrams'));m.replies.forEach((r,i)=>box.append(text('p','Network '+String.fromCharCode(65+i)+' · '+r.status),text('pre',r.raw)));el('proof').append(box)})};
 el('next').onclick=()=>{round=(round+1)%pairs.length;draw()};draw();
 </script></html>"""

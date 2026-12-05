@@ -93,6 +93,9 @@ def test_route_acceptance_cases():
     assert route_grade(task,"Yes A -> C -> A -> B -> D")["routeStatus"]=="valid"
 
 
+from backend.challenge import challenge_html
+
+
 def test_challenge_self_contained_and_no_leaking_titles(tmp_path):
     client,store,eid,provider=setup(tmp_path)
     html=client.get(f"/api/experiments/{eid}/challenge").text
@@ -100,3 +103,15 @@ def test_challenge_self_contained_and_no_leaking_titles(tmp_path):
     assert "Network A" in html
     assert "fetch(" not in html
     assert "essential-failure" not in html
+
+
+def test_challenge_names_models_for_readers_and_dates_each_saved_run(tmp_path):
+    client,store,eid,provider=setup(tmp_path)
+    tasks=store.tasks(eid)
+    report=dict(experiment=store.experiment(eid),tasks=tasks,evaluations=[dict(
+        model="nvidia/nemotron-3.5-super-vl:free",provider="OpenRouter",createdAt="2026-12-04T10:00:00+00:00",
+        results=[dict(taskId=t["id"],status="correct",rawResponse=t["referenceAnswer"]) for t in tasks])])
+    html=challenge_html(store,report)
+    assert '"model": "Nemotron 3.5 Super VL (120B)"' in html
+    assert '"savedOn": "2026-12-04"' in html
+    assert "Both diagrams were not answered correctly" not in html

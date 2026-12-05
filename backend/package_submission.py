@@ -117,7 +117,7 @@ def main():
             "Watch EkaYantra-walkthrough.mp4 for the same example and measured results.\n"
             "For the shared-input hosted scores and the two excluded replies, open evidence/hosted-controlled/review.html.\n"
             "Open challenge.html for the interactive challenge.\n"
-            "Open cross-family/review.html for all 20 image families across five models; CROSS-FAMILY-FINDINGS.md has the scorecard.\n"
+            "Open cross-family/review.html for the 20 studied image families across five models; CROSS-FAMILY-FINDINGS.md has the scorecard.\n"
             "Open difficulty-sweep/review.html to see where accuracy falls as tasks get harder; DIFFICULTY-SWEEP-FINDINGS.md has the table.\n"
             "Read PROBLEM-AND-SOLUTION.md, then REQUIREMENTS-AUDIT.md for the supplied criteria.\n\n"
             "The source folder contains the current project. source/backend/seed holds every saved synthetic study and run;\n"

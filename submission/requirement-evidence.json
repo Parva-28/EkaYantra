@@ -1269,7 +1269,7 @@
     },
     {
       "id": "ed03e8677bd74beaa97d424e461fe8c8",
-      "name": "Network milestone acceptance",
+      "name": "Network comparison sample",
       "tasks": 10,
       "verified": true,
       "errors": [],
@@ -1405,7 +1405,7 @@
       "detail": "difficulty-sweep-v1"
     }
   ],
-  "frontierStatus": "Needs confirmation. The organizers publish no list of accepted models. Mistral Large 4 (about 1T parameters) scored 16/16 on the frozen benchmark and its holdout, and several other hosted and local models are saved. Closed frontier models were not run because their APIs need paid access.",
+  "frontierStatus": "The organizers publish no list of accepted models, so acceptance as frontier is their decision. Mistral Large 4 (about 1T parameters) scored 16/16 on the frozen benchmark and its holdout, and several other hosted and local models are saved. Closed frontier models were not run because their APIs need paid access.",
   "weights": {
     "Working Implementation": 25,
     "Accuracy & Validation": 25,

@@ -282,22 +282,10 @@ export const QUESTION_TYPE_META: Record<
   },
 };
 
-export const DIFFICULTY_META: Record<
-  DifficultyLevel,
-  { label: string; description: string }
-> = {
-  easy: {
-    label: "Easy",
-    description: "Smaller layouts (6 network nodes, 5–6 chart periods, or 3–6 objects).",
-  },
-  medium: {
-    label: "Medium",
-    description: "Moderate complexity (9 nodes, 7–8 chart periods, or 4–9 objects).",
-  },
-  hard: {
-    label: "Hard",
-    description: "Larger layouts (12 nodes, 9–10 chart periods, or 5–12 objects).",
-  },
+export const DIFFICULTY_META: Record<DifficultyLevel, { label: string }> = {
+  easy: { label: "Easy" },
+  medium: { label: "Medium" },
+  hard: { label: "Hard" },
 };
 
 export const SAMPLE_TASKS: VisualTask[] = [

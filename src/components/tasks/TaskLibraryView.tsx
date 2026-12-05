@@ -7,7 +7,6 @@ import {
   DIFFICULTY_META,
   IMAGE_FAMILIES,
   QUESTION_TYPE_META,
-  SAMPLE_TASKS,
 } from "@/data/fixtures";
 import {
   DifficultyLevel,
@@ -68,7 +67,7 @@ export function TaskLibraryView() {
 
   const filteredTasks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return [...(remote.data ?? []), ...SAMPLE_TASKS].filter((task) => {
+    return (remote.data ?? []).filter((task) => {
       if (familyFilter !== "all" && task.family !== familyFilter) {
         return false;
       }
@@ -168,10 +167,7 @@ export function TaskLibraryView() {
           </button>
         </div>
       )}
-      <p className="text-xs text-[#5A626C]">
-        {remote.data?.length ?? 0} generated tasks · {SAMPLE_TASKS.length}{" "}
-        fixture examples
-      </p>
+      {remote.data && <p className="text-xs text-[#5A626C]">{remote.data.length} saved tasks</p>}
 
       {/* Search & Filters */}
       <section
@@ -286,14 +282,13 @@ export function TaskLibraryView() {
             <option value="verified">Generated · verified</option>
             <option value="needs-review">Needs review</option>
             <option value="human-verified">Human-verified</option>
-            <option value="fixture">Example · fixture</option>
             <option value="unverified">Unverified</option>
           </select>
         </div>
       </section>
 
       {/* Task list + Inspector */}
-      {filteredTasks.length === 0 ? (
+      {remote.loading ? null : filteredTasks.length === 0 ? (
         <div className="rounded-lg border border-[#E4E1DB] bg-[#FFFEFB] p-8 text-center space-y-2">
           <p className="text-sm font-medium text-[#252A30]">
             No matching tasks found

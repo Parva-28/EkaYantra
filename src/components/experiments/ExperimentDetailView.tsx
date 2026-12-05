@@ -1,5 +1,7 @@
 "use client";
 
+import { experimentName } from "@/lib/experimentName";
+import { useScrollToHash } from "@/lib/useScrollToHash";
 import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -115,7 +117,7 @@ function ExperimentDetailContent({
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-2xl font-semibold tracking-tight text-[#252A30]">
-                {experiment.name}
+                {experimentName(experiment.name)}
               </h1>
               <StatusBadge label={badge.label} tone={badge.tone} />
               <StatusBadge
@@ -446,6 +448,7 @@ export function ExperimentDetailView() {
         .map(getTaskById)
         .filter((item): item is VisualTask => Boolean(item))
     : remote.data?.tasks ?? [];
+  useScrollToHash(isClient && Boolean(experiment));
 
   if (!isClient || (!fixture && remote.loading)) {
     return (

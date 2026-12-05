@@ -1,5 +1,6 @@
 "use client";
 
+import { experimentName } from "@/lib/experimentName";
 import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { IMAGE_FAMILIES, SAMPLE_TASKS } from "@/data/fixtures";
@@ -203,7 +204,7 @@ export function OverviewDashboard() {
                       ) : task && Array.isArray(task.diagram.nodes) ? <NetworkDiagram diagram={task.diagram as NetworkDiagramSpec} title={task.title}/> : <span>Preview unavailable</span>}
                     </div>
                     <div className="specimen-info"><small>{getFamilyLabel(experiment.family)} · {experiment.taskCount} {experiment.taskCount===1?"task":"tasks"}</small>
-                    <h3>{experiment.name}</h3>
+                    <h3>{experimentName(experiment.name)}</h3>
                     <div><StatusBadge label={status} tone={status==="Needs review"?"warning":"neutral"}/><span>{experiment.evaluationStatus==="evaluated"?"Evaluated":"Not evaluated"}</span></div></div>
                   </Link>
                   {experiment.origin==="local-preview" && <button className="choice" onClick={()=>handleDeleteLocal(experiment.id,experiment.name)}>Remove local preview</button>}

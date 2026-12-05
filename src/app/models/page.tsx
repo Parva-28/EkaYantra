@@ -1,4 +1,5 @@
 "use client";
+import { experimentName } from "@/lib/experimentName";
 import Link from "next/link";
 import { useState } from "react";
 import { modelLabel } from "@/lib/modelLabels";
@@ -26,7 +27,7 @@ export default function ModelsPage(){
 
     <section className="panel space-y-3">
       <h2 className="font-semibold">Run evaluation</h2>
-      {eligible.length ? <><label className="form-field">Saved task set<select value={id} onChange={e=>setSelected(e.target.value)}>{eligible.map(e=><option key={e.id} value={e.id}>{e.name} · {e.taskCount} tasks</option>)}</select></label>
+      {eligible.length ? <><label className="form-field">Saved task set<select value={id} onChange={e=>setSelected(e.target.value)}>{eligible.map(e=><option key={e.id} value={e.id}>{experimentName(e.name)} · {e.taskCount} tasks</option>)}</select></label>
       <Link className="primary-action inline-block" href={"/experiments/"+id}>Open evaluation and saved runs</Link></> : <Link className="underline" href="/experiments/new">Create a verified task set to run an evaluation</Link>}
     </section>
   </div>;

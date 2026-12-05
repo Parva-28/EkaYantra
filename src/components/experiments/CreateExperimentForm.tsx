@@ -10,6 +10,7 @@ import {
   QUESTION_TYPE_META,
 } from "@/data/fixtures";
 import { api } from "@/lib/backend";
+import { difficultyHint } from "@/data/difficultyHints";
 import {
   DifficultyLevel,
   ExperimentRecord,
@@ -340,7 +341,7 @@ export function CreateExperimentForm() {
                 )}
               </select>
               <p className="text-xs text-[#5A626C] leading-relaxed">
-                {DIFFICULTY_META[difficulty].description}
+                {difficultyHint(family, difficulty)}
               </p>
             </div>
           </div>

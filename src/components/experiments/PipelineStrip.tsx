@@ -19,6 +19,11 @@ function bestRuns(runs: EvaluationRun[]) {
   return [...seen.values()].slice(0, 3);
 }
 
+function ungraded({ unscorable, error }: EvaluationRun["summary"]) {
+  return [unscorable ? `${unscorable} unscorable` : "", error ? `${error} failed request${error === 1 ? "" : "s"}` : ""]
+    .filter(Boolean).join(", ");
+}
+
 export function PipelineStrip({ experiment, tasks }: { experiment: ExperimentRecord; tasks: VisualTask[] }) {
   const path = `/experiments/${experiment.id}`;
   const repro = useBackend<{ latest: ReproducibilityRecord | null }>(`${path}/reproducibility`);
@@ -85,7 +90,8 @@ export function PipelineStrip({ experiment, tasks }: { experiment: ExperimentRec
         <span className="step-no">Step 4</span><h3>Evaluate</h3>
         {shown.length === 0 ? <strong>{runs.loading ? "Loading saved runs…" : "No graded runs yet"}</strong> :
           shown.map(run => <strong key={run.id}>{modelLabel(run.model)} · {run.summary.correct}/{run.summary.correct + run.summary.incorrect} correct
-            {run.metrics?.failurePair?.scored ? ` · ${run.metrics.failurePair.passed}/${run.metrics.failurePair.scored} pairs` : ""}</strong>)}
+            {run.metrics?.failurePair?.scored ? ` · ${run.metrics.failurePair.passed}/${run.metrics.failurePair.scored} pairs` : ""}
+            {ungraded(run.summary) && <small> · {ungraded(run.summary)}</small>}</strong>)}
         <p>Each model gets only the clean image and question. Replies are graded against the verified answer. A pair passes only when both failed-link versions of a set are right.</p>
         <Link className="enlarge" href={`${path}#scores`}>Compare saved runs →</Link>
       </li>

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useBackend } from "@/lib/useBackend";
 import { modelLabel } from "@/lib/modelLabels";
+import { IMAGE_FAMILIES } from "@/data/fixtures";
 
 interface Stats {
   correct: number;
@@ -71,7 +72,7 @@ export function FindingsCard() {
 
   const best = perModel[0], worst = perModel.at(-1)!;
   const tiles: [string, string, string][] = [
-    [`${all.rows.length} question types`, `${new Set(all.rows.map(row => row.family)).size} image families`,
+    [`${all.rows.length} question types`, `${new Set(all.rows.map(row => row.family)).size} of ${IMAGE_FAMILIES.length} image families`,
       "Every reference checked independently of the model"],
   ];
   if (perModel.length > 1) {

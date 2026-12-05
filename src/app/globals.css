@@ -663,7 +663,10 @@ body {
 .repro-pair code {font-size:12px;overflow-wrap:anywhere}
 .repro-verdict {margin:0;padding:8px 12px;border-radius:6px;font-weight:600;background:#e3f3ea;color:#0b5c43}
 .repro-verdict[data-same=false] {background:#fdecea;color:#b42318}
-.pipeline {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.pipeline {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:600px) {.pipeline {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px) {.pipeline {grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pipeline strong small {font-weight:500;color:var(--muted-foreground,#526170)}
 .pipeline li {position:relative;display:grid;gap:6px;align-content:start;border:1px solid var(--line,#dcded9);border-top:4px solid #0b6b4f;border-radius:10px;padding:12px 14px;min-width:0;background:var(--paper,#fffefb)}
 .pipeline li[data-state=pending] {border-top-color:#b8913a}
 .pipeline li[data-state=fail] {border-top-color:#b42318}

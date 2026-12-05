@@ -33,7 +33,7 @@ The primary submission is the Controlled Network Benchmark. Its chosen image fam
 |---|---:|---|
 | Working Implementation | 25% | Website generation, persistence, evaluation, task inspection, imports, challenge, offline review and verifier. |
 | Accuracy & Validation | 25% | NetworkX + independent BFS, rendered-image checks, repeated generation hashes, grade recomputation and tamper detection. This criterion concerns reference reliability and measured evaluation quality. A model's wrong answers are preserved. |
-| Meaningful Variation | 20% | Four related variants per set, different topologies and failed links across seeds, four balanced failure pairs. An always-Yes model gets 12/16 overall and 4/8 on the failed-link subset. Beyond networks, 20 image families and 36 question types are frozen and evaluated on five models, and a difficulty sweep varies structure and visual margin at easy, medium and hard. |
+| Meaningful Variation | 20% | Four related variants per set, different topologies and failed links across seeds, four balanced failure pairs. An always-Yes model gets 12/16 overall and 4/8 on the failed-link subset. Beyond networks, the factory offers 25 image families; 20 of them (36 question types) are frozen and evaluated on five models, and a difficulty sweep varies structure and visual margin at easy, medium and hard. |
 | Originality & Engineering | 15% | Controlled interventions, human challenge, hidden-image protocol, route validation, saved attempt provenance, explicit resume and offline packages. |
 | Practical Impact & Clarity | 15% | One primary application with concrete error consequences, visible assumptions, plain-language proof and a short judge demo. |
 
