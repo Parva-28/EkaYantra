@@ -286,8 +286,8 @@ function ExperimentDetailContent({
             )}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 space-y-2">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div className="xl:col-span-7 space-y-2">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-sm font-semibold text-[#252A30]">
                   {activeTask.title}
@@ -299,7 +299,7 @@ function ExperimentDetailContent({
               <TaskImage task={activeTask} />
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
+            <div className="xl:col-span-5 space-y-4">
               <section className="rounded-lg border border-[#E4E1DB] bg-[#FFFEFB] p-5 shadow-[0_1px_2px_rgba(37,42,48,0.04)] space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-xs font-semibold uppercase tracking-wide text-[#5A626C]">

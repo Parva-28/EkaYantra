@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ViewTransition } from "react";
+import { Icon, type IconName } from "@/components/ui/Icon";
+import { PRIMARY_BENCHMARK_ID } from "@/lib/primaryBenchmark";
 import { ThemeToggle } from "./ThemeToggle";
 
-const navigation = [
-  ["/", "Workspace"],
-  ["/experiments/new", "Create experiment"],
-  ["/tasks", "Task library"],
-  ["/method", "Method"],
-  ["/models", "Models"],
+const navigation: [href: string, label: string, icon: IconName][] = [
+  ["/", "Workspace", "home"],
+  ["/experiments/new", "Create experiment", "create"],
+  ["/tasks", "Task library", "library"],
+  ["/method", "Method", "method"],
+  ["/models", "Models", "models"],
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -31,14 +33,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           EkaYantra
         </Link>
         <nav aria-label="Workspace navigation">
-          {navigation.map(([href, label]) => (
-            <Link key={href} href={href} data-tour={{ "/experiments/new": "create", "/tasks": "library", "/method": "method" }[href]} className={href === "/experiments/new" ? "nav-create" : undefined}
+          {navigation.map(([href, label, icon]) => (
+            <Link key={href} href={href} data-tour={{ "/experiments/new": "create", "/tasks": "library", "/method": "method" }[href]}
               aria-current={path === href || (href !== "/" && path.startsWith(href + "/")) ? "page" : undefined}>
-              {href === "/experiments/new" && <span aria-hidden="true">+</span>}
+              <Icon name={icon} />
               {label}
             </Link>
           ))}
         </nav>
+        <Link className="challenge-card" href={`/experiments/${PRIMARY_BENCHMARK_ID}/investigate?view=challenge`}>
+          <strong>Judge’s Challenge</strong>
+          <span>Can you spot the outage better than the models did?</span>
+          <em>Try it</em>
+        </Link>
         <ThemeToggle />
       </header>
       <main id="content" tabIndex={-1} className="work-main">

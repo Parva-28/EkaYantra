@@ -1,12 +1,12 @@
 .workspace-tour-replay{display:flex;align-items:center;gap:.65rem}
 .workspace-tour-replay button,.workspace-tour-actions button{min-height:44px;border-radius:8px;padding:.5rem .9rem;font-weight:600;cursor:pointer}
-.workspace-tour-start,.workspace-tour-actions .workspace-tour-next{color:white;background:#07563f}.workspace-tour-start span{margin-right:.22rem}
+.workspace-tour-start,.workspace-tour-actions .workspace-tour-next{color:white;background:#1e3a8a}.workspace-tour-start span{margin-right:.22rem}
 .workspace-tour-replay{justify-content:flex-end}.workspace-tour-replay .workspace-tour-start{background:var(--surface);color:var(--accent);border:1px solid var(--border)}
 .workspace-tour-dialog[open]{position:fixed;inset:0;margin:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;border:0;background:transparent;color:var(--foreground)}
 .workspace-tour-dialog::backdrop{background:transparent}
-.workspace-tour-halo{position:absolute;pointer-events:none;border:2px solid #aae884;border-radius:9px;box-shadow:0 0 0 200vmax rgb(8 28 22 / 66%)}
-.workspace-tour-card{position:absolute;width:min(350px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:1.15rem;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-top:4px solid #86ce6a;border-radius:12px;box-shadow:0 12px 40px #102d242b}
+.workspace-tour-halo{position:absolute;pointer-events:none;border:2px solid #7dd3fc;border-radius:9px;box-shadow:0 0 0 200vmax rgb(8 18 40 / 66%)}
+.workspace-tour-card{position:absolute;width:min(350px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:1.15rem;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-top:4px solid #3b82f6;border-radius:16px;box-shadow:0 12px 40px #0b17362b}
 .workspace-tour-card small{color:var(--accent);font-weight:650}.workspace-tour-card h2{font-size:1.26rem;line-height:1.2;margin:.4rem 0}.workspace-tour-card p{font-size:.93rem;line-height:1.5}
-.workspace-tour-actions{display:flex;align-items:center;gap:.35rem;margin-top:.8rem}.workspace-tour-actions button:first-child{margin-right:auto}.workspace-tour-actions button:hover{background:var(--accent-soft);color:var(--accent)}.workspace-tour-start:hover,.workspace-tour-actions .workspace-tour-next:hover{background:#093f30;color:white}
+.workspace-tour-actions{display:flex;align-items:center;gap:.35rem;margin-top:.8rem}.workspace-tour-actions button:first-child{margin-right:auto}.workspace-tour-actions button:hover{background:var(--accent-soft);color:var(--accent)}.workspace-tour-start:hover,.workspace-tour-actions .workspace-tour-next:hover{background:#10213f;color:white}
 .workspace-tour-dialog button:focus-visible,.workspace-tour-replay button:focus-visible{outline:3px solid #578bca;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.workspace-tour-card{animation:tour-arrive .16s ease-out}@keyframes tour-arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}

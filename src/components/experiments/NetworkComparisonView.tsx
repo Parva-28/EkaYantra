@@ -164,7 +164,7 @@ export function NetworkComparisonView({ tasks, runs, inputFingerprint }: {
       {inputFingerprint && <p className="review-observation text-sm">A failed link can trigger an outage report. A surviving backup route can mean
         the service is still reachable. The two failed-link tasks in each set test whether the model can tell the difference from the diagram.
         Try each one, then use Reveal proof.</p>}
-      <div id="comparison-diagrams" className={`grid items-start gap-4 ${inputFingerprint ? "md:grid-cols-2" : "lg:grid-cols-3"}`}>
+      <div id="comparison-diagrams" className={`grid items-start gap-4 ${inputFingerprint ? "md:grid-cols-2" : "xl:grid-cols-3"}`}>
         {(inputFingerprint ? controlledVariants : variants).map(([variant, label]) => {
           const task = group.find((item) => item.comparison?.variant === variant);
           if (!task) return null;

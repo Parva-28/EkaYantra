@@ -643,7 +643,7 @@ body {
   }
 }
 
-.challenge-frame {width:100%;height:1100px;border:1px solid var(--border);border-radius:12px;background:#f7f5f0}
+.challenge-frame {width:100%;height:1100px;border:1px solid var(--border);border-radius:22px;background:var(--background)}
 .table-scroll {overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 .table-scroll .score-table {min-width:700px}
 .table-scroll .score-table.wide-scores {min-width:calc(150px + 130px * var(--model-count, 3))}

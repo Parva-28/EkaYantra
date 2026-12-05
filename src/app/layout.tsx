@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 import "./emerald.css";
+import "./sky.css";
 import "./workspace-tour.css";
 import "./motion.css";
 

@@ -54,7 +54,7 @@ export function DescribedSceneDetails({ experiment, task, onReviewed }: {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <div className="grid gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div className="min-w-0 space-y-4">
         <SceneProof task={scene} oval={oval} proof={proof} setProof={setProof} onMark={o=>{setOval(o);setConfirmed(false);}}/>
         <button type="button" onClick={() => setRegenerate((open) => !open)} aria-expanded={regenerate}

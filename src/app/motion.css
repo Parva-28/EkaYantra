@@ -1,5 +1,5 @@
 /* Themed dropdowns. */
-.workspace .ey-select,.ey-select{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-width:0;min-height:42px;padding:.5rem .8rem;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--foreground);font:inherit;font-size:.9rem;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgb(16 45 36 / 6%)}
+.workspace .ey-select,.ey-select{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-width:0;min-height:42px;padding:.5rem .8rem;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--foreground);font:inherit;font-size:.9rem;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgb(15 40 90 / 7%)}
 .workspace .ey-select:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
 .workspace .ey-select[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
 .workspace .ey-select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -8,7 +8,7 @@
 .ey-select-chevron{flex:none;color:var(--accent)}
 .workspace .bench-actions .ey-select{width:auto;min-width:10rem}
 .workspace .gallery-heading .ey-select{min-width:13rem}
-.ey-pop{position:fixed;z-index:60;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--foreground);box-shadow:0 24px 60px -12px rgb(7 28 21 / 32%),0 4px 12px rgb(7 28 21 / 10%)}
+.ey-pop{position:fixed;z-index:60;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--foreground);box-shadow:0 24px 60px -12px rgb(11 23 54 / 32%),0 4px 12px rgb(11 23 54 / 10%)}
 .ey-pop-shade{display:none}
 .ey-pop-search{padding:.65rem .65rem .2rem}
 .ey-pop-search input{width:100%;min-height:42px;padding:.5rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--background);color:inherit;font:inherit;font-size:.9rem}
@@ -23,7 +23,7 @@
 .ey-pop li[aria-selected=true] svg{opacity:1}
 .ey-pop-empty{margin:0;padding:.4rem 1.2rem 1.1rem;font-size:.88rem;color:var(--muted-foreground)}
 @media (max-width:560px){
-  .ey-pop-shade{display:block;position:fixed;inset:0;z-index:59;background:rgb(5 20 15 / 45%)}
+  .ey-pop-shade{display:block;position:fixed;inset:0;z-index:59;background:rgb(8 18 40 / 45%)}
   .ey-pop{inset:auto 0 0 0!important;width:auto!important;max-height:72dvh!important;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
   .ey-pop-columns{column-count:1}
   .ey-pop li{min-height:48px}

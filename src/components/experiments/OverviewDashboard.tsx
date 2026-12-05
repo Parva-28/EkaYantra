@@ -8,6 +8,7 @@ import { BenchmarkOverview } from "./BenchmarkOverview";
 import { WorkspaceTour } from "./WorkspaceTour";
 import { FindingsCard } from "./FindingsCard";
 import { PipelineStrip } from "./PipelineStrip";
+import { StatsStrip } from "./StatsStrip";
 import benchmark from "../../../benchmarks/controlled-network-benchmark-v1.json";
 import { NetworkDiagram } from "@/components/diagram/NetworkDiagram";
 import type { NetworkDiagramSpec } from "@/types/ekayantra";
@@ -105,6 +106,9 @@ export function OverviewDashboard() {
       <BenchmarkOverview experiment={featured?.experiment} tasks={featured?.tasks ?? []}
         library={generatedTasks} loading={remote.loading || remoteTasks.loading}
         unavailable={Boolean(remote.error || remoteTasks.error)}>
+        <StatsStrip loading={remote.loading || remoteTasks.loading}
+          taskCount={remoteTasks.data?.length} experimentCount={remote.data?.length}
+          benchmarkTasks={featured?.tasks ?? []} />
         <WorkspaceTour />
         {pipelineItem ? <PipelineStrip experiment={pipelineItem.experiment} tasks={pipelineItem.tasks} />
           : (remote.loading || remoteTasks.loading) && <p className="panel" role="status">Loading the pipeline: generate → reproduce → verify → evaluate…</p>}

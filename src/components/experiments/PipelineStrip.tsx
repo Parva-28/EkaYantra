@@ -4,6 +4,7 @@ import { useState } from "react";
 import { api } from "@/lib/backend";
 import { useBackend } from "@/lib/useBackend";
 import { modelLabel } from "@/lib/modelLabels";
+import { Icon } from "@/components/ui/Icon";
 import type { EvaluationRun, ExperimentRecord, VisualTask } from "@/types/ekayantra";
 import { pixelsMatched, type ReproducibilityRecord } from "./ReproducibilityPanel";
 
@@ -63,13 +64,13 @@ export function PipelineStrip({ experiment, tasks }: { experiment: ExperimentRec
     </div>
     <ol className="pipeline">
       <li data-state="done">
-        <span className="step-no">Step 1</span><h3>Generate</h3>
+        <span className="step-icon"><Icon name="generate" /></span><span className="step-no">Step 1</span><h3>Generate</h3>
         <strong>{tasks.length} diagrams{sets ? ` · ${sets} sets` : ""}</strong>
         <p>Synthetic networks from seed <code>{experiment.seed}</code>: original, rearranged, essential failure and surviving backup.</p>
         <Link className="enlarge" href={`${path}#diagrams`}>See the diagrams →</Link>
       </li>
       <li data-state={reproState}>
-        <span className="step-no">Step 2</span><h3>Reproduce</h3>
+        <span className="step-icon"><Icon name="reproduce" /></span><span className="step-no">Step 2</span><h3>Reproduce</h3>
         <strong>{!check || !c ? "Not checked yet" : check.status === "verified"
           ? `${pixelsMatched(c)} of ${c.expectedTasks} images · ${c.tasksMatched} of ${c.expectedTasks} records match`
           : `Check result: ${check.status}`}</strong>
@@ -81,13 +82,13 @@ export function PipelineStrip({ experiment, tasks }: { experiment: ExperimentRec
         <Link className="enlarge" href={`${path}#reproducibility`}>Compare images and hashes →</Link>
       </li>
       <li data-state={verifyState}>
-        <span className="step-no">Step 3</span><h3>Verify</h3>
+        <span className="step-icon"><Icon name="verify" /></span><span className="step-no">Step 3</span><h3>Verify</h3>
         <strong>{agreed} of {tasks.length} answers confirmed twice</strong>
         <p>NetworkX and a separate breadth-first search must agree before a task is saved. Models never see the answer.</p>
         {example && <Link className="enlarge" href={`${path}/tasks/${example.id}`}>Inspect one task’s evidence →</Link>}
       </li>
       <li data-state={shown.length ? "done" : "pending"}>
-        <span className="step-no">Step 4</span><h3>Evaluate</h3>
+        <span className="step-icon"><Icon name="evaluate" /></span><span className="step-no">Step 4</span><h3>Evaluate</h3>
         {shown.length === 0 ? <strong>{runs.loading ? "Loading saved runs…" : "No graded runs yet"}</strong> :
           shown.map(run => <strong key={run.id}>{modelLabel(run.model)} · {run.summary.correct}/{run.summary.correct + run.summary.incorrect} correct
             {run.metrics?.failurePair?.scored ? ` · ${run.metrics.failurePair.passed}/${run.metrics.failurePair.scored} pairs` : ""}

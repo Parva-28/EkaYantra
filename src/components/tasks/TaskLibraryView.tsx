@@ -177,7 +177,7 @@ export function TaskLibraryView() {
       {/* Search & Filters */}
       <section
         aria-label="Filter tasks"
-        className="rounded-lg border border-[#E4E1DB] bg-[#FFFEFB] p-4 shadow-[0_1px_2px_rgba(37,42,48,0.04)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"
+        className="rounded-lg border border-[#E4E1DB] bg-[#FFFEFB] p-4 shadow-[0_1px_2px_rgba(37,42,48,0.04)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3"
       >
         <div className="space-y-1">
           <label
@@ -314,9 +314,9 @@ export function TaskLibraryView() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* Task list */}
-          <div className="lg:col-span-5 space-y-2.5 max-h-[360px] lg:max-h-[680px] overflow-y-auto pr-1">
+          <div className="xl:col-span-5 space-y-2.5 max-h-[360px] xl:max-h-[680px] overflow-y-auto pr-1">
             {filteredTasks.map((task) => {
               const isSelected = selectedTask?.id === task.id;
               const badge = getVerificationBadge(task.verificationStatus);
@@ -363,7 +363,7 @@ export function TaskLibraryView() {
 
           {/* Task inspector */}
           {selectedTask && (
-            <div className="panel lg:col-span-7 space-y-4">
+            <div className="panel xl:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-semibold text-[#252A30]">

@@ -52,15 +52,15 @@ def challenge_html(store, report):
 TEMPLATE="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Judge’s Challenge · EkaYantra</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:clamp(16px,3vw,36px);background:#f7f5f0;color:#182330;font:16px/1.5 system-ui}
-h1{font-size:30px;letter-spacing:-.04em;margin:0}h2{font-size:21px}button{cursor:pointer;border:1px solid #9baebf;border-radius:7px;padding:10px 16px;font:inherit;background:#fffefb;color:#20394d}
-button:focus-visible{outline:3px solid #315b85;outline-offset:3px}button[aria-pressed=true]{outline:3px solid #315b85;background:#e8f1fa}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article{background:#fffefb;border:1px solid #d4dce1;border-radius:12px;padding:18px;min-width:0}img{width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.primary{background:#315b85;color:white}dialog{width:min(1100px,96vw);border:1px solid #9baebf;border-radius:12px}dialog::backdrop{background:#182330c0}
-#outcome{font-weight:600}.reply{border-top:1px solid #d4dce1;padding:12px 0}small{display:block;color:#485e70}@media(max-width:650px){.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;padding:clamp(16px,3vw,36px);background:#eef4fc;color:#0f1b33;font:16px/1.5 system-ui}
+h1{font-size:30px;letter-spacing:-.04em;margin:0}h2{font-size:21px}button{cursor:pointer;border:1px solid #cfdff5;border-radius:999px;padding:10px 18px;font:inherit;background:#fff;color:#0f1b33}
+button:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}button[aria-pressed=true]{outline:3px solid #1d4ed8;background:#dcebff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article{background:#fff;border:1px solid #dbe6f5;border-radius:18px;padding:18px;min-width:0}img{width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.primary{background:#1e3a8a;color:white;border-color:transparent}dialog{width:min(1100px,96vw);border:1px solid #cfdff5;border-radius:18px}dialog::backdrop{background:#081228c0}
+#outcome{font-weight:600}.reply{border-top:1px solid #dbe6f5;padding:12px 0}small{display:block;color:#55627a}@media(max-width:650px){.grid{grid-template-columns:1fr}}
 /* Follows the website's theme; the diagrams keep their own white background. */
-[data-theme=dark]{color-scheme:dark}[data-theme=dark] body{background:#101921;color:#edf2f5}[data-theme=dark] :is(article,button,dialog){background:#1b2834;color:#edf2f5;border-color:#405260}
-[data-theme=dark] button[aria-pressed=true]{background:#263d50;outline-color:#98c6f0}[data-theme=dark] .primary{background:#355e85;color:white}[data-theme=dark] .reply{border-color:#405260}[data-theme=dark] small{color:#b7c7d3}
+[data-theme=dark]{color-scheme:dark}[data-theme=dark] body{background:#0b1220;color:#edf2fb}[data-theme=dark] :is(article,button,dialog){background:#131d31;color:#edf2fb;border-color:#2a3a59}
+[data-theme=dark] button[aria-pressed=true]{background:#1e3054;outline-color:#93c0ff}[data-theme=dark] .primary{background:#2556c9;color:white}[data-theme=dark] .reply{border-color:#2a3a59}[data-theme=dark] small{color:#aebbd4}
 </style>
 <script>
 function theme(){try{document.documentElement.dataset.theme=localStorage.getItem('ekayantra-theme')==='dark'?'dark':'light'}catch{}}
