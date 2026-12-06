@@ -47,7 +47,7 @@ export function BenchmarkOverview({ experiment, tasks, library, loading, unavail
 
   return (
     <>
-      <BenchmarkHero experiment={experiment} tasks={tasks} loading={loading} tour={tour} />
+      <BenchmarkHero experiment={experiment} tasks={tasks} library={library} loading={loading} tour={tour} />
       {children}
       <section id="benchmark-overview" className="benchmark-overview" aria-label="Frozen benchmark composition">
         {experiment ? <>
