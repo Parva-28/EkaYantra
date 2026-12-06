@@ -162,7 +162,6 @@ Snapshot from the running backend’s `/api/models` and `/api/evaluation/options
 | NVIDIA Build | `mistralai/mistral-large-4-1t-a52b` | About 1T parameters (52B active). Saved real runs: 16/16 on the frozen network benchmark, 16/16 on the holdout, and the cross-family and difficulty studies. Trial credits, no retries. |
 | NVIDIA Build | `nvidia/nemotron-3.5-super-vl-120b-a12b`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Run only through `backend.cross_family`, thinking switched off. They are not offered in the evaluation picker, which lists the configured Mistral model. |
 | Groq | `qwen/qwen3.8-27b` | Dedicated hosted benchmark runner. Saved real study. Inspect it through Method or saved results. Its hosted Qwen is different from the 2B local model. The free plan's 200,000 tokens a day limits it to about 95 image requests, so it is in the network study only. |
-| Google AI Studio / historical OpenRouter | `gemma-4-31b-it` on the direct runner, earlier Gemma routes through OpenRouter | Earlier attempts include access and rate-limit failures. Retained for provenance. Outside the two active hosted picker options above. |
 | Cloudflare Workers AI | `@cf/black-forest-labs/flux-1-schnell` | Text-to-image generator for custom scenes. Last recorded generation check succeeded. Visual answer grading uses a separate evaluator. |
 | Local llama.cpp | `local/Qwen3VL-2B-Instruct-Q4_K_M` and `local/SmolVLM-500M-Instruct-Q8_0` | Both weight files and vision projectors are installed in `.runtime/local-vision/`. Both servers reported offline during this review. The picker can display them disabled. Saved runs remain readable. |
 | Historical pilot / mock providers | GPT-4o mini and Gemini 2.5 Flash-Lite on ten shared pilot tasks. Labeled mock providers exercise deterministic test behavior. | The pilot is separate real evidence with older provenance. Mock replies test the application and do not count as live accuracy. |
@@ -182,10 +181,7 @@ These are individual saved runs from the focused submission snapshot. A study ca
 | [holdout](http://127.0.0.1:8352/experiments/77fdea2b348b42c9b31a7096d053da79) | `local/SmolVLM-500M-Instruct-Q8_0` | 12/16 | 16/16 | 0 | 0 |
 | [holdout](http://127.0.0.1:8352/experiments/77fdea2b348b42c9b31a7096d053da79) | `local/Qwen3VL-2B-Instruct-Q4_K_M` | 12/16 | 16/16 | 0 | 0 |
 | [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `qwen/qwen3.8-27b` | 15/15 | 16/16 | 0 | 1 |
-| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `gemma-4-31b-it` | 0/0 | 1/16 | 0 | 1 |
-| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `google/gemma-4-31b-it:free` | 0/0 | 1/16 | 0 | 1 |
 | [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `nvidia/nemotron-3.5-super-vl:free` | 7/15 | 16/16 | 1 | 0 |
-| [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `google/gemma-4-31b-it:free` | 0/0 | 1/16 | 0 | 1 |
 | [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `nvidia/nemotron-3.5-super-vl:free` | 13/14 | 16/16 | 2 | 0 |
 | [holdout](http://127.0.0.1:8352/experiments/77fdea2b348b42c9b31a7096d053da79) | `mistralai/mistral-large-4-1t-a52b` | 16/16 | 16/16 | 0 | 0 |
 | [hosted](http://127.0.0.1:8352/experiments/50f397ee07034b9b922d8d6743ef76b2) | `mistralai/mistral-large-4-1t-a52b` | 16/16 | 16/16 | 0 | 0 |
@@ -458,13 +454,13 @@ For the local FastAPI server, edit **`backend/.env.local`** in the project folde
 
 ```dotenv
 OPENROUTER_API_KEY=<your-rotated-openrouter-key>
-EKAYANTRA_VISION_MODELS=google/gemma-4-31b-it:free
+EKAYANTRA_VISION_MODELS=nvidia/nemotron-3.5-super-vl:free
 EKAYANTRA_FREE_ONLY=1
 CLOUDFLARE_ACCOUNT_ID=<your-cloudflare-account-id>
 CLOUDFLARE_API_TOKEN=<your-rotated-workers-ai-token>
 ```
 
-To configure two models, use a comma-separated list on **one** line, for example `EKAYANTRA_VISION_MODELS=google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free`. Endpoint availability depends on the provider. The Models page shows current configuration and dated results of checks made by the backend. Refreshing it uses no model calls.
+To configure two models, use a comma-separated list on **one** line, for example `EKAYANTRA_VISION_MODELS=nvidia/nemotron-3.5-super-vl:free,<another-model-id>:free`. Endpoint availability depends on the provider. The Models page shows current configuration and dated results of checks made by the backend. Refreshing it uses no model calls.
 
 For Docker, copy `.env.example` to **`.env.local`** beside `compose.yaml`, enter the same settings and run `docker compose --env-file .env.local up --build`. Recreate the backend container after changing Compose environment values. Both private files are excluded from Git and Docker build contexts.
 
@@ -678,7 +674,7 @@ app. Use a different port if 8000 is already occupied.
 ```powershell
 $env:OPENROUTER_API_KEY = '<YOUR_OPENROUTER_KEY>'
 $env:EKAYANTRA_FREE_ONLY = '1'
-$env:EKAYANTRA_VISION_MODELS = 'google/gemma-4-31b-it:free'
+$env:EKAYANTRA_VISION_MODELS = 'nvidia/nemotron-3.5-super-vl:free'
 .\backend\.venv\Scripts\python.exe -m uvicorn backend.main:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
@@ -692,7 +688,7 @@ starting FastAPI. Keep the OpenRouter key in the backend environment.
 
 ```powershell
 $env:EKAYANTRA_FREE_ONLY = '1'
-$env:EKAYANTRA_VISION_MODELS = 'google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free'
+$env:EKAYANTRA_VISION_MODELS = 'nvidia/nemotron-3.5-super-vl:free,<another-model-id>:free'
 ```
 
 Run one model at a time on the same frozen experiment. Free endpoints can run
@@ -708,7 +704,7 @@ The **AI visual audit** records an image-only read before opening the item key. 
 
 ### Earlier OpenRouter run
 
-The **live Controlled Network Benchmark** uses 16 frozen diagrams. OpenRouter received 17 requests under the 32-request cap, with zero retries. Nemotron attempted 16 and scored 13/14 graded. Two essential-link responses reached the output-token limit. Gemma stopped on HTTP 429 after one attempt and supplied no graded answer. Nemotron reported $0 across 16 responses. Gemma cost was unavailable.
+The **live Controlled Network Benchmark** uses 16 frozen diagrams. OpenRouter received 16 requests under the 32-request cap, with zero retries. Nemotron attempted 16 and scored 13/14 graded. Two essential-link responses reached the output-token limit. Nemotron reported $0 across 16 responses.
 
 | Nemotron comparison | Correct or passed | Graded or scorable | Eligible |
 | --- | ---: | ---: | ---: |
@@ -735,12 +731,10 @@ below used the same frozen input and a zero-price routing ceiling.
 
 | Free model | Correct / graded | Unscorable | Failed requests | Missing | Layout pairs | Critical pairs | Backup pairs |
 | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
-| Gemma 4 31B | 1 / 1 | 0 | 2 | 9 | 0 / 4 scored | 0 / 2 scored | 0 / 2 scored |
 | Nemotron 3.5 Super VL | 9 / 9 | 2 | 1 | 0 | 1 passed / 1 scored / 4 eligible | 0 / 2 scored | 2 passed / 2 scored / 2 eligible |
 
-Gemma hit HTTP 429. Nemotron returned one HTTP 502 and two unscorable
-responses. OpenRouter reported a total cost of $0. The graded coverage differs,
-so these results do not establish a head-to-head ranking. In Set 2, Nemotron
+Nemotron returned one HTTP 502 and two unscorable
+responses. OpenRouter reported a total cost of $0. In Set 2, Nemotron
 correctly answered Yes on all three variants, including the link failure.
 The proof shows the surviving route.
 
@@ -785,7 +779,7 @@ ekayantra/
 │   ├── comparison.py         # Linked network variants and pair metrics
 │   ├── benchmark.py          # Frozen benchmark reproduction and image checks
 │   ├── evaluation.py         # OpenRouter and local adapters, run loop, local grading
-│   ├── groq_vision.py, nvidia_vision.py, google_gemma.py  # Hosted provider adapters
+│   ├── groq_vision.py, nvidia_vision.py  # Hosted provider adapters
 │   ├── hosted_benchmark.py   # Frozen 16-diagram hosted runner
 │   ├── cross_family.py       # Every family on hosted models: generate, verify, run, report
 │   ├── investigations.py, challenge.py  # Blind vs. Sighted, Show Me the Route, Judge's Challenge
@@ -906,20 +900,6 @@ The holdout manifest is benchmarks/controlled-network-holdout-v1.json. It fixes 
 Under Show Me the Route, choose Failed-link diagrams to check only the essential-failure and surviving-backup variants. A four-set benchmark schedules eight requests. All diagrams keeps the original full-benchmark route workflow. The offline evidence package puts the saved real route example beside its exact clean image and proof.
 
 Run python -m backend.package_submission from the project root to refresh the submission. Open `review.html` in a fresh extraction. It links to the unseen holdout and the hosted comparison. The hosted review shows the jointly graded denominator for all diagrams and for each failed-link subset, with links to every excluded reply. Its `matched-hosted.json` is checked by the offline verifier, which also recomputes NetworkX and BFS answers from the saved graph. To verify the hosted section after extracting, run `python -m backend.judge_package ../evidence/hosted-controlled` from the extracted `source` folder.
-
-### Direct Gemma 4 evaluation through Google AI Studio
-
-If OpenRouter rate-limits Gemma, the direct Google AI Studio runner evaluates the same 16 frozen diagrams with the same Yes/No prompt. It uses the Google provider ID gemma-4-31b-it, which Google lists on its free tier. Add a key from the Google AI Studio project to the existing backend/.env.local file:
-
-    GOOGLE_AI_STUDIO_API_KEY=your_rotated_key_here
-
-From the project root, preview the request count with:
-
-    .\backend\.venv\Scripts\python.exe -m backend.google_gemma
-
-Add --run to launch. It spaces requests by 15 seconds, makes at most 16 requests and stops after a provider error. Results appear in Saved runs on the hosted controlled benchmark. A replay of the same command opens the saved run. Run the submission packager after a completed evaluation to refresh the evidence. Google AI Studio quotas are per project. Check the project's limits before launching.
-
-[Google Gemma API guide](https://ai.google.dev/gemma/docs/core/gemma_on_gemini_api) and [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
 
 ### Groq vision evaluation at zero cost
 

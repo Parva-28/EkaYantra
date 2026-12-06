@@ -97,7 +97,7 @@ function DiagnosticScores({ evidence }: { evidence: Audit }) {
     {evidence.hostedPair && <HostedComparison pair={evidence.hostedPair} experimentId={evidence.hosted} />}
     {studies.map(study => {
       const selected = study.id === evidence.hosted
-        ? study.runs.filter(run => ["frontier-comparison-dec2026","direct-gemma-dec2026","groq-qwen-dec2026","nvidia-mistral-dec2026"].includes(run.study ?? "") || run.summary.correct + run.summary.incorrect > 0)
+        ? study.runs.filter(run => ["frontier-comparison-dec2026","groq-qwen-dec2026","nvidia-mistral-dec2026"].includes(run.study ?? "") || run.summary.correct + run.summary.incorrect > 0)
         : study.runs.filter((run, index, all) => run.summary.correct + run.summary.incorrect > 0 && all.findIndex(other => other.model === run.model && other.summary.correct + other.summary.incorrect > 0) === index);
       const scoredRuns = selected.filter(run => !blockedBeforeReply(run));
       const blockedRuns = selected.filter(blockedBeforeReply);

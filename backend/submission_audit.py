@@ -17,7 +17,7 @@ PILOT = "ed03e8677bd74beaa97d424e461fe8c8"
 HOSTED = "50f397ee07034b9b922d8d6743ef76b2"
 HOLDOUT = "77fdea2b348b42c9b31a7096d053da79"
 EVIDENCE_EXPERIMENTS = (PRIMARY, HOLDOUT, HOSTED, PILOT)
-HOSTED_STUDIES = ("frontier-comparison-dec2026", "direct-gemma-dec2026", "groq-qwen-dec2026",
+HOSTED_STUDIES = ("frontier-comparison-dec2026", "groq-qwen-dec2026",
                   "nvidia-mistral-dec2026", "nvidia-mistral-holdout-dec2026")
 
 

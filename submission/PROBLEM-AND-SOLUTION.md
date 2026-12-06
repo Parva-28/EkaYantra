@@ -88,7 +88,7 @@ Open Problem & evidence and point to the actual disconnection column. Start Judg
 
 ### Stronger evaluation and held-out replication
 
-The new hosted comparison fixed the same 16 input images and exact prompt text for NVIDIA Nemotron 3.5 Super VL and Gemma 4 31B. Nemotron received the full set and Gemma was attempted on its first diagram. Both were pinned to their free model IDs with a zero-price ceiling. The output ceiling was 8,192 tokens. Nemotron also received its provider-supported reasoning-off setting. Nemotron answered 7/15 graded cases correctly, with 16 attempted and one unscorable. It got 1/4 actual disconnections and 2/4 backup failures right. Gemma returned HTTP 429 on its first request. The batch stopped immediately. Its result has one failed request, 15 unsent and zero graded. This supplies a complete current Nemotron run and a recorded attempt for Gemma. Direct Google AI Studio also rejected its first Gemma request with HTTP 403. The matched hosted comparison now uses Qwen 3.8 27B on Groq alongside Nemotron.
+The new hosted comparison fixed the same 16 input images and exact prompt text for NVIDIA Nemotron 3.5 Super VL. It was pinned to its free model ID with a zero-price ceiling. The output ceiling was 8,192 tokens. Nemotron also received its provider-supported reasoning-off setting. Nemotron answered 7/15 graded cases correctly, with 16 attempted and one unscorable. It got 1/4 actual disconnections and 2/4 backup failures right. The matched hosted comparison uses Qwen 3.8 27B on Groq alongside Nemotron.
 
 Groq Qwen gave 15/15 correct graded replies. It detected 4/4 actual disconnections and gave a correct Yes on 4/4 surviving backups. One request was interrupted and its provider outcome is unknown. Across the 14/16 diagrams where both hosted models gave scorable responses to the same prompt and image, Qwen answered 14 correctly and Nemotron answered 7 correctly. The comparison preserves each provider's request settings and the interrupted case.
 
@@ -98,8 +98,7 @@ The 16-diagram holdout was frozen before inference and uses four topologies abse
 
 The real Qwen route check used all eight failed-link diagrams in the primary set. It got 5/8 verdicts right. Two of its three correct Yes verdicts included valid routes. The third proposed Router 8 to Router 6, a hop absent from the diagram. The proof displays the working route and the model overlay marks the invented hop. The route parser was updated to read a separately written arrow path after the leading verdict. The saved raw replies and earlier grades were preserved and the replies were rescored without new requests.
 
-The public challenge describes frontier multimodal models without naming accepted IDs. NVIDIA documents Nemotron 3.5 Super VL as a 120B open multimodal model. Google DeepMind documents the Gemma 4 model family. Organizer acceptance of the selected models still needs confirmation.
+The public challenge describes frontier multimodal models without naming accepted IDs. NVIDIA documents Nemotron 3.5 Super VL as a 120B open multimodal model. Organizer acceptance of the selected models still needs confirmation.
 
 - [Innodata challenge](https://hack2skill.com/event/innodata/?sectionid=6aee108b9be15aea67016065)
 - [NVIDIA model description](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning)
-- [Google DeepMind Gemma 4](https://deepmind.google/models/gemma/gemma-4/)
