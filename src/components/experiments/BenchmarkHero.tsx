@@ -16,8 +16,8 @@ type Variant = (typeof variants)[number][0];
 
 const looks = [
   ["original", "Original"],
-  ["inverted", "Inverted"],
-  ["grayscale", "Grayscale"],
+  ["rotated", "Rotated 180°"],
+  ["mirrored", "Mirrored"],
 ] as const;
 
 type Look = (typeof looks)[number][0];
