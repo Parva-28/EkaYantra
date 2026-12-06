@@ -38,7 +38,7 @@ The submission video follows these steps, and they work the same on any running 
 
 1. **The question (30 s).** Open **Workspace**. Ask, “If this link fails, can Computer A still reach Server B?” Step through the four variant buttons: original and rearranged share every link (Yes, Yes); the essential failure cuts B off (No); the backup failure leaves a route (Yes). Press **Reveal proof** to show the surviving path. Code drew the image and computed the key; NetworkX and a separate BFS agree, and a third checker reads the same answer back from the pixels alone.
 2. **One factory, many images (30 s).** Press **Change image family** until a seismogram appears (it asks which time window has the largest motion; it usually takes a few presses). Press **Gain halved**: every swing is half as tall and the answer stays the same. Press **Shifted 10 s**: the same recording drawn later, so the answer moves to another window and the key moves with it. Every redraw passes both verifiers again. Press **Original** to return.
-3. **A right answer is not understanding (60 s).** Open **Method** and scroll to *Does a right answer mean the model understood the image?* Point at the paired bars: SmolVLM is right on 35% of originals but understands only 12%, and when one fact changed it gave the old answer back 24 times out of 36. Mistral Large 4 kept all 28 tasks it finished and all 64 of their redraws. Show the noise floor (Nemotron 120B changes a quarter of its answers on the identical image, so part of its drop is variation) and open the heatmap of which redraws break which models.
+3. **A right answer is not understanding (60 s).** Open **Method** and scroll to *Does a right answer mean the model understood the image?* Point at the paired bars: SmolVLM is right on 35% of originals but understands only 13%, and when one fact changed it gave the old answer back 24 times out of 36. Mistral Large 4 kept all 28 tasks it finished and all 64 of their redraws. Show the noise floor (Nemotron 120B changes a quarter of its answers on the identical image, so part of its drop is variation) and open the heatmap of which redraws break which models.
 4. **Judge’s Challenge (30 s).** From Workspace choose **Try the judge’s challenge**, pick a family chip, answer, then **Reveal proof** to see the verified key and how the saved models answered.
 5. **Close (30 s).** On the primary network study, SmolVLM scores 12/16 yet catches 0 of 4 real outages, because answering Yes always scores 75% there. Every answer is checked three ways, 288 tests pass, the whole project cost $0, and every score links back to its image, raw reply and proof.
 
@@ -96,7 +96,7 @@ Everything below is saved in the repository and reproducible offline. Open **Met
 | Nemotron 3.5 Super VL (120B) | 76 | 47/76 (62%) | 33/76 (43%) | 57/68 (84%) | 28/34 (82%) | 2/34 (6%) | 14/57 (25%) |
 | Nemotron 3 Nano Omni (30B) | 76 | 51/76 (67%) | 43/76 (57%) | 73/80 (91%) | 34/37 (92%) | 3/37 (8%) | 14/76 (18%) |
 | Qwen3-VL (2B, local) | 144 | 69/144 (48%) | 48/144 (33%) | 70/82 (85%) | 40/54 (74%) | 13/54 (24%) | 4/122 (3%) |
-| SmolVLM (0.5B, local) | 144 | 50/144 (35%) | 18/144 (12%) | 48/60 (80%) | 10/36 (28%) | 24/36 (67%) | 0/136 (0%) |
+| SmolVLM (0.5B, local) | 144 | 50/144 (35%) | 18/144 (13%) | 48/60 (80%) | 10/36 (28%) | 24/36 (67%) | 0/136 (0%) |
 
 Seeing or reasoning (same question as text, no image):
 
@@ -110,7 +110,7 @@ Seeing or reasoning (same question as text, no image):
 
 What the Understanding study shows:
 
-- **A right answer often does not survive a redraw.** Every model with a full run loses ground once the redraws must also be right: SmolVLM falls from 35% to 12%, Qwen3-VL from 48% to 33%, Nemotron 120B from 62% to 43% and Nano 30B from 67% to 57%. Mistral Large 4 kept 28 of 28 tasks and all 64 of their redraws, including every redraw that changed the answer.
+- **A right answer often does not survive a redraw.** Every model with a full run loses ground once the redraws must also be right: SmolVLM falls from 35% to 13%, Qwen3-VL from 48% to 33%, Nemotron 120B from 62% to 43% and Nano 30B from 67% to 57%. Mistral Large 4 kept 28 of 28 tasks and all 64 of their redraws, including every redraw that changed the answer.
 - **Small models answer from habit when a fact changes.** After a correct original, SmolVLM repeated its old answer on 24 of 36 fact-changing redraws and Qwen3-VL on 13 of 54. The Nemotron models did so on 2 of 34 and 3 of 37.
 - **The noise floor decides what counts.** Asked the identical image again, Nemotron 120B changed 25% of its gradable answers and Nano 18%, so a good part of their redraw drop is ordinary variation. The local models almost never changed (Qwen3-VL 4 of 122, SmolVLM 0 of 136), so their drops come from the redraws themselves.
 - **Seeing or reasoning depends on the family.** On network diagrams Nemotron 120B answered 7 tasks correctly from the written link list but wrongly from the picture, a reading failure. Nano got 13 of 20 network tasks wrong both ways, a reasoning failure. The small models were often right only with the image, so the text form is no shortcut for them.
