@@ -3,6 +3,7 @@ import Link from "next/link";
 import { modelLabel } from "@/lib/modelLabels";
 import {useBackend} from "@/lib/useBackend";
 import {StudyScorecard} from "@/components/experiments/StudyScorecard";
+import {UnderstandingStudy} from "@/components/experiments/UnderstandingStudy";
 import type {FailurePair} from "@/types/ekayantra";
 type Coverage = { correct: number; graded: number; eligible: number };
 type MatchedCounts = { eligible: number; paired: number; qwenCorrect: number; nemotronCorrect: number };
@@ -153,6 +154,7 @@ export function MethodView(){
  {data&&<DiagnosticScores evidence={data}/>}
  <StudyScorecard slug="cross-family" heading="Where do models succeed or struggle across visual skills?"
    intro="The same factory generated 36 question types across 20 of its 25 image families at medium difficulty, 4 frozen tasks each, and ran them on five models from 0.5B to about 1T parameters. The five technical document families were added after the study and have no saved model scores."/>
+ <UnderstandingStudy/>
  <StudyScorecard slug="difficulty-sweep" heading="At what difficulty do models start to fail?"
    intro="Six question types at easy, medium and hard. Harder means more structure (larger networks, grids, tables, more objects) or a smaller visual margin (gauge and lab readings close to the threshold)."/>
  <section className="panel space-y-4"><h2 className="text-xl font-semibold">The problem we chose</h2><p>During an infrastructure incident, an engineer reads a network diagram to decide whether a service remains reachable after a link fails. A mistaken Yes can hide a disconnection. A mistaken No can trigger unnecessary repair or escalation. EkaYantra tests whether a vision model reads the actual connections, recognizes the failed link, and follows an available backup route.</p><p>Our primary submission uses synthetic network diagrams and active-link reachability. Every device forwards traffic, active links work in both directions, and failed links cannot carry traffic. These assumptions appear with the task. The benchmark measures diagram reasoning under these rules.</p></section>

@@ -2,7 +2,7 @@
 
 EkaYantra is a visual reasoning task factory and evaluation workspace built for the **Innodata AI Hackathon — Track 2 (Visual Task Factory)**.
 
-The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs 20 of the 25 image families (36 question types) through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. [Results at a glance](#results-at-a-glance) summarises both.
+The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs 20 of the 25 image families (36 question types) through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. An [Understanding study](#understanding-study) then asks whether a right answer survives when the same task is redrawn: 256 verified redraws of those tasks, a repeat-ask noise floor, and a text-only condition that separates misreading the image from failing to reason. [Results at a glance](#results-at-a-glance) summarises all three.
 
 ## Start here
 
@@ -83,6 +83,35 @@ Everything below is saved in the repository and reproducible offline. Open **Met
 | Nemotron 3 Nano Omni (30B) | 19/24 | 19/24 | 12/24 |
 | Qwen3-VL (2B) | 14/24 | 16/24 | 13/24 |
 | SmolVLM (0.5B) | 11/24 | 10/24 | 16/24 |
+
+**Understanding study** (the cross-family originals plus 256 verified redraws: 170 keep every fact, 86 change one visible fact and therefore the answer). A task counts as understood only when the model answers the original and every redraw of it correctly. The noise floor is how often the model changes its answer when the identical image is asked again. Hosted models ran a capped subset of six families (networks, bar and pie charts, financial charts, tables, grids and lab reports) to stay within free limits.
+
+<!-- understanding:start -->
+| Model | Tasks scored | Accuracy | Understanding | Kept answer | Followed the change | Repeated old answer | Noise floor |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Mistral Large 4 (about 1T) | 28 | 28/28 (100%) | 28/28 (100%) | 44/44 (100%) | 20/20 (100%) | 0/20 (0%) | n/a |
+| Nemotron 3.5 Super VL (120B) | 76 | 47/76 (62%) | 33/76 (43%) | 57/68 (84%) | 28/34 (82%) | 2/34 (6%) | 14/57 (25%) |
+| Nemotron 3 Nano Omni (30B) | 76 | 51/76 (67%) | 43/76 (57%) | 73/80 (91%) | 34/37 (92%) | 3/37 (8%) | 14/76 (18%) |
+| Qwen3-VL (2B, local) | 144 | 69/144 (48%) | 48/144 (33%) | 70/82 (85%) | 40/54 (74%) | 13/54 (24%) | 4/122 (3%) |
+| SmolVLM (0.5B, local) | 144 | 50/144 (35%) | 18/144 (12%) | 48/60 (80%) | 10/36 (28%) | 24/36 (67%) | 0/136 (0%) |
+
+Seeing or reasoning (same question as text, no image):
+
+| Model | Right both ways | Misread the image | Right only with the image | Wrong both ways |
+|---|---:|---:|---:|---:|
+| Nemotron 3.5 Super VL (120B) | 39 | 9 | 8 | 5 |
+| Nemotron 3 Nano Omni (30B) | 41 | 5 | 10 | 20 |
+| Qwen3-VL (2B, local) | 25 | 7 | 18 | 31 |
+| SmolVLM (0.5B, local) | 13 | 8 | 20 | 53 |
+<!-- understanding:end -->
+
+What the Understanding study shows:
+
+- **A right answer often does not survive a redraw.** Every model with a full run loses ground once the redraws must also be right: SmolVLM falls from 35% to 12%, Qwen3-VL from 48% to 33%, Nemotron 120B from 62% to 43% and Nano 30B from 67% to 57%. Mistral Large 4 kept 28 of 28 tasks and all 64 of their redraws, including every redraw that changed the answer.
+- **Small models answer from habit when a fact changes.** After a correct original, SmolVLM repeated its old answer on 24 of 36 fact-changing redraws and Qwen3-VL on 13 of 54. The Nemotron models did so on 2 of 34 and 3 of 37.
+- **The noise floor decides what counts.** Asked the identical image again, Nemotron 120B changed 25% of its gradable answers and Nano 18%, so a good part of their redraw drop is ordinary variation. The local models almost never changed (Qwen3-VL 4 of 122, SmolVLM 0 of 136), so their drops come from the redraws themselves.
+- **Seeing or reasoning depends on the family.** On network diagrams Nemotron 120B answered 7 tasks correctly from the written link list but wrongly from the picture, a reading failure. Nano got 13 of 20 network tasks wrong both ways, a reasoning failure. The small models were often right only with the image, so the text form is no shortcut for them.
+- **Coverage.** Mistral's run was stopped at 16:00 IST on 6 December when NVIDIA Build slowed to minutes per reply, so it has redraw results for 28 tasks and no repeat-ask or text-only results. Hosted models covered six families. Four originals per question type make these screening results, like the other studies.
 
 **What these results support, and what they do not.**
 
@@ -207,7 +236,7 @@ A 0/0 entry has no graded denominator. Localhost links above use the presentatio
 ### Handover and next decisions
 
 - **Demonstrated:** real hosted comparison, saved local inference, clean/proof separation, offline scoring and image hash verification. The AI visual audit matched all 16 clean diagrams and all 12 written Yes routes used active links. The reviewer knew the study design.
-- **Previously checked:** the backend test suite, production build, TypeScript and lint pass (see the release notes for the final count). The new-user tour, workspace findings card and Method scorecards were exercised at desktop and phone widths. A fresh backend started on an empty folder loaded all 107 saved experiments from `backend/seed`. The six-check audit covers the network studies, the cross-family study and the difficulty sweep.
+- **Previously checked:** the backend test suite, production build, TypeScript and lint pass (see the release notes for the final count). The new-user tour, workspace findings card and Method scorecards were exercised at desktop and phone widths. A fresh backend started on an empty folder loaded all 143 saved experiments and 1,426 images from `backend/seed`. The eight-check audit covers the network studies, the cross-family study, the difficulty sweep, the Understanding study's frozen redraws and a pixel-only read-back of every saved reachability and failover image.
 - **Before submission:** confirm any portal-specific upload limits and accepted frontier models, and rehearse the full site on the presentation machine. Localhost links work only on the machine running the site.
 - **After submission:** prioritize additional independently frozen topologies, report replicated subgroup results, and investigate grounded route explanations. Keep protocol changes versioned. A model’s wrong reply supports a hypothesis about its mistake, not a claim about its internal reasoning.
 
@@ -233,6 +262,26 @@ Rules that apply to every model alike:
 - **Models compared on the same cells.** The Method page, the workspace card and the two-minute page rank only the models that finished the same question types, and drop the least-covered model if that keeps more of the comparison.
 
 Limits worth knowing: four tasks per cell is small, the grouping of families into skills is mine, local models are quantised (Q4_K_M and Q8_0), and thinking-mode settings differ between endpoints, so the 120B Nemotron in the cross-family study (NVIDIA Build, thinking off) is not the same run as the one in the network study (OpenRouter free route).
+
+### Understanding study
+
+Accuracy says a model got an answer right. It does not say the model read the image: it may have guessed, leaned on the question, or matched a familiar layout. The Understanding study tests that directly, using only the factory's own verified tasks.
+
+1. **Redraws as tasks.** Every cross-family original is redrawn by its own family renderer and saved as a task of its own, linked to the original (`backend/views.py`, `redraw_entries`). A redraw never edits pixels: it changes the saved data and renders it again. Some redraws keep every fact (bars on their side, a rearranged network, a transposed table, a mirrored car), so the answer must stay the same. Others change one visible fact (the largest bar swapped with another, one network link switched, one candlestick flipped, one grid tile removed, a lab value moved into another range), so the answer must change. Every redraw passes the layout check and both verifiers again, and its key comes from them, never from a model. 256 redraws across all 36 question types are frozen in `benchmarks/understanding-v1.json` with their PNG hashes.
+2. **Repeat ask.** The original images are asked a second time with an identical request. How often the answer changes is the model's noise floor: a redraw gap smaller than that is not a finding.
+3. **Text only.** For the nine families whose pictures print their data directly (networks, bar and pie charts, financial charts, tables, grids, flowcharts, object scenes, lab reports and river gauges), the same question is asked with the image's facts written out as text and no image (`backend/text_inputs.py`). No answer field is ever included. Right from text but wrong from the image is a *misread*: the reasoning was there and the reading was not.
+
+Scores per model: **accuracy** on the originals; **understanding** (original and every redraw right); **kept answer** and **followed the change** on redraws whose original was right; **repeated the old answer** when a fact changed but the reply did not; the **noise floor**; and the see-or-reason split. Every rate carries a 95% Wilson interval. A heatmap on the Method page shows which redraws break which models.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.understanding --generate     # save the redraws as tasks and write the manifest
+.\backend\.venv\Scripts\python.exe -m backend.understanding --verify       # rebuild every redraw from its original: same data, answer and PNG hash
+.\backend\.venv\Scripts\python.exe -m backend.understanding --plan         # requests still needed per model and part
+.\backend\.venv\Scripts\python.exe -m backend.understanding --run MODEL [--part redraws repeat text] [--only FAMILY ...]
+.\backend\.venv\Scripts\python.exe -m backend.understanding --report       # write submission/UNDERSTANDING-FINDINGS.md and understanding-results.json
+```
+
+The cross-family rules apply unchanged: one request per task, no retries inside a set, free tiers only, and a quota or access error stops that model. Only tasks whose original and every redraw received a gradable reply are scored. Limits: four originals per question type, so read the heatmap as a pattern rather than cell by cell; hosted models covered six families, and Mistral Large 4 only part of them (its run was stopped when NVIDIA Build slowed to minutes per reply); and the text form is one plain rendering of the data, so a model can still fail it for reasons unrelated to the image.
 
 ### Synthetic generator registry
 
@@ -273,7 +322,7 @@ Generated from the running FastAPI schema. GET reads data, POST submits a job or
 | Method | Path | Operation |
 |---|---|---|
 | GET | `/api/submission/evidence` | Submission Evidence |
-| GET | `/api/studies/{cross-family or difficulty-sweep}` | Saved study scorecard |
+| GET | `/api/studies/{cross-family, difficulty-sweep or understanding}` | Saved study scorecard |
 | GET | `/api/health` | Health |
 | GET | `/api/evaluation/options` | Evaluation Options |
 | GET | `/api/models` | Models |
@@ -374,7 +423,8 @@ Custom inputs add monthly sales charts (`highest-sales`, `lowest-sales`, `larges
 - **Separate layout checks & clean vs explanation PNGs:** Validates bounds, label fit, clearance, crossing avoidance, and strict visual separation margins (`>= 4` units from threshold lines, `>= 70 px` spatial leads, `>= 400 px²` occlusion overlap). Produces:
   - A **clean question PNG** (`/api/tasks/{id}/image`, named `{opaque_id}.png`) with embedded legend and **zero answer overlays** (model-input image).
   - A separate **explanation PNG** (`/api/tasks/{id}/explanation`) shown only inside the collapsible Reference Answer panel.
-- **Family-aware redraws:** `/api/tasks/{id}/views` redraws a verified task from its saved data with that family's own renderer. A redraw never edits pixels. Examples: bars drawn horizontally (the question then asks for the longest bar), a transposed table, a car facing right with the same wheelbase, candlesticks as OHLC bars, a river gauge in feet, a flood moved onto another road, and a lab value pushed into a different range. Each transform returns a new specification and a note. Where the change alters the answer (flood moved, lab result, shifted seismogram, chest marker moved, river level changed), the new key is derived from the transform. Every redraw passes the layout check and both verifiers again, and river gauges also have their rendered PNG re-read. Unverified tasks get no redraws. Redraws appear only on the workspace. Graded runs always used the original images.
+- **Family-aware redraws:** `/api/tasks/{id}/views` redraws a verified task from its saved data with that family's own renderer. A redraw never edits pixels. Examples: bars drawn horizontally (the question then asks for the longest bar), a transposed table, a car facing right with the same wheelbase, candlesticks as OHLC bars, a river gauge in feet, a flood moved onto another road, and a lab value pushed into a different range. Each transform returns a new specification and a note. Where the change alters the answer (flood moved, lab result, shifted seismogram, chest marker moved, river level changed), the new key is derived from the transform. Every redraw passes the layout check and both verifiers again, and river gauges also have their rendered PNG re-read. Unverified tasks get no redraws. On the workspace redraws are for inspection only; the [Understanding study](#understanding-study) saves them as tasks of their own and grades models on them.
+- **A third network verifier that reads only pixels:** `backend/families/network_pixels.py` never sees the graph. It finds device boxes by their fill colour, identifies Computer A and Server B by matching the renderer's own glyphs, classifies each straight stroke between neighbouring boxes as solid, dashed or absent, and runs its own search. NetworkX and BFS show the data and the code agree; this shows the picture a model receives says the same thing. All 151 saved reachability and failover images read back to their saved key, every new reachability or failover task must pass it before it is saved, and the audit repeats the check.
 - **Dataset export & persistence:** Experiments, tasks, verification evidence, and rejections persist in SQLite (`ekayantra.sqlite3`) and `backend/data/images/`. Generated batches can be exported as JSON (`/api/experiments/{id}/export`) or deleted (`/api/experiments/{id}`).
 - **Honest evaluation status:** Saved test-fixture runs are labeled as fixtures, uploads count as verified only after you confirm each reference answer, and model evaluation is available for backend-generated experiments when configured.
 
@@ -754,7 +804,7 @@ From the `ekayantra` folder, run both the frontend and backend together with per
 docker compose up --build
 ```
 
-Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`; if the keys are already in `backend/.env.local` from local development, pass `--env-file backend/.env.local` instead. Without keys, saved studies, runs and proofs still open, and the investigation screens say that no model is connected. Port 3000 is bound to `127.0.0.1`, so other devices on the network cannot reach the app or spend your provider quota. Verified on 5 December 2026 with Docker Desktop 4.101.0 (engine 29.10.1, WSL2) on Windows 11: both images built, the backend passed its health check, a fresh volume seeded all the saved experiments and images (102 and 884 at that time; the sample data now holds 107 and 914), and every page, the study APIs and the six audit checks responded through the frontend container.
+Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`; if the keys are already in `backend/.env.local` from local development, pass `--env-file backend/.env.local` instead. Without keys, saved studies, runs and proofs still open, and the investigation screens say that no model is connected. Port 3000 is bound to `127.0.0.1`, so other devices on the network cannot reach the app or spend your provider quota. Verified on 5 December 2026 with Docker Desktop 4.101.0 (engine 29.10.1, WSL2) on Windows 11: both images built, the backend passed its health check, a fresh volume seeded all the saved experiments and images (102 and 884 at that time; the sample data now holds 143 and 1,426), and every page, the study APIs and the six audit checks responded through the frontend container.
 
 ## Folder Guide
 
@@ -765,7 +815,7 @@ ekayantra/
 ├── next.config.ts            # Next.js config (/api rewrite + standalone output)
 ├── package.json              # Frontend dependencies and scripts
 ├── pytest.ini                # Test discovery limited to backend/tests
-├── benchmarks/               # Frozen manifests: network benchmark, holdout, comparison, cross-family
+├── benchmarks/               # Frozen manifests: network benchmark, holdout, comparison, cross-family, understanding
 ├── submission/               # Problem brief, audits, evidence JSON, and judge ZIPs
 ├── backend/
 │   ├── Dockerfile            # Python 3.12 FastAPI + NetworkX + Pillow container
@@ -785,14 +835,17 @@ ekayantra/
 │   ├── hosted_benchmark.py   # Frozen 16-diagram hosted runner
 │   ├── cross_family.py       # Every family on hosted models: generate, verify, run, report
 │   ├── investigations.py, challenge.py  # Blind vs. Sighted, Show Me the Route, Judge's Challenge
-│   ├── views.py              # Family-aware redraws, re-verified before display
+│   ├── views.py              # Family-aware redraws, re-verified before display or saving
+│   ├── understanding.py      # Understanding study: redraw tasks, repeat ask, text only, report
+│   ├── text_inputs.py        # The image's facts as text, with no answer fields
 │   ├── described_scenes.py, imports.py  # FLUX scenes with human review; Excel and image uploads
 │   ├── judge_package.py, visual_readback.py  # Offline review pages and verifier
 │   ├── submission_audit.py, package_submission.py  # Requirement audit and release ZIP
 │   ├── seed/                 # Portable saved studies (generated by snapshot.py)
 │   ├── families/             # One module per family group, e.g. networks.py, charts.py,
 │   │                         # bar_pie.py, tables.py, flowcharts.py, grids.py, scenes.py,
-│   │                         # applied_visuals.py, field_images.py, river_gauges.py, monthly_sales.py
+│   │                         # applied_visuals.py, field_images.py, river_gauges.py, monthly_sales.py,
+│   │                         # network_pixels.py (reads network answers from the PNG alone)
 │   └── tests/                # pytest suite, plus mock_app.py for offline rehearsal
 └── src/
     ├── app/                  # App Router pages: /, /experiments/new, /experiments/[id], /tasks, /method, /models

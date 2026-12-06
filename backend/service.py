@@ -11,11 +11,13 @@ from .comparison import (
     check_variant_answer, generate_comparison, generate_controlled_benchmark, input_fingerprint,
 )
 from .families import applied_visuals, river_gauges, technical_sheets
+from .families.network_pixels import check_against_graph
 from .families.networks import check_network_question_png, misconception_answers
 from .families import monthly_sales
 from .generation import generate_batch, get_task_metadata
 from .rendering import check_layout, render_explanation, render_question
 from .verification import verify_saved_graph
+from .views import REDRAW_MODE, redraw_entries, redraw_question
 
 
 class RequestConflict(ValueError):
@@ -163,8 +165,17 @@ def generate_experiment(store, configuration: dict, request_key: str):
             is_controlled = configuration.get("mode") == CONTROLLED_MODE
             seed, difficulty, count = (configuration[key] for key in ("seed", "difficulty", "taskCount"))
             custom = configuration.get("mode") == "monthly-sales"
+            redraw = configuration.get("mode") == REDRAW_MODE
+            links = []
             if custom:
                 entries = [(monthly_sales.build_spec(configuration), None)]
+            elif redraw:
+                # Redraws of saved tasks, each re-verified; the answer key comes from the verifiers, not the original.
+                built = redraw_entries(store.tasks(configuration["sourceExperimentId"]))
+                if not built:
+                    raise ValueError("The source experiment has no verified redraws.")
+                entries = [(spec, None) for spec, _ in built]
+                links = [link for _, link in built]
             elif is_controlled:
                 entries = generate_controlled_benchmark(seed, difficulty, count)
             elif is_comparison:
@@ -193,7 +204,8 @@ def generate_experiment(store, configuration: dict, request_key: str):
                     river_gauges.verify_png(clean_path, evidence, spec)
                     layout["constraints"].append("Saved waterline and threshold match station readings")
                 if family == "network-diagrams":
-                    raster_errors = check_network_question_png(spec, clean_path)
+                    # The third check never sees the graph: it reads devices, links and the answer from the pixels.
+                    raster_errors = check_network_question_png(spec, clean_path) + check_against_graph(spec, clean_path)
                     if raster_errors:
                         raise ValueError(f"Task {index+1} failed question PNG checks: {raster_errors}")
                     layout["constraints"].append("rendered labels, links, and direction markers")
@@ -209,6 +221,8 @@ def generate_experiment(store, configuration: dict, request_key: str):
                 meta = (dict(generatorVersion=monthly_sales.VERSION, question=monthly_sales.QUESTIONS[question_type],
                              assumptions="Read the monthly observations from left to right.") if custom
                         else get_task_metadata(family, question_type, spec))
+                if redraw:
+                    meta = dict(meta, question=redraw_question(spec, meta["question"]))
                 if is_controlled:
                     batch_version = CONTROLLED_VERSION
                 else:
@@ -255,6 +269,10 @@ def generate_experiment(store, configuration: dict, request_key: str):
                 )
                 if custom:
                     tasks[-1]["source"] = "User-provided data"
+                if links:
+                    link = links[index]
+                    tasks[-1]["redraw"] = dict(link, sameAnswer=str(ref_answer).casefold() == link["originalAnswer"].casefold())
+                    tasks[-1]["title"] = f"{title_prefix} redraw {index + 1} · {link['label']}"
                 if comparison:
                     tasks[-1]["comparison"] = comparison
 

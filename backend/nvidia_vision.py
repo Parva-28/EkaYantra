@@ -57,7 +57,7 @@ class NvidiaVision:
                     "messages": [{"role": "user", "content": [
                         {"type": "text", "text": prompt},
                         {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64encode(png).decode("ascii")}},
-                    ]}],
+                    ] if png is not None else [{"type": "text", "text": prompt}]}],  # text-only condition
                     "max_tokens": self.max_tokens,
                     # This endpoint documents direct answers when reasoning_effort is omitted.
                     "stream": False,

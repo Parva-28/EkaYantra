@@ -8,6 +8,8 @@ from .benchmark import fingerprint
 from .comparison import hosted_pair_metrics, input_fingerprint, run_metrics
 from .evaluation import score_answer
 from .families.networks import independent_bfs, networkx_reference, check_network_question_png, render_network_question, check_network_layout
+from .families import network_pixels
+from .families.network_pixels import check_against_graph
 from .service import generate_experiment
 from .storage import Store
 from .investigations import runs as investigations
@@ -41,6 +43,7 @@ def inspect(store):
             if sha256(path.read_bytes()).hexdigest()!=task["imageSha256"]:
                 errors.append("Clean input hash mismatch "+task["id"])
             errors.extend(check_network_question_png(graph,path))
+            errors.extend(check_against_graph(graph,path))
             with TemporaryDirectory() as tmp:
                 regenerated=Path(tmp)/"clean.png"
                 render_network_question(graph,regenerated)
@@ -113,6 +116,23 @@ def inspect(store):
             errors.append(f"{body['gradeMismatches']} saved grades changed on rescoring")
         checks.append(dict(requirement=f"{study.title}: frozen inputs and reproducible grades",
                            status="passed" if not errors else "failed", detail="; ".join(errors) or study.name))
+    pixels = network_pixels.audit(store)
+    checks.append(dict(requirement="Network answers read back from the rendered pixels alone",
+                       status="passed" if pixels["checked"] and not pixels["failures"] else "failed",
+                       detail=f"{pixels['agreed']}/{pixels['checked']} saved reachability and failover images"))
+    from . import understanding
+    if understanding.MANIFEST.is_file():
+        errors = []
+        for entry in understanding.manifest()["combinations"]:
+            saved = {t["id"]: t for t in store.tasks(entry["redrawExperimentId"])}
+            for row in entry["redraws"]:
+                task = saved.get(row["taskId"])
+                if not task or task["imageSha256"] != row["imageSha256"] or task["referenceAnswer"] != row["answer"]:
+                    errors.append(f"Redraw differs from the manifest: {entry['family']}/{row['view']}")
+                elif sha256((store.images/(task["id"]+".png")).read_bytes()).hexdigest() != task["imageSha256"]:
+                    errors.append("Redraw input hash mismatch "+task["id"])
+        checks.append(dict(requirement="Understanding study: saved redraws match their frozen manifest",
+                           status="passed" if not errors else "failed", detail="; ".join(errors[:5]) or understanding.STUDY))
     route_evidence = []
     for run in investigations(store,PRIMARY):
         if run["kind"]!="route" or not run["model"].startswith("local/"):
@@ -127,6 +147,7 @@ def inspect(store):
             example=dict(taskId=invalid["taskId"],explanation=invalid["result"]["explanation"]) if invalid else None,
         ))
     return dict(primary=PRIMARY,pilot=PILOT,holdout=HOLDOUT,hosted=HOSTED,routeEvidence=route_evidence,
+        pixelReadback=dict(checked=pixels["checked"],agreed=pixels["agreed"]),
         studies=studies,hostedPair=hosted_pair_metrics(store.tasks(HOSTED),store.evaluations(HOSTED)),experiments=experiments,checks=checks,
         frontierStatus="The organizers publish no list of accepted models, so acceptance as frontier is their decision. Mistral Large 4 (about 1T parameters) scored 16/16 on the frozen benchmark and its holdout, and several other hosted and local models are saved. Closed frontier models were not run because their APIs need paid access.",
         weights={"Working Implementation":25,"Accuracy & Validation":25,"Meaningful Variation":20,"Originality & Engineering":15,"Practical Impact & Clarity":15})

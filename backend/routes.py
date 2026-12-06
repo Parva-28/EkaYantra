@@ -254,11 +254,12 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
         return json.loads(path.read_text(encoding="utf-8"))
 
     @router.get("/studies/{slug}")
-    def saved_study(slug: Literal["cross-family", "difficulty-sweep"]):
+    def saved_study(slug: Literal["cross-family", "difficulty-sweep", "understanding"]):
         import json
         path=Path(__file__).resolve().parent.parent / "submission" / f"{slug}-results.json"
         if not path.is_file():
-            raise HTTPException(503, "Generate the report using python -m backend.cross_family --report.")
+            module = "understanding" if slug == "understanding" else "cross_family"
+            raise HTTPException(503, f"Generate the report using python -m backend.{module} --report.")
         return json.loads(path.read_text(encoding="utf-8"))
 
     @router.get("/health")

@@ -1,0 +1,1209 @@
+{
+  "study": "understanding-v1",
+  "source": "cross-family-v1",
+  "manifestFingerprint": "ec3fb32dec3acb49be0f785f587464daceba424ad41760241780e1f0bd91a8e4",
+  "questionTypes": 36,
+  "originals": 144,
+  "redraws": {
+    "total": 256,
+    "sameAnswer": 170,
+    "changedAnswer": 86
+  },
+  "textFamilies": [
+    "bar-pie-charts",
+    "financial-charts",
+    "flowcharts",
+    "geometry-grids",
+    "lab-reports",
+    "network-diagrams",
+    "object-scenes",
+    "river-gauges",
+    "table-grids"
+  ],
+  "models": [
+    {
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "tasks": 28,
+      "coverage": {
+        "tasks": 144,
+        "scored": 28
+      },
+      "accuracy": {
+        "n": 28,
+        "of": 28,
+        "rate": 1.0,
+        "ci": [
+          0.879,
+          1.0
+        ]
+      },
+      "understanding": {
+        "n": 28,
+        "of": 28,
+        "rate": 1.0,
+        "ci": [
+          0.879,
+          1.0
+        ]
+      },
+      "keptAnswer": {
+        "n": 44,
+        "of": 44,
+        "rate": 1.0,
+        "ci": [
+          0.92,
+          1.0
+        ]
+      },
+      "keptAnswerChanged": {
+        "n": 0,
+        "of": 44,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.08
+        ]
+      },
+      "followedChange": {
+        "n": 20,
+        "of": 20,
+        "rate": 1.0,
+        "ci": [
+          0.839,
+          1.0
+        ]
+      },
+      "repeatedOldAnswer": {
+        "n": 0,
+        "of": 20,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.161
+        ]
+      },
+      "noiseFloor": {
+        "n": 0,
+        "of": 0,
+        "rate": null,
+        "ci": null
+      },
+      "seeOrReason": null,
+      "seeOrReasonByFamily": {},
+      "cells": {
+        "bar-pie-charts|Axes swapped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Largest swapped": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": false
+        },
+        "bar-pie-charts|Reordered": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Rotated start": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "financial-charts|As columns": {
+          "n": 12,
+          "right": 12,
+          "sameAnswer": true
+        },
+        "financial-charts|OHLC bars": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "financial-charts|One session flipped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "financial-charts|Sessions reordered": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "financial-charts|Time reversed": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "financial-charts|Values exchanged": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "geometry-grids|Reflected": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "geometry-grids|Turned": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        }
+      }
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "tasks": 76,
+      "coverage": {
+        "tasks": 144,
+        "scored": 76
+      },
+      "accuracy": {
+        "n": 47,
+        "of": 76,
+        "rate": 0.618,
+        "ci": [
+          0.506,
+          0.719
+        ]
+      },
+      "understanding": {
+        "n": 33,
+        "of": 76,
+        "rate": 0.434,
+        "ci": [
+          0.329,
+          0.546
+        ]
+      },
+      "keptAnswer": {
+        "n": 57,
+        "of": 68,
+        "rate": 0.838,
+        "ci": [
+          0.733,
+          0.907
+        ]
+      },
+      "keptAnswerChanged": {
+        "n": 11,
+        "of": 68,
+        "rate": 0.162,
+        "ci": [
+          0.093,
+          0.267
+        ]
+      },
+      "followedChange": {
+        "n": 28,
+        "of": 34,
+        "rate": 0.824,
+        "ci": [
+          0.665,
+          0.917
+        ]
+      },
+      "repeatedOldAnswer": {
+        "n": 2,
+        "of": 34,
+        "rate": 0.059,
+        "ci": [
+          0.016,
+          0.191
+        ]
+      },
+      "noiseFloor": {
+        "n": 14,
+        "of": 57,
+        "rate": 0.246,
+        "ci": [
+          0.152,
+          0.371
+        ]
+      },
+      "seeOrReason": {
+        "both": 39,
+        "imageOnly": 8,
+        "misread": 9,
+        "neither": 5,
+        "total": 61
+      },
+      "seeOrReasonByFamily": {
+        "bar-pie-charts": {
+          "both": 9
+        },
+        "financial-charts": {
+          "both": 8,
+          "imageOnly": 3
+        },
+        "geometry-grids": {
+          "both": 2,
+          "misread": 2,
+          "neither": 3,
+          "imageOnly": 1
+        },
+        "lab-reports": {
+          "both": 4
+        },
+        "network-diagrams": {
+          "both": 7,
+          "misread": 7,
+          "imageOnly": 3,
+          "neither": 2
+        },
+        "table-grids": {
+          "both": 9,
+          "imageOnly": 1
+        }
+      },
+      "cells": {
+        "bar-pie-charts|Axes swapped": {
+          "n": 5,
+          "right": 5,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Largest swapped": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": false
+        },
+        "bar-pie-charts|Reordered": {
+          "n": 9,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Rotated start": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "financial-charts|As columns": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "financial-charts|OHLC bars": {
+          "n": 3,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "financial-charts|One session flipped": {
+          "n": 3,
+          "right": 2,
+          "sameAnswer": false
+        },
+        "financial-charts|Sessions reordered": {
+          "n": 3,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "financial-charts|Time reversed": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "financial-charts|Values exchanged": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "geometry-grids|Mirror recoloured": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "geometry-grids|Reflected": {
+          "n": 3,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "geometry-grids|Turned": {
+          "n": 3,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "lab-reports|New result": {
+          "n": 4,
+          "right": 3,
+          "sameAnswer": false
+        },
+        "lab-reports|Rows swapped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "network-diagrams|Link switched": {
+          "n": 4,
+          "right": 2,
+          "sameAnswer": false
+        },
+        "network-diagrams|Rearranged": {
+          "n": 10,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "table-grids|Cells swapped": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": false
+        },
+        "table-grids|Columns shuffled": {
+          "n": 8,
+          "right": 6,
+          "sameAnswer": true
+        },
+        "table-grids|Row values swapped": {
+          "n": 4,
+          "right": 3,
+          "sameAnswer": false
+        },
+        "table-grids|Rows shuffled": {
+          "n": 6,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "table-grids|Transposed": {
+          "n": 2,
+          "right": 1,
+          "sameAnswer": true
+        }
+      }
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "tasks": 76,
+      "coverage": {
+        "tasks": 144,
+        "scored": 76
+      },
+      "accuracy": {
+        "n": 51,
+        "of": 76,
+        "rate": 0.671,
+        "ci": [
+          0.559,
+          0.766
+        ]
+      },
+      "understanding": {
+        "n": 43,
+        "of": 76,
+        "rate": 0.566,
+        "ci": [
+          0.454,
+          0.671
+        ]
+      },
+      "keptAnswer": {
+        "n": 73,
+        "of": 80,
+        "rate": 0.912,
+        "ci": [
+          0.83,
+          0.957
+        ]
+      },
+      "keptAnswerChanged": {
+        "n": 7,
+        "of": 80,
+        "rate": 0.087,
+        "ci": [
+          0.043,
+          0.17
+        ]
+      },
+      "followedChange": {
+        "n": 34,
+        "of": 37,
+        "rate": 0.919,
+        "ci": [
+          0.787,
+          0.972
+        ]
+      },
+      "repeatedOldAnswer": {
+        "n": 3,
+        "of": 37,
+        "rate": 0.081,
+        "ci": [
+          0.028,
+          0.213
+        ]
+      },
+      "noiseFloor": {
+        "n": 14,
+        "of": 76,
+        "rate": 0.184,
+        "ci": [
+          0.113,
+          0.286
+        ]
+      },
+      "seeOrReason": {
+        "both": 41,
+        "neither": 20,
+        "imageOnly": 10,
+        "misread": 5,
+        "total": 76
+      },
+      "seeOrReasonByFamily": {
+        "bar-pie-charts": {
+          "both": 12
+        },
+        "financial-charts": {
+          "both": 12,
+          "neither": 1,
+          "imageOnly": 3
+        },
+        "geometry-grids": {
+          "misread": 1,
+          "neither": 6,
+          "both": 1,
+          "imageOnly": 4
+        },
+        "lab-reports": {
+          "both": 3,
+          "misread": 1
+        },
+        "network-diagrams": {
+          "neither": 13,
+          "both": 3,
+          "misread": 3,
+          "imageOnly": 1
+        },
+        "table-grids": {
+          "both": 10,
+          "imageOnly": 2
+        }
+      },
+      "cells": {
+        "bar-pie-charts|Axes swapped": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Largest swapped": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": false
+        },
+        "bar-pie-charts|Reordered": {
+          "n": 12,
+          "right": 12,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Rotated start": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "financial-charts|As columns": {
+          "n": 11,
+          "right": 11,
+          "sameAnswer": true
+        },
+        "financial-charts|OHLC bars": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "financial-charts|One session flipped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "financial-charts|Sessions reordered": {
+          "n": 4,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "financial-charts|Time reversed": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "financial-charts|Values exchanged": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "geometry-grids|Mirror recoloured": {
+          "n": 2,
+          "right": 1,
+          "sameAnswer": false
+        },
+        "geometry-grids|One tile removed": {
+          "n": 1,
+          "right": 1,
+          "sameAnswer": false
+        },
+        "geometry-grids|Reflected": {
+          "n": 5,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "geometry-grids|Turned": {
+          "n": 5,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "lab-reports|New result": {
+          "n": 3,
+          "right": 2,
+          "sameAnswer": false
+        },
+        "lab-reports|Rows swapped": {
+          "n": 3,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "network-diagrams|Link switched": {
+          "n": 3,
+          "right": 2,
+          "sameAnswer": false
+        },
+        "network-diagrams|Rearranged": {
+          "n": 4,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "table-grids|Cells swapped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "table-grids|Columns shuffled": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "table-grids|Row values swapped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "table-grids|Rows shuffled": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "table-grids|Transposed": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        }
+      }
+    },
+    {
+      "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+      "tasks": 144,
+      "coverage": {
+        "tasks": 144,
+        "scored": 144
+      },
+      "accuracy": {
+        "n": 69,
+        "of": 144,
+        "rate": 0.479,
+        "ci": [
+          0.399,
+          0.56
+        ]
+      },
+      "understanding": {
+        "n": 48,
+        "of": 144,
+        "rate": 0.333,
+        "ci": [
+          0.262,
+          0.414
+        ]
+      },
+      "keptAnswer": {
+        "n": 70,
+        "of": 82,
+        "rate": 0.854,
+        "ci": [
+          0.761,
+          0.914
+        ]
+      },
+      "keptAnswerChanged": {
+        "n": 12,
+        "of": 82,
+        "rate": 0.146,
+        "ci": [
+          0.086,
+          0.239
+        ]
+      },
+      "followedChange": {
+        "n": 40,
+        "of": 54,
+        "rate": 0.741,
+        "ci": [
+          0.611,
+          0.839
+        ]
+      },
+      "repeatedOldAnswer": {
+        "n": 13,
+        "of": 54,
+        "rate": 0.241,
+        "ci": [
+          0.146,
+          0.369
+        ]
+      },
+      "noiseFloor": {
+        "n": 4,
+        "of": 122,
+        "rate": 0.033,
+        "ci": [
+          0.013,
+          0.081
+        ]
+      },
+      "seeOrReason": {
+        "both": 25,
+        "imageOnly": 18,
+        "neither": 31,
+        "misread": 7,
+        "total": 81
+      },
+      "seeOrReasonByFamily": {
+        "bar-pie-charts": {
+          "both": 4,
+          "imageOnly": 8
+        },
+        "financial-charts": {
+          "both": 4,
+          "neither": 7,
+          "imageOnly": 5
+        },
+        "flowcharts": {
+          "neither": 4,
+          "imageOnly": 1
+        },
+        "geometry-grids": {
+          "both": 2,
+          "neither": 7,
+          "imageOnly": 1,
+          "misread": 2
+        },
+        "lab-reports": {
+          "both": 2,
+          "neither": 2
+        },
+        "network-diagrams": {
+          "misread": 4,
+          "imageOnly": 3,
+          "both": 1,
+          "neither": 6
+        },
+        "object-scenes": {
+          "neither": 1,
+          "both": 2,
+          "misread": 1
+        },
+        "river-gauges": {
+          "neither": 2,
+          "both": 2
+        },
+        "table-grids": {
+          "both": 8,
+          "neither": 2
+        }
+      },
+      "cells": {
+        "access-plans|Routes swapped": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "air-stations|Stations reordered": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "bar-pie-charts|Axes swapped": {
+          "n": 8,
+          "right": 7,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Largest swapped": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": false
+        },
+        "bar-pie-charts|Reordered": {
+          "n": 12,
+          "right": 12,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Rotated start": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "chest-phantoms|Moved vertically": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "chest-phantoms|Other side": {
+          "n": 4,
+          "right": 3,
+          "sameAnswer": false
+        },
+        "cold-chain|Time reversed": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "earthquakes|Gain halved": {
+          "n": 3,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "earthquakes|Shifted 10 s": {
+          "n": 3,
+          "right": 1,
+          "sameAnswer": false
+        },
+        "electricity|As columns": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": true
+        },
+        "financial-charts|As columns": {
+          "n": 9,
+          "right": 6,
+          "sameAnswer": true
+        },
+        "financial-charts|Time reversed": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "financial-charts|Values exchanged": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "flood-maps|Flood moved": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "flood-maps|Roads relabelled": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "flowcharts|Right to left": {
+          "n": 1,
+          "right": 1,
+          "sameAnswer": true
+        },
+        "geometry-grids|Mirror recoloured": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "geometry-grids|Reflected": {
+          "n": 3,
+          "right": 0,
+          "sameAnswer": true
+        },
+        "geometry-grids|Turned": {
+          "n": 3,
+          "right": 0,
+          "sameAnswer": true
+        },
+        "inspection|Sockets reordered": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "lab-reports|New result": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "lab-reports|Rows swapped": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "network-diagrams|Link switched": {
+          "n": 3,
+          "right": 1,
+          "sameAnswer": false
+        },
+        "network-diagrams|Rearranged": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "object-scenes|Flipped": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "object-scenes|Mirrored": {
+          "n": 2,
+          "right": 1,
+          "sameAnswer": true
+        },
+        "object-scenes|One removed": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": false
+        },
+        "river-gauges|In feet": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "river-gauges|Level changed": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "solar-thermal|Panels reordered": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "table-grids|Cells swapped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "table-grids|Columns shuffled": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "table-grids|Row values swapped": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "table-grids|Rows shuffled": {
+          "n": 8,
+          "right": 8,
+          "sameAnswer": true
+        },
+        "table-grids|Transposed": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "water-reports|Samples reordered": {
+          "n": 3,
+          "right": 3,
+          "sameAnswer": false
+        }
+      }
+    },
+    {
+      "model": "local/SmolVLM-500M-Instruct-Q8_0",
+      "tasks": 144,
+      "coverage": {
+        "tasks": 144,
+        "scored": 144
+      },
+      "accuracy": {
+        "n": 50,
+        "of": 144,
+        "rate": 0.347,
+        "ci": [
+          0.274,
+          0.428
+        ]
+      },
+      "understanding": {
+        "n": 18,
+        "of": 144,
+        "rate": 0.125,
+        "ci": [
+          0.081,
+          0.189
+        ]
+      },
+      "keptAnswer": {
+        "n": 48,
+        "of": 60,
+        "rate": 0.8,
+        "ci": [
+          0.682,
+          0.882
+        ]
+      },
+      "keptAnswerChanged": {
+        "n": 12,
+        "of": 60,
+        "rate": 0.2,
+        "ci": [
+          0.118,
+          0.318
+        ]
+      },
+      "followedChange": {
+        "n": 10,
+        "of": 36,
+        "rate": 0.278,
+        "ci": [
+          0.158,
+          0.44
+        ]
+      },
+      "repeatedOldAnswer": {
+        "n": 24,
+        "of": 36,
+        "rate": 0.667,
+        "ci": [
+          0.503,
+          0.798
+        ]
+      },
+      "noiseFloor": {
+        "n": 0,
+        "of": 136,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.027
+        ]
+      },
+      "seeOrReason": {
+        "imageOnly": 20,
+        "neither": 53,
+        "misread": 8,
+        "both": 13,
+        "total": 94
+      },
+      "seeOrReasonByFamily": {
+        "bar-pie-charts": {
+          "imageOnly": 8,
+          "neither": 3,
+          "misread": 1
+        },
+        "financial-charts": {
+          "both": 4,
+          "imageOnly": 2,
+          "neither": 10
+        },
+        "flowcharts": {
+          "neither": 7,
+          "both": 1
+        },
+        "geometry-grids": {
+          "both": 3,
+          "neither": 8,
+          "imageOnly": 1
+        },
+        "lab-reports": {
+          "imageOnly": 2,
+          "neither": 1,
+          "misread": 1
+        },
+        "network-diagrams": {
+          "neither": 7,
+          "both": 3,
+          "imageOnly": 2,
+          "misread": 2
+        },
+        "object-scenes": {
+          "neither": 12
+        },
+        "river-gauges": {
+          "misread": 2,
+          "imageOnly": 2
+        },
+        "table-grids": {
+          "imageOnly": 3,
+          "both": 2,
+          "neither": 5,
+          "misread": 2
+        }
+      },
+      "cells": {
+        "access-plans|Routes swapped": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "air-stations|Stations reordered": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "bar-pie-charts|Axes swapped": {
+          "n": 5,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Largest swapped": {
+          "n": 7,
+          "right": 4,
+          "sameAnswer": false
+        },
+        "bar-pie-charts|Reordered": {
+          "n": 8,
+          "right": 5,
+          "sameAnswer": true
+        },
+        "bar-pie-charts|Rotated start": {
+          "n": 3,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "chest-phantoms|Moved vertically": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "chest-phantoms|Other side": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "cold-chain|Time reversed": {
+          "n": 4,
+          "right": 1,
+          "sameAnswer": true
+        },
+        "earthquakes|Gain halved": {
+          "n": 1,
+          "right": 1,
+          "sameAnswer": true
+        },
+        "earthquakes|Shifted 10 s": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "financial-charts|As columns": {
+          "n": 6,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "financial-charts|Time reversed": {
+          "n": 4,
+          "right": 2,
+          "sameAnswer": false
+        },
+        "financial-charts|Values exchanged": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "flood-maps|Flood moved": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "flood-maps|Roads relabelled": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "flowcharts|Right to left": {
+          "n": 1,
+          "right": 1,
+          "sameAnswer": true
+        },
+        "geometry-grids|Mirror recoloured": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "geometry-grids|Reflected": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "geometry-grids|Turned": {
+          "n": 4,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "inspection|Sockets reordered": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "lab-reports|New result": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "lab-reports|Rows swapped": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "network-diagrams|Link switched": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "network-diagrams|Rearranged": {
+          "n": 5,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "river-gauges|In feet": {
+          "n": 2,
+          "right": 2,
+          "sameAnswer": true
+        },
+        "river-gauges|Level changed": {
+          "n": 2,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "solar-thermal|Panels reordered": {
+          "n": 2,
+          "right": 1,
+          "sameAnswer": true
+        },
+        "table-grids|Cells swapped": {
+          "n": 4,
+          "right": 3,
+          "sameAnswer": false
+        },
+        "table-grids|Columns shuffled": {
+          "n": 1,
+          "right": 1,
+          "sameAnswer": true
+        },
+        "table-grids|Row values swapped": {
+          "n": 1,
+          "right": 0,
+          "sameAnswer": false
+        },
+        "table-grids|Rows shuffled": {
+          "n": 5,
+          "right": 4,
+          "sameAnswer": true
+        },
+        "table-grids|Transposed": {
+          "n": 4,
+          "right": 3,
+          "sameAnswer": true
+        },
+        "water-reports|Samples reordered": {
+          "n": 2,
+          "right": 1,
+          "sameAnswer": false
+        }
+      }
+    }
+  ]
+}

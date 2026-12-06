@@ -199,30 +199,40 @@ def run(store, selected, study=CROSS):
             if sent_any:
                 time.sleep(spec["pause"])  # keep provider pacing across experiment boundaries too
             sent_any = True
-            record = new_evaluation(store.experiment(eid), model, spec["provider"], dict(spec["settings"]))
-            # The run's database lease must outlast its slowest single request, or a long reply marks the run interrupted.
-            record.update(providerApi="chat/completions", study=study.name, trackInFlight=True,
-                          leaseSeconds=spec.get("timeout", 75) + 90, formatRevision=format_revision(entry["questionType"]))
-            revision = format_revision(entry["questionType"])
-            attempt = len(previous) + 1
-            saved, created = store.enqueue_evaluation(
-                record, f"{study.name}:{model}:attempt{attempt}" + (f":format{revision}" if revision > 1 else ""))
-            if created:
-                run_evaluation(store, spec["adapter"](), saved, pause_seconds=spec["pause"],
-                               request_timeout=spec.get("timeout", 75))
-            final = next(r for r in store.evaluations(eid) if r["id"] == saved["id"])
+            final = evaluate_experiment(store, spec, model, eid, study.name, entry["questionType"], len(previous) + 1)
             print(f"{model}: {label} {final['status']} {final['summary']}", flush=True)
             if final["status"] == "completed":
                 consecutive_failures = 0
                 continue
-            error = next((r.get("error") for r in final["results"] if r.get("error")), "incomplete")
             consecutive_failures += 1
-            # A dropped connection or timeout is transient; quota, access and unknown errors are not.
-            transient = "timed out" in error or "Could not reach" in error or error == "incomplete"
-            if not transient or consecutive_failures >= 3:
+            error, stop = provider_failure(final, consecutive_failures)
+            if stop:
                 print(f"{model}: stopped after a provider error. {error} Re-run later to continue.", flush=True)
                 break
             print(f"{model}: {error} Continuing with the next set; the failed one is retried in a later pass.", flush=True)
+
+
+def evaluate_experiment(store, spec, model, eid, study_name, kind, attempt, extra_settings=None):
+    """One saved, resumable attempt of one model on one experiment. Returns the final run record."""
+    settings = dict(spec["settings"], **(extra_settings or {}))
+    record = new_evaluation(store.experiment(eid), model, spec["provider"], settings)
+    revision = format_revision(kind)
+    # The run's database lease must outlast its slowest single request, or a long reply marks the run interrupted.
+    record.update(providerApi="chat/completions", study=study_name, trackInFlight=True,
+                  leaseSeconds=spec.get("timeout", 75) + 90, formatRevision=revision)
+    saved, created = store.enqueue_evaluation(
+        record, f"{study_name}:{model}:attempt{attempt}" + (f":format{revision}" if revision > 1 else ""))
+    if created:
+        run_evaluation(store, spec["adapter"](), saved, pause_seconds=spec["pause"], request_timeout=spec.get("timeout", 75))
+    return next(r for r in store.evaluations(eid) if r["id"] == saved["id"])
+
+
+def provider_failure(final, consecutive_failures):
+    """The first error of an unfinished run, and whether the whole model should stop for now."""
+    error = next((r.get("error") for r in final["results"] if r.get("error")), "incomplete")
+    # A dropped connection or timeout is transient; quota, access and unknown errors are not.
+    transient = "timed out" in error or "Could not reach" in error or error == "incomplete"
+    return error, not transient or consecutive_failures >= 3
 
 
 def rescore(store, reason, study=CROSS):

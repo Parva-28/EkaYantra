@@ -4,7 +4,8 @@ Each view changes how a saved task is drawn (horizontal bars, a transposed table
 facing the other way) or reorders what the image shows. The view's answer key is derived
 from the change itself, never from the solver, so the family's two verifiers still check
 it independently. A view that fails the layout check or verification is not offered.
-These views are for display only; no model was evaluated on them.
+The workspace shows them for display. The Understanding study (backend/understanding.py)
+saves the same redraws as tasks and scores models on them.
 """
 from __future__ import annotations
 
@@ -17,8 +18,10 @@ from copy import deepcopy
 from decimal import Decimal
 from typing import Callable, Optional, Tuple
 
+from .comparison import _rearrange
 from .families import river_gauges
 from .families.bar_pie import bar_pie_question
+from .families.networks import independent_bfs
 from .rendering import check_layout, render_question
 from .verification import VerificationError, verify_saved_graph
 
@@ -338,13 +341,154 @@ def _access_swap(spec, rng):
         "Upper and lower routes swapped. The answer stays the same."
 
 
+# Answer-changing redraws. Each changes one visible fact, so a model that reads the image must change its answer.
+
+def _bar_winner(spec, rng):
+    if spec["questionType"] not in ("bar-comparison", "pie-share"):
+        return None
+    key = "shares" if spec["questionType"] == "pie-share" else "values"
+    values = spec[key]
+    top = values.index(max(values))
+    other = rng.choice([i for i in range(len(values)) if values[i] != values[top]])
+    swapped = list(values)
+    swapped[top], swapped[other] = swapped[other], swapped[top]
+    what = "slice" if key == "shares" else "bar"
+    return dict(spec, **{key: swapped}), \
+        f"{spec['categories'][top]} and {spec['categories'][other]} swap values, so the largest {what} is now {spec['categories'][other]}."
+
+
+def _chart_reverse(spec, rng):
+    if spec["questionType"] != "trend":
+        return None
+    series = [dict(row, values=list(reversed(row["values"]))) for row in spec["series"]]
+    return dict(spec, series=series), "The same values in reverse order, so the series now ends where it started."
+
+
+def _chart_data_swap(spec, rng):
+    if spec["questionType"] != "comparison":
+        return None
+    first, second = spec["series"]
+    series = [dict(first, values=second["values"]), dict(second, values=first["values"])]
+    return dict(spec, series=series), "The two series exchange their values, so the other series now has the higher peak."
+
+
+def _candle_flip(spec, rng):
+    if spec["questionType"] != "candlestick":
+        return None
+    bearish = [i for i, c in enumerate(spec["candles"]) if c["close"] < c["open"]]
+    if not bearish:
+        return None
+    pick = rng.choice(bearish)
+    candles = [dict(c, open=c["close"], close=c["open"]) if i == pick else c for i, c in enumerate(spec["candles"])]
+    return dict(spec, candles=candles), \
+        f"Session {spec['candles'][pick]['label']} now closes where it opened, so it turns bullish and the count goes up by one."
+
+
+def _table_swap_cell(spec, rng):
+    if spec["questionType"] != "cell-lookup":
+        return None
+    row, col = spec["targetRow"], spec["targetCol"]
+    target = spec["cells"][row][col]
+    others = [(r, c) for r, line in enumerate(spec["cells"]) for c, value in enumerate(line)
+              if value != target and (r, c) != (row, col)]
+    r, c = rng.choice(others)
+    cells = [list(line) for line in spec["cells"]]
+    cells[row][col], cells[r][c] = cells[r][c], cells[row][col]
+    return dict(spec, cells=cells), "Two cells exchange values, so the asked cell now shows a different number."
+
+
+def _table_swap_rows(spec, rng):
+    if spec["questionType"] != "row-aggregate":
+        return None
+    totals = [sum(line) for line in spec["cells"]]
+    top = totals.index(max(totals))
+    other = rng.choice([i for i in range(len(totals)) if i != top])
+    cells = [list(line) for line in spec["cells"]]
+    cells[top], cells[other] = cells[other], cells[top]
+    return dict(spec, cells=cells), \
+        f"{spec['rowHeaders'][top]} and {spec['rowHeaders'][other]} exchange their values, so the highest total moves."
+
+
+def _grid_remove_tile(spec, rng):
+    if spec["questionType"] != "grid-area":
+        return None
+    cells = [tuple(c) for c in spec["shaded"]]
+    order = list(range(len(cells)))
+    rng.shuffle(order)
+    for index in order:
+        rest = [c for i, c in enumerate(cells) if i != index]
+        seen, frontier = {rest[0]}, [rest[0]]
+        while frontier:
+            r, c = frontier.pop()
+            for step in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if step in rest and step not in seen:
+                    seen.add(step)
+                    frontier.append(step)
+        if len(seen) == len(rest):
+            return dict(spec, shaded=[list(c) for c in rest]), "One shaded tile is removed, so the area is one less."
+    return None
+
+
+GRID_COLOURS = ("Teal", "Coral", "Amber", "Blue")
+
+
+def _grid_recolour(spec, rng):
+    if spec["questionType"] != "grid-symmetry":
+        return None
+    n = spec["size"]
+    row, col = spec["missing"]
+    old = spec["matrix"][row][n - 1 - col]
+    new = rng.choice([c for c in GRID_COLOURS if c != old])
+    matrix = [list(line) for line in spec["matrix"]]
+    matrix[row][n - 1 - col] = new
+    return dict(spec, matrix=matrix, expectedMirrorColor=new), \
+        f"The mirror cell of '?' is repainted {new}, so the colour needed at '?' changes from {old} to {new}."
+
+
+def _scene_remove(spec, rng):
+    if spec["questionType"] != "counting":
+        return None
+    matching = [o for o in spec["objects"] if o["color"] == spec["targetColor"] and o["shape"] == spec["targetShape"]]
+    if len(matching) < 2:
+        return None
+    gone = rng.choice(matching)["id"]
+    return dict(spec, objects=[o for o in spec["objects"] if o["id"] != gone]), \
+        f"One {spec['targetColor'].lower()} {spec['targetShape']} is removed, so the count drops by one."
+
+
+def _network_rearrange(spec, rng):
+    return _rearrange(spec), "The same devices and links drawn in a different layout. The answer stays the same."
+
+
+def _network_link(spec, rng):
+    if spec["questionType"] not in ("reachability", "failover-route") or spec.get("directed"):
+        return None
+    reachable = independent_bfs(spec)["reachable"]
+    labels = {node["id"]: node["label"] for node in spec["nodes"]}
+    candidates = [e["id"] for e in spec["edges"] if (e["status"] == "active") == reachable and not e.get("markedFailed")]
+    rng.shuffle(candidates)
+    for link in candidates:
+        edges = [dict(e, status="failed" if reachable else "active") if e["id"] == link else e for e in spec["edges"]]
+        changed = dict(spec, edges=edges)
+        if independent_bfs(changed)["reachable"] != reachable:
+            edge = next(e for e in spec["edges"] if e["id"] == link)
+            state, old, new = ("down", "Yes", "No") if reachable else ("working", "No", "Yes")
+            return changed, (f"The link between {labels[edge['from']]} and {labels[edge['to']]} is now {state}, "
+                             f"so the answer moves from {old} to {new}.")
+    return None
+
+
 VIEWS = {
+    "network-diagrams": [("rearranged", "Rearranged", _network_rearrange), ("link", "Link switched", _network_link)],
     "bar-pie-charts": [("horizontal", "Axes swapped", _bar_horizontal), ("rotated", "Rotated start", _pie_rotate),
-                       ("reordered", "Reordered", _bar_reorder)],
+                       ("reordered", "Reordered", _bar_reorder), ("winner", "Largest swapped", _bar_winner)],
     "financial-charts": [("bars", "As columns", _chart_bars), ("swapped", "Series swapped", _chart_swap),
-                         ("ohlc", "OHLC bars", _candle_ohlc), ("sessions", "Sessions reordered", _candle_reorder)],
+                         ("ohlc", "OHLC bars", _candle_ohlc), ("sessions", "Sessions reordered", _candle_reorder),
+                         ("reversed", "Time reversed", _chart_reverse), ("data-swapped", "Values exchanged", _chart_data_swap),
+                         ("bullish", "One session flipped", _candle_flip)],
     "table-grids": [("transposed", "Transposed", _table_transpose), ("rows", "Rows shuffled", _table_rows),
-                    ("columns", "Columns shuffled", _table_columns)],
+                    ("columns", "Columns shuffled", _table_columns), ("cells", "Cells swapped", _table_swap_cell),
+                    ("totals", "Row values swapped", _table_swap_rows)],
     "vehicle-blueprints": [("facing-right", "Facing right", _vehicle_flip), ("relabelled", "Relabelled", _relabel)],
     "house-blueprints": [("rooms", "Rooms reordered", _reorder_with_labels(("widths", "labels"))),
                          ("relabelled", "Relabelled", _relabel)],
@@ -352,9 +496,11 @@ VIEWS = {
                      ("relabelled", "Relabelled", _relabel)],
     "circuit-schematics": [("pins", "Pins reassigned", _circuit_pins)],
     "inventory-reports": [("sorted", "Sorted by SKU", _inventory_sorted)],
-    "geometry-grids": [("turned", "Turned", _grid_turn), ("reflected", "Reflected", _grid_reflect)],
+    "geometry-grids": [("turned", "Turned", _grid_turn), ("reflected", "Reflected", _grid_reflect),
+                       ("tile", "One tile removed", _grid_remove_tile), ("recoloured", "Mirror recoloured", _grid_recolour)],
     "flowcharts": [("mirrored", "Right to left", _flow_mirror)],
-    "object-scenes": [("mirrored", "Mirrored", _scene_mirror), ("flipped", "Flipped", _scene_flip)],
+    "object-scenes": [("mirrored", "Mirrored", _scene_mirror), ("flipped", "Flipped", _scene_flip),
+                      ("removed", "One removed", _scene_remove)],
     "water-reports": [("samples", "Samples reordered", _letters_moved("values", "Samples"))],
     "air-stations": [("stations", "Stations reordered", _letters_moved("values", "Readings"))],
     "solar-thermal": [("panels", "Panels reordered", _letters_moved("values", "Panels"))],
@@ -434,6 +580,39 @@ def build_views(task: dict) -> list[dict]:
                       "question": _question(changed, task.get("question", "")),
                       "answer": answer, "sameAnswer": answer.lower() == original.lower()})
     return views
+
+
+REDRAW_MODE = "redraws"
+
+
+def redraw_entries(tasks: list[dict]) -> list[tuple[dict, dict]]:
+    """Every verified redraw of the given saved tasks, as (spec, link) pairs ready to be saved as tasks.
+
+    The link records the original task, which redraw it is, and whether the verified answer is unchanged.
+    """
+    entries = []
+    for task in tasks:
+        spec = task.get("diagram") or {}
+        for view_id, label, transform in VIEWS.get(task.get("family"), []):
+            try:
+                result = transform(deepcopy(spec), random.Random(f"{task['id']}/{view_id}"))
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if not result:
+                continue
+            changed, note = result
+            evidence = _verify(changed)
+            if evidence is None:
+                continue
+            answer = str(evidence.get("primaryAnswer", ""))
+            entries.append((changed, dict(originalTaskId=task["id"], view=view_id, label=label, note=note,
+                                          originalAnswer=str(task.get("referenceAnswer", "")),
+                                          sameAnswer=answer.lower() == str(task.get("referenceAnswer", "")).lower())))
+    return entries
+
+
+def redraw_question(spec: dict, question: str) -> str:
+    return _question(spec, question)
 
 
 def task_views(task: dict) -> list[dict]:

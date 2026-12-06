@@ -1,0 +1,2599 @@
+{
+  "study": "understanding-v1",
+  "source": "cross-family-v1",
+  "combinations": [
+    {
+      "family": "access-plans",
+      "questionType": "access-route",
+      "sourceExperimentId": "0e2ba119dec34948a274b48579497ab7",
+      "redrawExperimentId": "ff43009a9e9e4f3985cdf18af938b252",
+      "redraws": [
+        {
+          "taskId": "feea45d439f14c5aa811fef0b8bef0b8",
+          "imageSha256": "7ea96e035ee64d9d2082c3467f1ac42576f81bb21a0c31046e50b527280d1cbc",
+          "answer": "No",
+          "originalTaskId": "8a6ab8bf449b447b964b77e480ecdbbe",
+          "view": "swapped",
+          "label": "Routes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "58606398662b42479ce66a6fd6420db3",
+          "imageSha256": "53d2139c36484b8b46bf117d3622daf7453f4f19b3f4440fa8a165c480db262d",
+          "answer": "Yes",
+          "originalTaskId": "8bc513eb1fde4017acbcfe556671a8f6",
+          "view": "swapped",
+          "label": "Routes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "4cc2c6fe87354b558852dcec2fcf5f34",
+          "imageSha256": "026623866e9d22d193234d96e31348f7afc03088f1c21e84fa8e336a0ba50adf",
+          "answer": "No",
+          "originalTaskId": "209f6b9a8d2341e89df3185d4e0d9dde",
+          "view": "swapped",
+          "label": "Routes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "4b03ad0f17e647fda9446d2240674699",
+          "imageSha256": "d033895c17a461d051a860fb5576db9624107823236117da364986b284360914",
+          "answer": "Yes",
+          "originalTaskId": "807c2d142bb14d97a61cc2e48e7177c1",
+          "view": "swapped",
+          "label": "Routes swapped",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "air-stations",
+      "questionType": "air-highest",
+      "sourceExperimentId": "fef2ec6e57574438b586e425556c5f1e",
+      "redrawExperimentId": "2cd3d17968d247d6b177c11b29c8aabe",
+      "redraws": [
+        {
+          "taskId": "e3f3527bb20d4acc90e04468781ab35a",
+          "imageSha256": "bb23c071e151ea69fbfb626935f8d4f610763b37640ccafb3415cb151148a59f",
+          "answer": "A",
+          "originalTaskId": "c36d5da5536644f69ea70b9ad9ce9a16",
+          "view": "stations",
+          "label": "Stations reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "143e78a7b5254d76b93cb514aebed0d1",
+          "imageSha256": "da54b9bfba186841de72dccbb911d4214f9d03c9c042031ab3a2946a9c485ee6",
+          "answer": "C",
+          "originalTaskId": "85c185ca289d4c6f8cdb66346b9545d6",
+          "view": "stations",
+          "label": "Stations reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "3daf4d8476f04c33889bc97e6e8f11c0",
+          "imageSha256": "9a5c90496eb30515321f1c2615a0c3057b65a095a971e90b26cb550f565e21c9",
+          "answer": "C",
+          "originalTaskId": "cfebf834efa4413fbbebf862a0cafa71",
+          "view": "stations",
+          "label": "Stations reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "1c97a15ff7704217b922ecb28e66c4f3",
+          "imageSha256": "151f02d640548b6f687c9a2e029af3498a7fb167f0a4996473bb18493f5db8b9",
+          "answer": "B",
+          "originalTaskId": "d8937c98131d47be95da5b1cee67ba3f",
+          "view": "stations",
+          "label": "Stations reordered",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-comparison",
+      "sourceExperimentId": "76baee112a334b67812f1ec62ac064a6",
+      "redrawExperimentId": "a0bc27d34cb24a2d8f5372bff013a00b",
+      "redraws": [
+        {
+          "taskId": "b14538de274746f3abbf7cb4557a38b2",
+          "imageSha256": "9426d5fdc925d28a7983e80e52f13d43b4e45de330bd2873d87a6642beee41c5",
+          "answer": "East",
+          "originalTaskId": "cb0d6eaa946d457ab67ef43659ac3cd4",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "fac7728dfc0a4bffaea25fccc65c5cb4",
+          "imageSha256": "15921e56f7c52afdfb9b0700400c224b155772e9b2e66ca9285ac126f8b873c7",
+          "answer": "East",
+          "originalTaskId": "cb0d6eaa946d457ab67ef43659ac3cd4",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "1b9a679017f94ee19fd9d36b2b94231b",
+          "imageSha256": "9f6c839492275663478dc2aca95ddc179bc4e21fa9cefd5f72ceb91285243d51",
+          "answer": "South",
+          "originalTaskId": "cb0d6eaa946d457ab67ef43659ac3cd4",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "4904613fca384e4eb16469537032d7c3",
+          "imageSha256": "13716980be4ad04904a441c8ba79c4650df0f3a6d6e5f456ea261aa13c477032",
+          "answer": "West",
+          "originalTaskId": "76bc4c5b397f4974998bb6908f96c2f3",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "81e70e17d1be4aac91b2bcee379dc3b1",
+          "imageSha256": "a1715fccbe7c7b9ca22f341af3c51f7e0ca2e081c04055a1875c218df2331f7b",
+          "answer": "West",
+          "originalTaskId": "76bc4c5b397f4974998bb6908f96c2f3",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "094b5ce0ad40487e8d5da702b125aefb",
+          "imageSha256": "f886ebb07360ff8c7c8309052396e27368ffaff68290e3039d1042f42182dd07",
+          "answer": "East",
+          "originalTaskId": "76bc4c5b397f4974998bb6908f96c2f3",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "87e0426abcc341c490a546f361d7cff9",
+          "imageSha256": "04ed51889096e977be59a4fd68fe8fe3576dadef7ea00fbb2e5a0d504ceff073",
+          "answer": "East",
+          "originalTaskId": "c6e319dc64b0491dae3fa2d978b3cd76",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "2579a6e15ce341f9bb657da54721e4b4",
+          "imageSha256": "d972092220aae8ff9bc7d460309a12720ebf75071d2c766c901ef6767d0c0969",
+          "answer": "East",
+          "originalTaskId": "c6e319dc64b0491dae3fa2d978b3cd76",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "372b3029769541cf86ee904ebbfb88d9",
+          "imageSha256": "4dffa4d6a16de3df57ae6e9fd9a2b295128f3a47e3b2980f94fba99ae6c7c7b9",
+          "answer": "West",
+          "originalTaskId": "c6e319dc64b0491dae3fa2d978b3cd76",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "c8844202ca444e00b252e8cc836b7312",
+          "imageSha256": "bae32996c47c8ab26428211d0a8ef879f8b7feb09217d89938876ba4dbd35b58",
+          "answer": "East",
+          "originalTaskId": "e1124636c0194f7db01408dfc65bc6a2",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "10e214b7153443778e818b2a4ac0a544",
+          "imageSha256": "6e41fac4dcaae595fb851ef55d06d4072787c3cd5714622bf104bb6fb883a1c5",
+          "answer": "East",
+          "originalTaskId": "e1124636c0194f7db01408dfc65bc6a2",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "ce8ed8c6b7984fd9bf0da934080f3121",
+          "imageSha256": "ae16b1bd80ec05731597002a501f08d60469e964cadee89744f0a838cbed925e",
+          "answer": "South",
+          "originalTaskId": "e1124636c0194f7db01408dfc65bc6a2",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-difference",
+      "sourceExperimentId": "138fda39312141a99b3cfbfbfb7b6076",
+      "redrawExperimentId": "2ec54f436dae4c4d90f6c23a39913f6a",
+      "redraws": [
+        {
+          "taskId": "83c60c1aeeec47c6904b1be01cb9ac9b",
+          "imageSha256": "4ee35a05ab8fecf8056458e8aa1a3eb9d455ca5142611fc0cb298607fad45937",
+          "answer": "65",
+          "originalTaskId": "f6215d4a1e384e3dbb849f76cbbd6e5d",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "52faf33a39264582ae0e0cef6ea57c80",
+          "imageSha256": "30a96335bb49af512bc85c6288f9f41d00630a7f5e000d7c413228b927574e6b",
+          "answer": "65",
+          "originalTaskId": "f6215d4a1e384e3dbb849f76cbbd6e5d",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "4bce68f887fa462fa58e34b4be847b06",
+          "imageSha256": "b62aa1c9bceb67a4f512646161f2ac0e09cc3882df124075d4a3b1f7964a70ae",
+          "answer": "45",
+          "originalTaskId": "8435bb28c74744b78c82a175bf51000d",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "2787573828d949b8a8b03a5dc4f89e43",
+          "imageSha256": "3452e581c696d1644d1c24422c9cf2fafb3ac85dfa7851877faea0ad3c754873",
+          "answer": "45",
+          "originalTaskId": "8435bb28c74744b78c82a175bf51000d",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "884f443f268841e7a4227f0ec03ec3a6",
+          "imageSha256": "5d9528a5dd41bd9a610c97bfb195b9c5da478673c2fa0341456f09def32a25f9",
+          "answer": "45",
+          "originalTaskId": "1342db65c5a24a7fbce8d65c6f623cb2",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d8f9dbb07f6841a7a5561b5ad4a069fd",
+          "imageSha256": "2714507cc94358b86a227b52ece4734bdc1d1b97a858298b5914ddb081ecf735",
+          "answer": "45",
+          "originalTaskId": "1342db65c5a24a7fbce8d65c6f623cb2",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "3ab28003d0674d1babeeff198c85afee",
+          "imageSha256": "60beb88bdbc09601ef6b9c2c82dd25b25a1e7e41129eead4076a11a5928883d5",
+          "answer": "60",
+          "originalTaskId": "d85b4d27d9eb45cd9b2e61bf42b32e0c",
+          "view": "horizontal",
+          "label": "Axes swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "abe7ea9d7a214f558bfdeeeaef66b8dc",
+          "imageSha256": "2b9c361e8a9fd3c8bb5376a421f5bbebd21268d6932557d3c44dc204cf5f2349",
+          "answer": "60",
+          "originalTaskId": "d85b4d27d9eb45cd9b2e61bf42b32e0c",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "pie-share",
+      "sourceExperimentId": "2f54914d90b94eeb929a7f079982b306",
+      "redrawExperimentId": "5aaae9df022142ef89f5c562437714b7",
+      "redraws": [
+        {
+          "taskId": "05021cd6e0c548dc8258a3e0d5442b38",
+          "imageSha256": "3a7e2e058782b3c55d97d5475367c1f0912646e054481e6ee0d33bca63480c8e",
+          "answer": "Storage",
+          "originalTaskId": "be9a778500a14633b6cbce6999285649",
+          "view": "rotated",
+          "label": "Rotated start",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "c7314ea179ba46e49238d5be41ebea73",
+          "imageSha256": "677e9fdb82c501fe4e48c3efaa183b9e46b27f6ce51e02d08fa1b7fb608a013e",
+          "answer": "Storage",
+          "originalTaskId": "be9a778500a14633b6cbce6999285649",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "0b2ae33fdb5742c681c2126b48d455d7",
+          "imageSha256": "f7605e70548ee3ce5e41a61f206a9c287f435d3dbb42373d1a959b5dacab9118",
+          "answer": "Network",
+          "originalTaskId": "be9a778500a14633b6cbce6999285649",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "8e59b139e10340d39f4e93645b3920f4",
+          "imageSha256": "1957ba0b89baf5e61a0456334775a5b0c33f80b0c3194dceddb804fe90f0c9cb",
+          "answer": "Compute",
+          "originalTaskId": "c4d0d18fac404eab8d0e9188035d1dbd",
+          "view": "rotated",
+          "label": "Rotated start",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "dcab3e3288264d8382b7d4868fbed453",
+          "imageSha256": "dc95b636fe99962eb9fa94ad574ed0c9e8d0a3ef533717d8fd1d298d18756e2a",
+          "answer": "Compute",
+          "originalTaskId": "c4d0d18fac404eab8d0e9188035d1dbd",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "5aca838e9af64cdb9e32a698c1fc73da",
+          "imageSha256": "636c42576e7277d43648f8b25d7adb1ebbe5eba27ebef4a2196cf7a83be7eb68",
+          "answer": "Storage",
+          "originalTaskId": "c4d0d18fac404eab8d0e9188035d1dbd",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "1d23e607c10c4caa9c7226399f9c3207",
+          "imageSha256": "c483edd731b0a8b81cbaf518e5edd41778181da306533e713b0e9fc870e5e86a",
+          "answer": "Compute",
+          "originalTaskId": "fa20956d41164b7fbc692738968ed2fc",
+          "view": "rotated",
+          "label": "Rotated start",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "e001b7f1a8d743ce809b1a260114d2d6",
+          "imageSha256": "df2f48b2c0873eb8d63d272c39776de34b40e452c0bf1393854a10ab51588638",
+          "answer": "Compute",
+          "originalTaskId": "fa20956d41164b7fbc692738968ed2fc",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "ded1fda1114943daae8e38f07bb1ba06",
+          "imageSha256": "beecf731d90e3ae7773e587673a7625abd282547308b3170f4059e65984b394b",
+          "answer": "Storage",
+          "originalTaskId": "fa20956d41164b7fbc692738968ed2fc",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "f246e06e95b84a7f8f6bc6ce0342e571",
+          "imageSha256": "a4ba6d1e7c9721c4fbf0e1593ec1a1efc5d35f45731477cb0e90bfa74bb26413",
+          "answer": "Compute",
+          "originalTaskId": "291217e9f54642718328c07d535ff287",
+          "view": "rotated",
+          "label": "Rotated start",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "112e15f30bfd4af985f69d873da1b9ec",
+          "imageSha256": "78c8e75f451641327d9eadde8c1fa049f6ac9e17acf09a7cf809bd71741530bc",
+          "answer": "Compute",
+          "originalTaskId": "291217e9f54642718328c07d535ff287",
+          "view": "reordered",
+          "label": "Reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "820f738d0dc440be87ec13c60b350add",
+          "imageSha256": "91cc6cb3ebd3347e54d17fbbd264bdd85bc97f7e829e39132f2d0b1c266e72ba",
+          "answer": "Network",
+          "originalTaskId": "291217e9f54642718328c07d535ff287",
+          "view": "winner",
+          "label": "Largest swapped",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "chest-phantoms",
+      "questionType": "phantom-region",
+      "sourceExperimentId": "9f722f306aef4caf8715f0e40c667cea",
+      "redrawExperimentId": "d9675ecad065462faefee87dc18dee95",
+      "redraws": [
+        {
+          "taskId": "90aea9f6a88542d2a67615ecd0693953",
+          "imageSha256": "658b6382733ffcdfba879b2b403e48bbe965c09559996a5baa06aa9354a88b1b",
+          "answer": "B",
+          "originalTaskId": "792cf651ba8f4763acc0240cb010573f",
+          "view": "side",
+          "label": "Other side",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "50e7828c88a8454195a89cbc364ec28f",
+          "imageSha256": "c80d878246816f25180adc3318d256daeee6eeaf9392b90828a33c9030e8dcc7",
+          "answer": "A",
+          "originalTaskId": "792cf651ba8f4763acc0240cb010573f",
+          "view": "height",
+          "label": "Moved vertically",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "670e55e52ec346c7bf6f1f868fd0b81a",
+          "imageSha256": "dab6cfa2c1fc646eef57ad3ed3ebf748a7fd854ec4b0e99fc0d2625b3f647411",
+          "answer": "A",
+          "originalTaskId": "84b2830a158e4f23ba68a3a60709e8db",
+          "view": "side",
+          "label": "Other side",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "96251d86c8f74b64a068149fd952a1be",
+          "imageSha256": "f11cd04430b1b35ec9adfe4c2fc7b6a8930c8cb0a3be236e30c9fed6a55c930c",
+          "answer": "B",
+          "originalTaskId": "84b2830a158e4f23ba68a3a60709e8db",
+          "view": "height",
+          "label": "Moved vertically",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "2a72588403844150bdea46d2a183f4f5",
+          "imageSha256": "e1e0b0551afdd6888f29856ce8516de1602a72e42b2e80062a06274be15b92d7",
+          "answer": "B",
+          "originalTaskId": "de0e0b65fadc4722bd778824e22e3516",
+          "view": "side",
+          "label": "Other side",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "af805a9cfa394221865895263586a911",
+          "imageSha256": "91dc8a12ed290e66a6b8fa82501ad7da57b462df57f5280fbfc973c5865cf3e3",
+          "answer": "A",
+          "originalTaskId": "de0e0b65fadc4722bd778824e22e3516",
+          "view": "height",
+          "label": "Moved vertically",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "1dd863cd602f4fbe8406837c5dcc2262",
+          "imageSha256": "205ff019962f6905d3a8e977db4d241aa71400236ea8b56099a5c5cfa85f2e06",
+          "answer": "A",
+          "originalTaskId": "65c4863cb4374575b83d4eb2a8148746",
+          "view": "side",
+          "label": "Other side",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "3e1509404ed84dcea99e52ba46c8477c",
+          "imageSha256": "3e61814a051aaae1b9640abdf424e077b2f8f1c0e5271ebf18070db17452bb1f",
+          "answer": "B",
+          "originalTaskId": "65c4863cb4374575b83d4eb2a8148746",
+          "view": "height",
+          "label": "Moved vertically",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "cold-chain",
+      "questionType": "cold-duration",
+      "sourceExperimentId": "940ad378fe59400f886e5ad484f74b3f",
+      "redrawExperimentId": "0a6e5b11aa0740658241a1c30e083f25",
+      "redraws": [
+        {
+          "taskId": "304776e16f424279bc7abac4b68eef60",
+          "imageSha256": "5830fb1c7713168a4b8850b7e65a062b786be5d6a01841778a7baf63ccf82a1b",
+          "answer": "No",
+          "originalTaskId": "1bd8145b5a664869a8314ed821ec1059",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "a75a7880098940188d8826176b396103",
+          "imageSha256": "74c01a08d73878f4ae90d818190677630bd48c3711589867f62f7f6f418594ff",
+          "answer": "Yes",
+          "originalTaskId": "555f7bdd5461407182007575c117a159",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "7a98245acf914f46a000f9fada3f8550",
+          "imageSha256": "a9c5485e91ab3506d82d8b661295c973ef940f4d0b8797e8f4ba31982e059b1c",
+          "answer": "No",
+          "originalTaskId": "e9a661e68dd0497eb0ec9d49fef2400c",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "63a9a3921c8b4da199c12ed63115f375",
+          "imageSha256": "ce9177d5e2219f8f4e4a42242df4e9a0c42e53185e44e4bae8f2377443b08e7d",
+          "answer": "Yes",
+          "originalTaskId": "7ab293f977e343eca6879298ea12f085",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "earthquakes",
+      "questionType": "quake-window",
+      "sourceExperimentId": "c42707fbb7304cb798e7091d88772107",
+      "redrawExperimentId": "0cffa1f458664e68bbd7ed36696f9133",
+      "redraws": [
+        {
+          "taskId": "eef25fc39e01452993fcfbfa8082556f",
+          "imageSha256": "504064d168dab8459cd2e7893f623aa861c65d5ebdd627a8166d293aa9297c6b",
+          "answer": "C",
+          "originalTaskId": "993c0d4901e040cbb73e4535cda07aab",
+          "view": "gain",
+          "label": "Gain halved",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "1ab7b82657774b03bb761d8e6eb71041",
+          "imageSha256": "cf6b3d04440ddf2e8616f5db6dd1f4d030f59c0233404e64758584a1da453e80",
+          "answer": "B",
+          "originalTaskId": "993c0d4901e040cbb73e4535cda07aab",
+          "view": "shifted",
+          "label": "Shifted 10 s",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "cbcd454cbb2540ab8a11f20ab5498f80",
+          "imageSha256": "0da8903e4f312e7f2a1e8084511d7a6e10c8130fb0dd0730d0f8952b665616d6",
+          "answer": "A",
+          "originalTaskId": "b94df2a771c4468bac88684eb62e6514",
+          "view": "gain",
+          "label": "Gain halved",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "bc37a433c5e94a80853732a3c987187b",
+          "imageSha256": "93b5c3c564d14e9ad1e94827409c2be51bfeb1965b05a96963d5569389996048",
+          "answer": "B",
+          "originalTaskId": "b94df2a771c4468bac88684eb62e6514",
+          "view": "shifted",
+          "label": "Shifted 10 s",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "063ff757a8de4ac79ed063330462d1c6",
+          "imageSha256": "592457d638465685dfb693adc3f559d4b1946a7ac716a4e25bd85abf959e5131",
+          "answer": "B",
+          "originalTaskId": "b9086599b87b4a4eb190eed67ed56136",
+          "view": "gain",
+          "label": "Gain halved",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "300fe9a0669c469e97a25e795792f2bb",
+          "imageSha256": "54affbe5b550475a2d9934c5de0394363c926d0ce79ae62295f9edc1ab479f33",
+          "answer": "C",
+          "originalTaskId": "b9086599b87b4a4eb190eed67ed56136",
+          "view": "shifted",
+          "label": "Shifted 10 s",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "e14aaace11db460f85388fc31e43254c",
+          "imageSha256": "26a52dd66dc1352dc98cb3d00f46f96c7c38a454b513f69a40aa078bebcac8c0",
+          "answer": "C",
+          "originalTaskId": "a289408ba07c44b7ae54b5dba73fe401",
+          "view": "gain",
+          "label": "Gain halved",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "7bb5756cfb384ce480a504fcecc5917c",
+          "imageSha256": "8968f046ec4be4d91112aa3ecd8836dc9b8ed0e971de500189dd1ec3445b0f93",
+          "answer": "B",
+          "originalTaskId": "a289408ba07c44b7ae54b5dba73fe401",
+          "view": "shifted",
+          "label": "Shifted 10 s",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "ecg-strips",
+      "questionType": "ecg-count",
+      "sourceExperimentId": "3dafeab8c18f403aa5b99e8edfede165",
+      "redrawExperimentId": "645c3339b4eb425291ec3dde63517dc3",
+      "redraws": [
+        {
+          "taskId": "f7f60da750254d498e2ed6eddd4a83fd",
+          "imageSha256": "ac41ea53857e5c8e90e07213bcce0eceb947f84687a61375f03b4f0cbbeee263",
+          "answer": "4",
+          "originalTaskId": "83cf55797d42417e9d4898ce5fd966df",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "b3090c1cd6834a54a69d228e2536c824",
+          "imageSha256": "36438532aa57475777c276bc3584d11d4b60b63e1a5c18ee11ad2a30ca70e300",
+          "answer": "5",
+          "originalTaskId": "9d08cfaa16bd45ddacb0323c9cf6dc22",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "c903748fd7a8467c902ef470b727a001",
+          "imageSha256": "18ab99810ed1601c0189b96aad68f84ce927973644642943fcd990ecd4096118",
+          "answer": "6",
+          "originalTaskId": "60911f0bf96d44fc879ea33dcb1c5d85",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "c5b3a70a77a24fcab6ed2435b5859ef7",
+          "imageSha256": "c06c994cb463bfbf079c2ced0e326db29e89537f690c91dc008c3e8cd6be31fb",
+          "answer": "3",
+          "originalTaskId": "41917b1cbc794cd1993eb9c2174598f8",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "electricity",
+      "questionType": "first-overload",
+      "sourceExperimentId": "1ad1fdbeb939490c8912a2ef3ed028bf",
+      "redrawExperimentId": "0c22eb028be74d53a22ac11ec894f62b",
+      "redraws": [
+        {
+          "taskId": "183856cc69ca4bf58c0d21df2e0740ae",
+          "imageSha256": "adac2c6706928b382c21cfa676d62374c7bc001b35a7886e3b4eea66f2113f0a",
+          "answer": "11",
+          "originalTaskId": "15f788b4a39041be8a93b81299001677",
+          "view": "columns",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "ffae400768cd4a5a8ab7e83c203351d7",
+          "imageSha256": "7c883b670f18a9f377c4f3788ff53346d9d61d29d67948fddeea33e1efebb043",
+          "answer": "12",
+          "originalTaskId": "37a1b8838def442f944c0150cb713131",
+          "view": "columns",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "c16baa5c1bed487b823184f40edb1964",
+          "imageSha256": "310c9914967c5aaa193a2818660f1b0dd6f6ac63190928644a441d410c2fc80a",
+          "answer": "9",
+          "originalTaskId": "93d840a34f3046a49761ed8f76872b23",
+          "view": "columns",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "74c9da78f3424fff84a1e64339e138d3",
+          "imageSha256": "75349f010a9345851dbd6b5b44b792209b045f27600a3778ee931f8b75009615",
+          "answer": "10",
+          "originalTaskId": "4489e4c8bd5248508ed4710c89d2ed15",
+          "view": "columns",
+          "label": "As columns",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "trend",
+      "sourceExperimentId": "1a9651248e9d4e488ef40c0ec71dac63",
+      "redrawExperimentId": "775fc949993e445eb96b9860f5b0e72c",
+      "redraws": [
+        {
+          "taskId": "5d2bacda9d0d4cc1992e373085f5a57f",
+          "imageSha256": "fb2d0180e43c08d7e478f840f0369bbbbd51bbb76a83e5a6fa1362a7eac50df9",
+          "answer": "Lower",
+          "originalTaskId": "7b4bea879aab47b6978e8919b5d90fb8",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "a4120368342b46d886980b5b0167f1e0",
+          "imageSha256": "b4c914e3d74173fa76494882746740127114016a2740e237f8fd8029cff2c450",
+          "answer": "Higher",
+          "originalTaskId": "7b4bea879aab47b6978e8919b5d90fb8",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "05ee94b41ef742fdbff3508e36874fca",
+          "imageSha256": "c94e0684fc7ba59d815142841af67e760bbd6c38366733be1668cee8612d6843",
+          "answer": "Higher",
+          "originalTaskId": "c2025f2bca5c44cb8fc83495789d5e9b",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "0ac000f3d7ee4ebca034e247b0b36421",
+          "imageSha256": "e99f818d3716a0dbd280de5516575d1e765a48c4424ca24b50aeb54e4104dbcd",
+          "answer": "Lower",
+          "originalTaskId": "c2025f2bca5c44cb8fc83495789d5e9b",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "bc47acd6d4154b3993084c5d8b4d3766",
+          "imageSha256": "6c485fcf39929be47563ca9628b99b291e6a4cf660b9d0c69964f78bef5c26f3",
+          "answer": "Lower",
+          "originalTaskId": "7b29cd6865084a17a09faeec97b8941f",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "6686bae999e04ca2867b7ce4377fc965",
+          "imageSha256": "e7f0c93140169103144ce1749cb5c5e6bd8e9b39eb778fede2997c9901e01af5",
+          "answer": "Higher",
+          "originalTaskId": "7b29cd6865084a17a09faeec97b8941f",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "3778894a0a3940029353f25ac067be6b",
+          "imageSha256": "1b09974f95c1592261eb245af514defefc121fd5a5d0d322450cd915ae9e0257",
+          "answer": "Higher",
+          "originalTaskId": "ab1741b4c69b488181eb34783f12296c",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "76b6261b6783413ca060dd4361184ec2",
+          "imageSha256": "b988296c6a1df0b337e6eb88a914972afc2ac6c3d42a57f66eb9800436b1f315",
+          "answer": "Lower",
+          "originalTaskId": "ab1741b4c69b488181eb34783f12296c",
+          "view": "reversed",
+          "label": "Time reversed",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "threshold",
+      "sourceExperimentId": "6b1700a0372941e4af3476d880f200aa",
+      "redrawExperimentId": "987b604b9666472d9e4b9081d851afff",
+      "redraws": [
+        {
+          "taskId": "f5027bd583e14c33881a32db707686c1",
+          "imageSha256": "aa5f6dd10c93ed46d0f3d2ada70d6bf46ee3dedbe876bec533fd76085cd55833",
+          "answer": "1",
+          "originalTaskId": "1c19bfb81a0644c4b1e6ac029f31dd32",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "c2c443628fe741c785847fab92f244d4",
+          "imageSha256": "f842cebbfa61564809e9232ea61913c47452f84cfb2e5de0a45148f29fa4082c",
+          "answer": "6",
+          "originalTaskId": "36eff46b07904143bd9e9e94834345c2",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "1d1e4e0e6de444dd9f68c8370155d140",
+          "imageSha256": "3244a5eb36156890b1191c0f252b1018ac8fde2c9e4254e3cb875f4ca41e15e5",
+          "answer": "3",
+          "originalTaskId": "40c2202fb37642748b6a0badbb89f141",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "563014ec41e94394b581f2fab630fe8d",
+          "imageSha256": "da0545accf5a0cb7f3d61325527c03dda088e483027d9ca9486d4d6097cd68c1",
+          "answer": "4",
+          "originalTaskId": "f466dbfef78347f2bc232abae501848c",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "comparison",
+      "sourceExperimentId": "fa90edbd6713499c85718586a27823f4",
+      "redrawExperimentId": "ccec3cb433d5450e96f529b3de458ad1",
+      "redraws": [
+        {
+          "taskId": "d5e8b8fa599049d88f86e62bbff0bb56",
+          "imageSha256": "4175070024e0c48a8648ad36b1abca2dc297159305d6275edab7e5bb5457731f",
+          "answer": "Series Alpha",
+          "originalTaskId": "79fcf73c93b04b27adaa14eb8ce39a7d",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "55e01bed4a8c41b7a249cdea3c4c2840",
+          "imageSha256": "965d169f3d1421d4c6d4206a98987d8a410af9414baed702d107eb7dac8cac09",
+          "answer": "Series Beta",
+          "originalTaskId": "79fcf73c93b04b27adaa14eb8ce39a7d",
+          "view": "data-swapped",
+          "label": "Values exchanged",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "5a2b18b6a4754bda932e006f78797afa",
+          "imageSha256": "c95818e22cb8bb9d22205c10f3f9fa92d185ee5c78fd5e1999bf2f0cd8be9944",
+          "answer": "Series Beta",
+          "originalTaskId": "3c086dfae1494d158825f1b069a2bafe",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "5fd3127b5fc84e3a8478e7791bab4e5f",
+          "imageSha256": "0a4971400dd4b0dbc84268bc25792822828371e84596baa7389d4fc1a2303f6b",
+          "answer": "Series Alpha",
+          "originalTaskId": "3c086dfae1494d158825f1b069a2bafe",
+          "view": "data-swapped",
+          "label": "Values exchanged",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "d272079f88854891ad3bee410aaedece",
+          "imageSha256": "d22c316c725d78195d367cc05c88adde2549aceb64a4163152242797d283b934",
+          "answer": "Series Alpha",
+          "originalTaskId": "8969fa6c83cd48fbbc5e3453e65bce64",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d3891001bc214794ad488139c7497fea",
+          "imageSha256": "c3c771cfe3ceaf03d33994510ad8a3b79bd0ad3157993b36bb96467b2f78f637",
+          "answer": "Series Beta",
+          "originalTaskId": "8969fa6c83cd48fbbc5e3453e65bce64",
+          "view": "data-swapped",
+          "label": "Values exchanged",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "6912e4c875294a95b87b02b07f0c5e7e",
+          "imageSha256": "98c752606d183a1749facc8d6f13fa5c218e45ba8513457011d11735215c5310",
+          "answer": "Series Beta",
+          "originalTaskId": "d8bb8829841b44cf923b3c94d1d506a7",
+          "view": "bars",
+          "label": "As columns",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "2ca2f5f258224506b8c5ffbcdde3e6ac",
+          "imageSha256": "7e20eabd07cfa3b9d51f0287ad78c38248f220f83f7262c5c7a7cffb67304510",
+          "answer": "Series Alpha",
+          "originalTaskId": "d8bb8829841b44cf923b3c94d1d506a7",
+          "view": "data-swapped",
+          "label": "Values exchanged",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "candlestick",
+      "sourceExperimentId": "9d0a2e4320144142a285451a13f04e5b",
+      "redrawExperimentId": "c5144414b161409ba03f10884a9fc525",
+      "redraws": [
+        {
+          "taskId": "75e3845b1e6a4e7087831cae22e2ff4e",
+          "imageSha256": "941ccbe19912c3784cb825ee609e058f80275bf68d0d2b23622078ac84734284",
+          "answer": "1",
+          "originalTaskId": "db8d2d8af7f147929d7605f8075d2a39",
+          "view": "ohlc",
+          "label": "OHLC bars",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "9962aaaf8ba74a55861173415604f825",
+          "imageSha256": "0e377fcb4893160b097a4e9ead9157ca8c5fed7e8f0ffd2ecf054a262de8dfef",
+          "answer": "1",
+          "originalTaskId": "db8d2d8af7f147929d7605f8075d2a39",
+          "view": "sessions",
+          "label": "Sessions reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "872d15383a0f4ae8af60b30b6c863ecc",
+          "imageSha256": "7b3e30530c0520cdbee8edb922a13a26922c2526ec95917f29aceaed21fd8609",
+          "answer": "2",
+          "originalTaskId": "db8d2d8af7f147929d7605f8075d2a39",
+          "view": "bullish",
+          "label": "One session flipped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "fd3868b2f5ea4b659b506f3aaaef8163",
+          "imageSha256": "b9f6437a7031368dda726f1422ea2e0493e21e93822728321ec8311db12e8566",
+          "answer": "3",
+          "originalTaskId": "26c45b51f76444479a295dee7f93020e",
+          "view": "ohlc",
+          "label": "OHLC bars",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "33ef96ddc28044d9878f63738c4a18f4",
+          "imageSha256": "503c29f570fdd3fb2ce5bbb66b0fe07fd538102f6fabda119ea4aa96d04e54a9",
+          "answer": "3",
+          "originalTaskId": "26c45b51f76444479a295dee7f93020e",
+          "view": "sessions",
+          "label": "Sessions reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "c0e3306f85fc4f018dab5f3bc53343bb",
+          "imageSha256": "7d47e9dd87edd16dc99c5e51003096acde249008f2c162140a33d507f112a559",
+          "answer": "4",
+          "originalTaskId": "26c45b51f76444479a295dee7f93020e",
+          "view": "bullish",
+          "label": "One session flipped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "ff9e3f24bc71484dbedf408bee2eb574",
+          "imageSha256": "393dcec9f8e8cb9ce53c96de47ba69a3b3919fb1c978543ed9b09c0b8f7695d6",
+          "answer": "1",
+          "originalTaskId": "b1eaa3e441f14534bdcc3af26b24ba2e",
+          "view": "ohlc",
+          "label": "OHLC bars",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "3ee5939d9e1a4d2aa43a98316a61222c",
+          "imageSha256": "285d2a50c6797ff0cf89acc32b5a4959a6618fe345f6d9e31f46eb4f87e63e9f",
+          "answer": "1",
+          "originalTaskId": "b1eaa3e441f14534bdcc3af26b24ba2e",
+          "view": "sessions",
+          "label": "Sessions reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "8c046acaf89c412b83468f3a578d10b3",
+          "imageSha256": "a4a3543065a291b798bbafa3df4c6d72b849c38bfd9542950769cd66a9e0d1f7",
+          "answer": "2",
+          "originalTaskId": "b1eaa3e441f14534bdcc3af26b24ba2e",
+          "view": "bullish",
+          "label": "One session flipped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "fbbc779bb86542288ae34faf16c031a1",
+          "imageSha256": "9c153f3f34c9fd7626740ec2f6eeffc2af35840767f664bfd6254e8f2b2f2ae9",
+          "answer": "1",
+          "originalTaskId": "4d4ed4c695b64cd0a127880b4ecb0a39",
+          "view": "ohlc",
+          "label": "OHLC bars",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "8b02edc88d1f4299a3636cc9a768c46e",
+          "imageSha256": "8aff4d186b7eeaace45d3dfa44bd6b0ecda8d9827b3bc21388f1941ba62a9845",
+          "answer": "1",
+          "originalTaskId": "4d4ed4c695b64cd0a127880b4ecb0a39",
+          "view": "sessions",
+          "label": "Sessions reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "903ca7db486247e09150c7ede9db3db4",
+          "imageSha256": "e76f0b75b4d3d8ba4e552fb7fa357e8793a0ea4065d1ef2ad1fad60bf2cabf7e",
+          "answer": "2",
+          "originalTaskId": "4d4ed4c695b64cd0a127880b4ecb0a39",
+          "view": "bullish",
+          "label": "One session flipped",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "flood-maps",
+      "questionType": "flood-road",
+      "sourceExperimentId": "9ff23d0a83014d9d98f5b72a354532ec",
+      "redrawExperimentId": "4bbe77a02d114292b57be58fdaa2f20e",
+      "redraws": [
+        {
+          "taskId": "32d7716b6c63414993f81ca163400b8b",
+          "imageSha256": "b7800e3729e550fe63bcc284769af7a385acb8c4fd8c7c1bc78c72ede117302e",
+          "answer": "B",
+          "originalTaskId": "cb691524e5444b3399ae6e40ca204f87",
+          "view": "relabelled",
+          "label": "Roads relabelled",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "ca86d2b8246841fcb09dcf8f9a0f210c",
+          "imageSha256": "e93e90e3f802bee931f55b6aa453b22d1aa4952b1c326c7fd5c6af873f68917d",
+          "answer": "B",
+          "originalTaskId": "cb691524e5444b3399ae6e40ca204f87",
+          "view": "moved",
+          "label": "Flood moved",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "07fdbf69a61d471f8e251ad9ea4a9e81",
+          "imageSha256": "ec7339d41b31e7d0e387c309e36fffae60ab835af66020228e4e0327984c5049",
+          "answer": "B",
+          "originalTaskId": "7e0e4f258c374b74b427bc1aa31b6a76",
+          "view": "relabelled",
+          "label": "Roads relabelled",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "a001465db2674f6e82eb45ee4a05c5b4",
+          "imageSha256": "f3893724c3e2375cad5d053f7b39dc5f8ab163af4f0942ee3a81c485a15f2df2",
+          "answer": "B",
+          "originalTaskId": "7e0e4f258c374b74b427bc1aa31b6a76",
+          "view": "moved",
+          "label": "Flood moved",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "319f080f94d444c5ad24517b70d9c37f",
+          "imageSha256": "fd11f2cbc7dc90a2c9595fcf3cb349b551bdfdef3b14876aa6aa1706ebeab6e8",
+          "answer": "A",
+          "originalTaskId": "25b4d1f0d1b9414d99bf111a6f278136",
+          "view": "relabelled",
+          "label": "Roads relabelled",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "908adc26d8774441a3d3300bdbf88d12",
+          "imageSha256": "251a3a4b534f107f49e7a8d09aa55802715d11865eb0054132f2271df89f58a9",
+          "answer": "C",
+          "originalTaskId": "25b4d1f0d1b9414d99bf111a6f278136",
+          "view": "moved",
+          "label": "Flood moved",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "1377bb656d8442f0b16f5accfe0ff881",
+          "imageSha256": "ac0a54b8955156d634e53b852416240b597ff830e215179d0786392787bfd643",
+          "answer": "B",
+          "originalTaskId": "e184d7d5c4874932b5d3d6f4a86ae1d6",
+          "view": "relabelled",
+          "label": "Roads relabelled",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "e4ce285628a04ae8ad861f45feaa4f37",
+          "imageSha256": "a5b8f46b90d847923f9e291e7e9f0ddf04f8a939e85e8ba2d72269c7d65b4a39",
+          "answer": "A",
+          "originalTaskId": "e184d7d5c4874932b5d3d6f4a86ae1d6",
+          "view": "moved",
+          "label": "Flood moved",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "flowcharts",
+      "questionType": "decision-trace",
+      "sourceExperimentId": "beb6306b5c73494a8e7845f87e65d6c8",
+      "redrawExperimentId": "0e8e7dc46891488b8653ae5d75b681d3",
+      "redraws": [
+        {
+          "taskId": "dc8689e0875f46789aba000c71accf6b",
+          "imageSha256": "a4170024f0b8a2c3dd0ee2daf7aec2e6a966c7206ca0941021f6db93bee4a5c0",
+          "answer": "Priority Approve",
+          "originalTaskId": "391c2a8514e74350af75ebb3fdfe98c8",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "db6cab9aefa94479b021c80b287ad4a5",
+          "imageSha256": "ff28ec9328ff545a577fd80c2c2b6923ca55db8bd1b63901662919189fa78c50",
+          "answer": "Manual Audit",
+          "originalTaskId": "b41dc10debb94e15aee23a4f1b82a56b",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "00fb4ef4ee74477a9da0939ee8af110a",
+          "imageSha256": "c55b70be193a07bb12947b0f6cc109352accdd385d4a3f9f5e706d1eef91e87e",
+          "answer": "Standard Review",
+          "originalTaskId": "a373ef20111a44d8ad9f0e486a8c4820",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "59747e5a2eef4aea88c61d9f27e2466e",
+          "imageSha256": "9478fc30a4535bf0321548bfe5895d04bf104179644f6a00a04dc12cba4e752f",
+          "answer": "Fast Track",
+          "originalTaskId": "88a6b8fa56694a4ead5860e3c21753a5",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "flowcharts",
+      "questionType": "branch-count",
+      "sourceExperimentId": "d6adff4cc566485c98eef1b3a4afadce",
+      "redrawExperimentId": "61e16383b6b0413097bf4a784e29b2ef",
+      "redraws": [
+        {
+          "taskId": "db38b0c00c9743709e84dbc063ce47b2",
+          "imageSha256": "3c143a22042ccb61f2efe726cb86306c61700582a7bc9db33c6638662d5c52f4",
+          "answer": "2",
+          "originalTaskId": "a3dfa572d27b491dbf17bd9f9fe9154f",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "a3c6e56c513445818e68abf77faad111",
+          "imageSha256": "076b8c693e3a66638794f12c14ce7513a1e0a2f2cb4c36b191e0437c7acb1c34",
+          "answer": "5",
+          "originalTaskId": "f7767aaf7cbe47eb87da0b0b916a84f9",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d2d8acd7f5da412ba31ccf4fd8320a02",
+          "imageSha256": "74131ea78f57b934ba914621ac84d56642c2c6386a7fd51a0c93f11c0e1140d0",
+          "answer": "1",
+          "originalTaskId": "36ddd1263af14ba59d92684856ad3662",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "63677e922399400e88f281e10bb9327e",
+          "imageSha256": "5f74586fb5f84a4d19ecee2d124f6d41aef83f3ad129d6d2c6fb0f2aceab3230",
+          "answer": "4",
+          "originalTaskId": "a2c1d53077114fe6991c6d7aad7fe796",
+          "view": "mirrored",
+          "label": "Right to left",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "sourceExperimentId": "2f6570098e594c95a50f3bcce2793704",
+      "redrawExperimentId": "c32457f5785543e3bd75d1b05109fd32",
+      "redraws": [
+        {
+          "taskId": "bf3001d9b4244becad7e888cf0d70914",
+          "imageSha256": "2634d6836f74c9bba41a25af26e6045cc94efbd0beaa93fdf724d3a7aa10c471",
+          "answer": "Yes",
+          "originalTaskId": "c88ab021799f401eb31915154d05a9fe",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "f2d0da36ffa246b8873633b531e14d2b",
+          "imageSha256": "d7bd98a83ebc4956580a54129d130fe25866f91765604d2a2cde830c44aee734",
+          "answer": "Yes",
+          "originalTaskId": "c88ab021799f401eb31915154d05a9fe",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "80e5cf46e4eb47cda6adf575feccab09",
+          "imageSha256": "842e09f57ce5bbd1fc6636f7b51f21c5ca23587f63b8b009e2d2871e18cc077f",
+          "answer": "No",
+          "originalTaskId": "749a18b9c4cb442099290468458c990b",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "3a5ec7da4f544e8ead3dd35198319d47",
+          "imageSha256": "34e2e4e337a54aada90eeea53c6351dce875433c541eea83831791fc28194ffc",
+          "answer": "No",
+          "originalTaskId": "749a18b9c4cb442099290468458c990b",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "4ca949c659884a919e29248a3e3ebd99",
+          "imageSha256": "9ef309b21a8247a32277c66e5ea1afd4b39825ec24a4dd5c3bf9f5cff58b3c20",
+          "answer": "Yes",
+          "originalTaskId": "53bec5346252427d9a972c1473357098",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "1bbeb1a6a4a5446dada9838f49aa715b",
+          "imageSha256": "4c260c8d3f3bf3a3a249a3b92d5f0f859b4b52b8dd7e991a9f5c3341c5f9f7bf",
+          "answer": "Yes",
+          "originalTaskId": "53bec5346252427d9a972c1473357098",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "11978bb4fde546a5a498efeb85300b2e",
+          "imageSha256": "995d0e6f563d51a64ce508bed9aab36184b288253af883d5ccd2d218c70e3eee",
+          "answer": "No",
+          "originalTaskId": "56104c56e74945f3b179630c0a030a82",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "20fc6ba35c8c49b6a9afa8662cc705a2",
+          "imageSha256": "8e3c8f3b544e3ed3e15db81123d4c3041d8e3ca467b0be02fd712e46ac076b33",
+          "answer": "No",
+          "originalTaskId": "56104c56e74945f3b179630c0a030a82",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-area",
+      "sourceExperimentId": "c65d87c46a314d0abb11114447ebd05b",
+      "redrawExperimentId": "e6da375867474602bcdc25eab617f6b0",
+      "redraws": [
+        {
+          "taskId": "b073aa08a790486ca695929bbc4fec74",
+          "imageSha256": "24a2f19c114c007c6cbdd60bee126c19a178e27a6feb08c15cf8dda3eca9b535",
+          "answer": "9",
+          "originalTaskId": "613f7a77c4b74e979515fde7a9dcca18",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "8e3f71405145447094bccf83c53d3abf",
+          "imageSha256": "e03d3ac34e5f2dc66a1bf7e1eef5ee4eaef2679674a64e78bbb74a54cb76f8aa",
+          "answer": "9",
+          "originalTaskId": "613f7a77c4b74e979515fde7a9dcca18",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d6fb9c28598e42718384034bd65fe170",
+          "imageSha256": "c59a814f2e36a583c2de207fccd4c883411dffe8639a7411a1463ea1fead63f7",
+          "answer": "8",
+          "originalTaskId": "613f7a77c4b74e979515fde7a9dcca18",
+          "view": "tile",
+          "label": "One tile removed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "85ad7a64e7dd484fa8802e12306aebe0",
+          "imageSha256": "df50e399b32388c1a95683ae4d664614d9affa8967f25f90ea4f8ed00e6dc036",
+          "answer": "11",
+          "originalTaskId": "7530c67b050f43ce8c68cda4795fbbde",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "6a1c99b9e962426181f888e5c6fd392e",
+          "imageSha256": "b0cbd88fed93d1a1fb6a12079870dfd831f2673d2144731432b2d3339530f75a",
+          "answer": "11",
+          "originalTaskId": "7530c67b050f43ce8c68cda4795fbbde",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "34bb6dad413f42a6ab0446a9d4ec7a67",
+          "imageSha256": "97e1a77a450a5d8d0c4c7426f55ec7776c775c9089b814051d951de533fb2457",
+          "answer": "10",
+          "originalTaskId": "7530c67b050f43ce8c68cda4795fbbde",
+          "view": "tile",
+          "label": "One tile removed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "76f9dc4ebb6b41dba8e58d6028340f57",
+          "imageSha256": "a3f5a1ca3ba3c0aebd7922ad023cd96e1fac2a2bf52ae7479405bbfd3672b31a",
+          "answer": "7",
+          "originalTaskId": "53c39d645bbf47f8b7128fbfcdb299f8",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "33572c724c954488b62236dec6dba107",
+          "imageSha256": "1a18973f9d5943e7366fc442836674de9b24233bbab46f871ae766b7a3694758",
+          "answer": "7",
+          "originalTaskId": "53c39d645bbf47f8b7128fbfcdb299f8",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "107fab9655d646d2a16c14ab185c7b7f",
+          "imageSha256": "7468c47f288bf127e4f14295a0474bfe4d5d8a79f1287ed47024993533688573",
+          "answer": "6",
+          "originalTaskId": "53c39d645bbf47f8b7128fbfcdb299f8",
+          "view": "tile",
+          "label": "One tile removed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "07cc275f094b40c4b8ab53034804180d",
+          "imageSha256": "32f9ed8535ca65854c9eb64c3f312200c051c8d4ff2847a41e96c3de9852115d",
+          "answer": "9",
+          "originalTaskId": "ed89401eabed42efb043b43a27495d43",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "0f01e11366694f729cc9afeadfff0bbf",
+          "imageSha256": "f1accf5724edb31ea47e82fa9f18fce334692e3181521e4c6170d40709e038ea",
+          "answer": "9",
+          "originalTaskId": "ed89401eabed42efb043b43a27495d43",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "88428e6cccd04504900ef0f1e0efc422",
+          "imageSha256": "fe204c784305cb6753abcb3e52cf578906578121c96405895b02a2af05a7a880",
+          "answer": "8",
+          "originalTaskId": "ed89401eabed42efb043b43a27495d43",
+          "view": "tile",
+          "label": "One tile removed",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-symmetry",
+      "sourceExperimentId": "dee2aad75c8745abbe013d2d6210c1ea",
+      "redrawExperimentId": "73f59726c9494a56bbbb0ab00e08d9b4",
+      "redraws": [
+        {
+          "taskId": "ef31bb6f37fb42fbb588c9d2f6b07403",
+          "imageSha256": "5e11d0f20c88e55ce1e5323a6bc077e2ffdf4c2d8a8d49c46e438598b8480aba",
+          "answer": "Teal",
+          "originalTaskId": "57041cd7e02a4bac9fab4948f4de1f99",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "66b43587b0c84df289798b0eab4a2fb0",
+          "imageSha256": "b73c9373302f0373e52ab396f86eb3cd05cff6633a06d3a49dd9f47c02c80d64",
+          "answer": "Teal",
+          "originalTaskId": "57041cd7e02a4bac9fab4948f4de1f99",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "e1e54b97957e41acbd2b86fe5cdf7752",
+          "imageSha256": "3a8701bc372b5c4e1dccc237540129ccf7132b94b394b809b7e1c1c890de469c",
+          "answer": "Coral",
+          "originalTaskId": "57041cd7e02a4bac9fab4948f4de1f99",
+          "view": "recoloured",
+          "label": "Mirror recoloured",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "11925dde59c14137b3111fd658f7eb3a",
+          "imageSha256": "e691b22492bf342f48fa62894a9b136618b85719e873b90928eeac6d1ca48a57",
+          "answer": "Teal",
+          "originalTaskId": "2199eff729d243a19387067a8c00e448",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "89c1d5251e9e4947bed58eb0179bcb21",
+          "imageSha256": "a65ed6409de3d6bba331a871050d87050b48ee04b4874423c6a2a0503344bc5b",
+          "answer": "Teal",
+          "originalTaskId": "2199eff729d243a19387067a8c00e448",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d71f97b8dc5c4487996fec4bb312ba8e",
+          "imageSha256": "f8eb2bb497ead1d65873cdce204eaa1cf447058de26c6b5c8991376c35074744",
+          "answer": "Coral",
+          "originalTaskId": "2199eff729d243a19387067a8c00e448",
+          "view": "recoloured",
+          "label": "Mirror recoloured",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "dde088f03a08473cb721f65e778eec0d",
+          "imageSha256": "7f12f37add1af2dda3a7c7f996e932c9ed54edaa9e814fd1813cb236d62a48fa",
+          "answer": "Blue",
+          "originalTaskId": "84612eb996284761914fb08d1b98e5b9",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "51564b80f1404fbab6a9cf8151896c2f",
+          "imageSha256": "0735bebc70191d279a1c777b2d0689bb508457351cfca071a357439c81d36a9b",
+          "answer": "Blue",
+          "originalTaskId": "84612eb996284761914fb08d1b98e5b9",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "23ceddeb9bd7479394ffdd9f71d8ea5d",
+          "imageSha256": "d9cc2498ac8ff24d2e1a137104877993a4bcf7230ad0effd1199cdfbf9a49352",
+          "answer": "Coral",
+          "originalTaskId": "84612eb996284761914fb08d1b98e5b9",
+          "view": "recoloured",
+          "label": "Mirror recoloured",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "64c9c63770a94d479d8886341530fe58",
+          "imageSha256": "ef2ef65a312cf679803dd4f1d3dc62e4498d31794c605620f7cd8fdeef669d4f",
+          "answer": "Blue",
+          "originalTaskId": "c1627856eb9b46b495725b9614f8ab0d",
+          "view": "turned",
+          "label": "Turned",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "165eca5e25d94615a018de45dce388ee",
+          "imageSha256": "e464b0400a9c14b94d84867dfc67f84d8362f7c1de7df09268008680b693dec1",
+          "answer": "Blue",
+          "originalTaskId": "c1627856eb9b46b495725b9614f8ab0d",
+          "view": "reflected",
+          "label": "Reflected",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "4719243834f6465393d40a711cb6bed5",
+          "imageSha256": "35aac970437a8064e880c2b66c0d02bcbc02517f2d51c9c84bb89912fb4ea302",
+          "answer": "Teal",
+          "originalTaskId": "c1627856eb9b46b495725b9614f8ab0d",
+          "view": "recoloured",
+          "label": "Mirror recoloured",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "inspection",
+      "questionType": "missing-part",
+      "sourceExperimentId": "a8a6a9c8d27649408bc50fe8308b9aff",
+      "redrawExperimentId": "dab1fefcbcee41d6947615ce104fc820",
+      "redraws": [
+        {
+          "taskId": "9d11fec8c9ef4cb4a92dd52f69544280",
+          "imageSha256": "2e89fff25ff3ece1691d02685aa42669350ea6ee091c0c73c570ed61487da6aa",
+          "answer": "C",
+          "originalTaskId": "2d8ba711dd1f40338d5dcc4ac62086c7",
+          "view": "sockets",
+          "label": "Sockets reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "93df5e63c6c1493a91c262f107b44bb4",
+          "imageSha256": "78a769d821ec81fc9a5ddd02c029f20467c4e13b202679580336040075a074f4",
+          "answer": "A",
+          "originalTaskId": "d9872286d28e425096bb41734318fa56",
+          "view": "sockets",
+          "label": "Sockets reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "830c13e981af4cd983ff2a45da451ca0",
+          "imageSha256": "cf92d766c3bd7981ad29d8c560248cb37369f9071f0f62a35b18e8321e9d22e3",
+          "answer": "B",
+          "originalTaskId": "28bdd4df536f417c8d6975fe41e0e2e5",
+          "view": "sockets",
+          "label": "Sockets reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "a4b04dc6f31e4fb09cb6d4ca7f1fc387",
+          "imageSha256": "852c1b4b2964e02c30951d78fc3337add0b9135578aadb68df7503a9b43e32ed",
+          "answer": "C",
+          "originalTaskId": "6df8a0b8c8c44e0796ee3f24b2a92445",
+          "view": "sockets",
+          "label": "Sockets reordered",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "sourceExperimentId": "27de1df936f340098eb561fd766190ba",
+      "redrawExperimentId": "19b3e51eae624ba9b68e86f9f4f76662",
+      "redraws": [
+        {
+          "taskId": "bcd2c8a55dff46b2adea6fb51f9d6644",
+          "imageSha256": "643956cde1b12963046109c5b8c173eb35ff78e1b8182423f5787554b7b08590",
+          "answer": "Below",
+          "originalTaskId": "cb1651fbffad4b1e90e5f07b56826a76",
+          "view": "rows",
+          "label": "Rows swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "7968a9d9a36e476fb5aac69051b2617c",
+          "imageSha256": "bbf45b2a4cf8979d34208cd6b5df4ef98e493369016dff44ef29d8e025151bc4",
+          "answer": "Within",
+          "originalTaskId": "cb1651fbffad4b1e90e5f07b56826a76",
+          "view": "result",
+          "label": "New result",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "f67936b6d38f4f74b18ea54cfa35a47a",
+          "imageSha256": "b7ea0b1d8eed7b221a1c7a301fc682fe7cc38fc8a39b3ded91158b43bb43497e",
+          "answer": "Within",
+          "originalTaskId": "d230aeef2df44af487c9f45e042523e0",
+          "view": "rows",
+          "label": "Rows swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "a48707203b154d53bec19ab0125e1c3c",
+          "imageSha256": "07a829cdd345983157d1b27e19f576151288f71611d43542077c7af717c80d56",
+          "answer": "Above",
+          "originalTaskId": "d230aeef2df44af487c9f45e042523e0",
+          "view": "result",
+          "label": "New result",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "2ad3666fe59b4b3ab36c962059b609b5",
+          "imageSha256": "34b11efd0764ee739f81d533e4b1facce5de45a4b347a2b329db3c007fc59e48",
+          "answer": "Above",
+          "originalTaskId": "bf28c7278160423990a4f37fc01c62d4",
+          "view": "rows",
+          "label": "Rows swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "5de13c1fe3874c96af3a0ec273818c96",
+          "imageSha256": "5e4c524eaf3de11c24db221c67f144acacd754a1ef2217a4b3f1c95fa9da3e98",
+          "answer": "Below",
+          "originalTaskId": "bf28c7278160423990a4f37fc01c62d4",
+          "view": "result",
+          "label": "New result",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "6133cb9ddfa64e64a596e8b405f5e9e9",
+          "imageSha256": "2c2e194ad011db838840ee7e1a3d691b3455c7371dc2d9fa800cfe15a1229302",
+          "answer": "Below",
+          "originalTaskId": "1acb63dab4024e0499e116d9db62bffc",
+          "view": "rows",
+          "label": "Rows swapped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "66c6179e91bd4574865d645d728cc56d",
+          "imageSha256": "2d6c5ada7db989ee71fc3eadf8aa2c0aeab614fd5bea481b2b33e7c955926789",
+          "answer": "Within",
+          "originalTaskId": "1acb63dab4024e0499e116d9db62bffc",
+          "view": "result",
+          "label": "New result",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "sourceExperimentId": "7d7bab0f184a49b7be0b60ee3d8d45aa",
+      "redrawExperimentId": "c4704dbf597f4fd8872c48f865b34b46",
+      "redraws": [
+        {
+          "taskId": "b8df9417f25c459ab50b7c6a4d4c8f60",
+          "imageSha256": "784acb7a5caac9ce19af585afcdb5f09911eef38c3d218b1c602ff686247f2ed",
+          "answer": "Yes",
+          "originalTaskId": "4a405435ed4a4c4bb4baaf1a2a43f52c",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "ec7145519f474f27b65a48f25de4ac1b",
+          "imageSha256": "f1e8f412c18f6f796bb3596c77df1c2cb6e8b5ba54a8886eccacec1fc8c7da6f",
+          "answer": "No",
+          "originalTaskId": "4a405435ed4a4c4bb4baaf1a2a43f52c",
+          "view": "link",
+          "label": "Link switched",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "6a6d3307eefd48a59102b86a08a7a273",
+          "imageSha256": "7660308522bb79cf14c9cf869372e9e72a96fb67deef19843eb19fdd0853f6fe",
+          "answer": "No",
+          "originalTaskId": "07f74bc451524a6399e632f4133cecb8",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "a468a4703539403dbd43cd7f1e605e1b",
+          "imageSha256": "b95bc81e19ffb0fe8124e314d4a30fb05b870583cfcf7aea3b204693c8c44691",
+          "answer": "Yes",
+          "originalTaskId": "07f74bc451524a6399e632f4133cecb8",
+          "view": "link",
+          "label": "Link switched",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "4f41f794de054ecc88f065c4375e48ad",
+          "imageSha256": "d8a43300a3d55211edc0aa2647c2a551979a784deef7539d2bd0530e368ac499",
+          "answer": "Yes",
+          "originalTaskId": "462c86504fda47af86d72699085da684",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d82fb2fabb234f0a8d5bb0602bfda5e5",
+          "imageSha256": "6fd686b9303e4bc093ba7bd4969ad9b9ba429a33726463bdc0ef671141d50349",
+          "answer": "No",
+          "originalTaskId": "462c86504fda47af86d72699085da684",
+          "view": "link",
+          "label": "Link switched",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "37a6d82e066e47f98b74eeb2a4b60e92",
+          "imageSha256": "f5f56c9e48ba686109cfbc7eb5d10816d2a0ddb37e3d6da5345e2f0d27fdd216",
+          "answer": "No",
+          "originalTaskId": "5c7ae3297d514de6aa55d7b829cf9278",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "b255a642b9c34d56999bb7e955ce8ad7",
+          "imageSha256": "7bd99b3222b87bcb45462c399c6c7c7fbd7a69a8476965914029a6c8ed342cf2",
+          "answer": "Yes",
+          "originalTaskId": "5c7ae3297d514de6aa55d7b829cf9278",
+          "view": "link",
+          "label": "Link switched",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "failover-route",
+      "sourceExperimentId": "15f2d57924394dff973f7aec02b2023e",
+      "redrawExperimentId": "f5827c1f21724366adc1c89ce11a3edf",
+      "redraws": [
+        {
+          "taskId": "88e44d20e40b4c9aa8fa1c083ce14e3e",
+          "imageSha256": "5d938b8d882157efe8d6aa4187284f8109084744d1fb74a2eab23ee49d1512ff",
+          "answer": "Yes",
+          "originalTaskId": "87d31fc128554f1a853a9c572b7553ec",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "4452c5f6155e417b80a89742e9cc7558",
+          "imageSha256": "5e89c482bf5756a81471754fdc0bf4dd3b53674ec460b9d80f4511f946f14f56",
+          "answer": "No",
+          "originalTaskId": "f1c06f83231c411fafcdc690abf04296",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "7a9b5277e2784d82a7e65f423c8085cb",
+          "imageSha256": "5d4841a773f97955eca5cd9dc2826770931497e9217ce8995b041109fee36256",
+          "answer": "Yes",
+          "originalTaskId": "f1c06f83231c411fafcdc690abf04296",
+          "view": "link",
+          "label": "Link switched",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "672430472a6c47039ea29c9ab0cb4bde",
+          "imageSha256": "6d99dc7eaea4ec1477b66dc97648c3d444add22b03c728ee1fcacc8491136fcb",
+          "answer": "Yes",
+          "originalTaskId": "92fdfda4f6dd42b0bbf3551caed001b4",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "c7a48592cbed4df6a08e3b2634bb27c3",
+          "imageSha256": "7dd9c05b45f0e982b5dec374895f0ff1beaf2577c15eeb82a1c95996177f3c75",
+          "answer": "No",
+          "originalTaskId": "92fdfda4f6dd42b0bbf3551caed001b4",
+          "view": "link",
+          "label": "Link switched",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "5e32dff26b46444390dd6f97fe193075",
+          "imageSha256": "d5539687d697124193865d70202b11396aa46f391be0cd6554da716e6b56036e",
+          "answer": "No",
+          "originalTaskId": "4d0aba4e77264bf0b474bea9ea745e91",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "0ac664f0f1564c67b5ddeaf33c6e98ea",
+          "imageSha256": "69c62838e7e15044853645476b714c1c7417b9b896d939b1be2e45366d833507",
+          "answer": "Yes",
+          "originalTaskId": "4d0aba4e77264bf0b474bea9ea745e91",
+          "view": "link",
+          "label": "Link switched",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "disconnecting-link",
+      "sourceExperimentId": "74c86b22f11c4035ab95222fb1a91331",
+      "redrawExperimentId": "93f221c53ef5435a98efc599c21e4fb1",
+      "redraws": [
+        {
+          "taskId": "e7c1459fe63147af9ac22509b4d8fa72",
+          "imageSha256": "a0196bc1dd37b88b35bad106b594155cdaeea2f01f2622ae1da47193e38f7f8d",
+          "answer": "Computer A \u2013 Router 8",
+          "originalTaskId": "86018ac1c0684115aaba3c9cb41b3a06",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "74e0314a77c44af59fab36f6ac9a26a7",
+          "imageSha256": "33fb024680334e606541332e9fd8e2e03d7c87fe898d8583a8d3572af8475734",
+          "answer": "Computer A \u2013 Router 5",
+          "originalTaskId": "ae820d8327344befbe632573fba9cf58",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "6cf16003ee454a8da2c89997db501804",
+          "imageSha256": "e92bab791f6abd6162c45ab1f683d428727e15820e6bafd8df5c55e0121e9efb",
+          "answer": "Computer A \u2013 Router 8",
+          "originalTaskId": "68d098ee694c4c3e95e54928e10e7452",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "bfed68f15a4645fdbf3bd46619a154c4",
+          "imageSha256": "4fa85569bf83859f96f96ad18b57bb75e9e3346fb5b55abad2c775654a086523",
+          "answer": "Computer A \u2013 Router 2",
+          "originalTaskId": "fc08cfe2db464ef085699d63f8b6bb70",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "shortest-route",
+      "sourceExperimentId": "d6cb7e0cf2f046d0aae4849f56489cba",
+      "redrawExperimentId": "50fe7917f2ee4b7d8c464a21c7e0fa0c",
+      "redraws": [
+        {
+          "taskId": "ff909e9d60664b629537306ecd9ddd4d",
+          "imageSha256": "1a2a3773d4ea85c2b82b76a344bdca6608ed3326c5c4cae8517d37293315dc87",
+          "answer": "7 ms (Computer A \u2192 Router 5 \u2192 Server B)",
+          "originalTaskId": "ccc49a39e9bb4a66b4cb8a50d4fb7d54",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "b4741ffc6fec4c4fafd735bccc456ba5",
+          "imageSha256": "6fb872a4aeb952cbfd9340d2752a5906feaf69df663f87b53c7e111c6494a513",
+          "answer": "12 ms (Computer A \u2192 Router 5 \u2192 Router 8 \u2192 Server B)",
+          "originalTaskId": "9adee5a6e4314a5ab4064fdbcba0a04f",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "18fc41358e3e45c18701637303d739f3",
+          "imageSha256": "a0ea5f50294defad0483eab6f56698c881ed96ed7008fac64d0c41aab9e66240",
+          "answer": "13 ms (Computer A \u2192 Router 8 \u2192 Server B)",
+          "originalTaskId": "689b2d330cb4402885b372a4a1263846",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "452a9908698f4f19b155d45624723da6",
+          "imageSha256": "c7acfa116b5b2f14d6db25b556028e695ab8433ce39a52140837ad809c66161e",
+          "answer": "14 ms (Computer A \u2192 Router 4 \u2192 Router 5 \u2192 Server B)",
+          "originalTaskId": "081707971d104c128d265f8239172a90",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "minimum-cut",
+      "sourceExperimentId": "ec9fda889b9d4718958334a76f5cde3a",
+      "redrawExperimentId": "cae97572613e4d2ab7c8cbd2f639ba48",
+      "redraws": [
+        {
+          "taskId": "e1af0b58c2824e3ebd482c2ad078db10",
+          "imageSha256": "bb30d6e24ab89d4ffa3d3c5505fa4ff76c421c3054a9cde953252420b55f5059",
+          "answer": "1",
+          "originalTaskId": "b611069a99584d80885d4b847e7635db",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "2061adebfa844a6184d6b6eb27e3fee5",
+          "imageSha256": "64d84ec26d6020cf9bb294f5d2483283026cce6235f93cc976b0f61f842d3963",
+          "answer": "1",
+          "originalTaskId": "a008025ff3a247ecb50d8707ad7f614e",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "8b25b018764d4685bf922171ca2023ed",
+          "imageSha256": "a3ee63c81cdb844c9ae9c95afea920ddf29d8498559393d1164e68ab7fc70711",
+          "answer": "2",
+          "originalTaskId": "047d67ee439844009a40cd8ec42ab879",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "1af14d75647c4f84856fbef877b7e92d",
+          "imageSha256": "d6071956b36d98bf557e47d8da5359db0325df0e954f69e53cb596d07d520231",
+          "answer": "2",
+          "originalTaskId": "498ec4df2bc1416484e6a89091d52eb0",
+          "view": "rearranged",
+          "label": "Rearranged",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "sourceExperimentId": "4f45c8c218f74e1690dbff592fb7e79d",
+      "redrawExperimentId": "fcae1d8e2aa54c8b817c5a663a4fcaa3",
+      "redraws": [
+        {
+          "taskId": "0ca5fd65fc7b4514a6800ff7ee628532",
+          "imageSha256": "a51b045838253b216c5b4c6aca842d7ec500fca6266531d4cb2faf049871360c",
+          "answer": "4",
+          "originalTaskId": "37fc4dd8c115440ca649840acf38899e",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "e0c80a0da9b54f638b9a06f96c654302",
+          "imageSha256": "3ce3886a201d48ba3e0f06ad73b7caf72404ac65924f847165b4f7e8f2953215",
+          "answer": "4",
+          "originalTaskId": "37fc4dd8c115440ca649840acf38899e",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "dab82a37cccf49ae8761f4b7f7cdc4b3",
+          "imageSha256": "7bff65ba4298fff261bfb8faa3b8431e40ca07a50d113dc0df6d0d5cd409eca1",
+          "answer": "3",
+          "originalTaskId": "37fc4dd8c115440ca649840acf38899e",
+          "view": "removed",
+          "label": "One removed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "b4e3a9c541fb4002b3f71eac8e9c81cd",
+          "imageSha256": "0985e54512f46e91e5fa03f3d1f59d1edcf9eb129d5bd2517f4517b6218d1dd0",
+          "answer": "2",
+          "originalTaskId": "7e403d928c1743298d52c5a174d849cb",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d0e3dc0ce754481db65f977ad2df2b0c",
+          "imageSha256": "228e18cf6fc51ad8bfe28ae9b24c447869e7ec65c2460f5a33012740bc3ea0bc",
+          "answer": "2",
+          "originalTaskId": "7e403d928c1743298d52c5a174d849cb",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "7ef6d61102304842a6db768584ad57d9",
+          "imageSha256": "439b134afec9163dec9b993facdb2e19d6db2c1fc056713e063c9895844533a8",
+          "answer": "1",
+          "originalTaskId": "7e403d928c1743298d52c5a174d849cb",
+          "view": "removed",
+          "label": "One removed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "2c51a32762e74d4c9794b306d6fa8294",
+          "imageSha256": "cc45e26cc2c94b02881e329fba71e8c26add81e72c5fde492dfdfb7f19e58f1b",
+          "answer": "3",
+          "originalTaskId": "1577a02756de4a75a9e8eb7a384c7be1",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "98a9c83e5c3b48588e8e097e5d2d8fc9",
+          "imageSha256": "fb69e6da33d113987261197c01817268dcc62449a9992fcd34d44da1ed18f6c4",
+          "answer": "3",
+          "originalTaskId": "1577a02756de4a75a9e8eb7a384c7be1",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "5001799df01c4e3f8a7d51533461a18d",
+          "imageSha256": "da7aa83f4968ca249d6517f74ba5de03fb3434913939a6638fc334f25b269233",
+          "answer": "2",
+          "originalTaskId": "1577a02756de4a75a9e8eb7a384c7be1",
+          "view": "removed",
+          "label": "One removed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "99e1e0b91fae45e0aa7ecf4cd90e697d",
+          "imageSha256": "0982c038e707b5c98be93ca152a35ead2f5b7b37a3dcc220177ac5bbfeee9333",
+          "answer": "3",
+          "originalTaskId": "33eeee1908514fb7aa9704cf77d4c4f6",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "81ca545e8aab4825acb2ed3084101fe9",
+          "imageSha256": "403acb38b4891018343f748fd28b83c2f8b4100c5cee61c16882a7ee51d690b8",
+          "answer": "3",
+          "originalTaskId": "33eeee1908514fb7aa9704cf77d4c4f6",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "8fec7a2a4865412f86ad9d695708e8e9",
+          "imageSha256": "5e4933d922610b59164874f1c6440c4beb9dec264821798f92304d323a8f3b7c",
+          "answer": "2",
+          "originalTaskId": "33eeee1908514fb7aa9704cf77d4c4f6",
+          "view": "removed",
+          "label": "One removed",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "occlusion",
+      "sourceExperimentId": "50e6dd26cac2496f8803725ef996e649",
+      "redrawExperimentId": "73332840b06f4f7997d0a96d6d66277d",
+      "redraws": [
+        {
+          "taskId": "8b20b615e3a94cc1891cf277dff284b2",
+          "imageSha256": "572b23be03a9a3526fa3c7b65f9fd6be798add157ae624cef18bd9191290603e",
+          "answer": "Teal Circle",
+          "originalTaskId": "c0f0d8c1dcae460992d5888c7b1c9bb9",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "ac69cdba99c441999ae05048752fd925",
+          "imageSha256": "d3ef6422187dba45931f431f2560c9ee69fa441ad9c30382ea44912ce99309ad",
+          "answer": "Teal Circle",
+          "originalTaskId": "c0f0d8c1dcae460992d5888c7b1c9bb9",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "9af5c756dbaa445d8672fb5382b204d8",
+          "imageSha256": "b7592bdce17cef2b167c53e7046701e9216e60e34242ff3d703d7236bda2698b",
+          "answer": "Teal Circle",
+          "originalTaskId": "b34ddbe7d4574d3b9e4a4d25675597ec",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "6fbd0e0d43dc4774b4629c5a8bd3e94a",
+          "imageSha256": "ecb2f33eea23d66a5bd01886950a264f9452de83a3ca14205cac2129e5151362",
+          "answer": "Teal Circle",
+          "originalTaskId": "b34ddbe7d4574d3b9e4a4d25675597ec",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "de579106921143bfbfe19a36d2740337",
+          "imageSha256": "94313ae123902aa3d9d43d006d01dac0d046fd30820510c7bd71d5a04c6d06fe",
+          "answer": "Amber Circle",
+          "originalTaskId": "f3ba2a1da0ef4f36b72b1c156581dffb",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "8d5fdd3cd1004e23b0b5f43366f1dad8",
+          "imageSha256": "7abb3c1ec8601c85301256ab49a75316fb175ee1075ff7c9dc25a2105d9f2787",
+          "answer": "Amber Circle",
+          "originalTaskId": "f3ba2a1da0ef4f36b72b1c156581dffb",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "079ea70c84ce4582a18b57cd641fe6f0",
+          "imageSha256": "e6339b6bda54ac28da536b43b115d5cde7197c439e03c324f279c469c6d28183",
+          "answer": "Blue Diamond",
+          "originalTaskId": "c2c57b23855344beaf3378f9690352e6",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "3641c16b72b34120b6beb806db284775",
+          "imageSha256": "ecfc65c53657bac67f94c7a057012709f19882043c6f2d1b0b4f5e8f981db066",
+          "answer": "Blue Diamond",
+          "originalTaskId": "c2c57b23855344beaf3378f9690352e6",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "relative-position",
+      "sourceExperimentId": "069c534992544e5bb7e6d0222764d1cb",
+      "redrawExperimentId": "f48516f6af8e4c69bb9f5f3bf06e9cd3",
+      "redraws": [
+        {
+          "taskId": "48061741ba2246dc9cce437e6a7f1ddb",
+          "imageSha256": "5e5306582237a17eed77bd32b1abbd9c328cd6a0809237d1350a012dbd17acc9",
+          "answer": "Blue Square",
+          "originalTaskId": "957fce242f8f415898f10a57f1597fdd",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "a6b0c0b97d7548c2a2fac841b88f540b",
+          "imageSha256": "a3c58deb652d43677eef09c96166d305dbb5a4cd89d08a62c2ba199a7fa60851",
+          "answer": "Coral Diamond",
+          "originalTaskId": "58e6638bc62a49aeaaddce57d38bb1b0",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "9c1d3961276d4f7e9bfd1dfeaf1316a5",
+          "imageSha256": "db674022acfb7d370cfe08591750da75b4d823b7ee9c9023e88a3375c46e9841",
+          "answer": "Teal Diamond",
+          "originalTaskId": "c4e6591a23f545adabd89bd205ef8952",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "381905a2152c40139540a348d932dcbd",
+          "imageSha256": "2572cc4e1046b70f36012a9c6820ca764cc4404a31ba1fc6e5dde11820fc188c",
+          "answer": "Amber Triangle",
+          "originalTaskId": "8f83113427b14570869ac25cee036a73",
+          "view": "mirrored",
+          "label": "Mirrored",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "c6493477b9e54989a22b47497e9ff56e",
+          "imageSha256": "e968924e2f0fb95880ff2fb794d7afdcca3e83c77a777208ef8d94e05b280c5d",
+          "answer": "Coral Diamond",
+          "originalTaskId": "8f83113427b14570869ac25cee036a73",
+          "view": "flipped",
+          "label": "Flipped",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "sourceExperimentId": "b015a2baeb3744c7882fef4dc139505d",
+      "redrawExperimentId": "7b777b64e5264aacb25e18f399b0d1fd",
+      "redraws": [
+        {
+          "taskId": "4e463bd0128b4b55ace191672540d4d5",
+          "imageSha256": "8184d7d0f5e36868de9ded60e3c3ec3472291624a623e0239a5899e462004971",
+          "answer": "No",
+          "originalTaskId": "1d895a6cf7e94e9cb11d0b47d4e537ba",
+          "view": "feet",
+          "label": "In feet",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "94b3c5bfc94c45109d2a74ea3dcb0e6d",
+          "imageSha256": "64e1fb49b076a67a52e9a0deb17538edcfc2336755fb8c3f16b7efb4062a8db5",
+          "answer": "Yes",
+          "originalTaskId": "1d895a6cf7e94e9cb11d0b47d4e537ba",
+          "view": "level",
+          "label": "Level changed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "058d1a676a864c50b3704b8af371ff25",
+          "imageSha256": "ea13148818319224b1a5760c59a9e0e58e46f4453770f7a0468147a08ec91be5",
+          "answer": "Yes",
+          "originalTaskId": "18ed0465d1934179942aede95afaddb2",
+          "view": "feet",
+          "label": "In feet",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "28accbc2fa824e599ce82e5e19f564c6",
+          "imageSha256": "f42d4e27c522c456f8cb582513a7ea24935d1cef78130f2222570ce06b85b014",
+          "answer": "No",
+          "originalTaskId": "18ed0465d1934179942aede95afaddb2",
+          "view": "level",
+          "label": "Level changed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "287940cac134427da60e649312583ae8",
+          "imageSha256": "004f0be3fb88e1807f88cad9a4860ffb21573ac25f024a28c1a1b7c20d6f9c53",
+          "answer": "No",
+          "originalTaskId": "6363194a2ec0425c8e570ee42451e393",
+          "view": "feet",
+          "label": "In feet",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "559d0d0f25dd4eea8840e7408b850329",
+          "imageSha256": "18992efc4320812b126c1938246112cc693bc6909657ebbd735717ecfd6021ec",
+          "answer": "Yes",
+          "originalTaskId": "6363194a2ec0425c8e570ee42451e393",
+          "view": "level",
+          "label": "Level changed",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "1918c81c4b714a1cb4e5e23063f5994c",
+          "imageSha256": "162fb14eae8244fbf286eb602f70ec057d04bdad4a1f960eb07b6dd6795bfbf5",
+          "answer": "Yes",
+          "originalTaskId": "8b0c34ad5bc84e569be81463a80faea9",
+          "view": "feet",
+          "label": "In feet",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "15b83d6625824a86b001a19dc38d59b2",
+          "imageSha256": "a93e93c47cb50fc0a4a844f4bcc401252375ba0ba1e40b9dfef488d8ec07f954",
+          "answer": "No",
+          "originalTaskId": "8b0c34ad5bc84e569be81463a80faea9",
+          "view": "level",
+          "label": "Level changed",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "solar-thermal",
+      "questionType": "hottest-panel",
+      "sourceExperimentId": "2f552970e694423da1b36214d21a78fb",
+      "redrawExperimentId": "77e457accb434bd5b9c03436834100f4",
+      "redraws": [
+        {
+          "taskId": "86e0178aa12c40718b005692a2b9d96b",
+          "imageSha256": "22d896e6e12883c2acd205f14f59dfb9bfae8430a034e976e97fe1a070bf0364",
+          "answer": "A",
+          "originalTaskId": "cde752b186874e2ea20ef56e67d803c2",
+          "view": "panels",
+          "label": "Panels reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "97dc932f67dc4187a1ebea5daef4de1e",
+          "imageSha256": "aacef716f38d249b154bc5239dabce6105a441607791393fa167147dd93ce59a",
+          "answer": "C",
+          "originalTaskId": "c89424beb03b4df2974840d2c7182b78",
+          "view": "panels",
+          "label": "Panels reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "c3694c6116b94cfaa2b099442abef396",
+          "imageSha256": "08ed38c4417b6ceee9543ab7e59667d3d0d5bfce9604be611579ee7ce4468fad",
+          "answer": "C",
+          "originalTaskId": "1fcb07bed19548c6aa36541f55f7034f",
+          "view": "panels",
+          "label": "Panels reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "c7e5132f9a5543d39eb016dcfce3ef31",
+          "imageSha256": "cd558b438d2a709c024c73222d743aa1da3d93f49f55c63157e3ac55e02a397f",
+          "answer": "C",
+          "originalTaskId": "c9cdb397965f491e985bb577a3958ce2",
+          "view": "panels",
+          "label": "Panels reordered",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "sourceExperimentId": "088eb21b086246c98786f8e5f52b2e06",
+      "redrawExperimentId": "f708586cf53d459f95c628307c72f34f",
+      "redraws": [
+        {
+          "taskId": "dcf7e25a6d5540bf83710b98cde2ca10",
+          "imageSha256": "21d9c2a8764d20227907e7de5806f141693818f5b3b04a21aebac80e3e5ef9f0",
+          "answer": "50",
+          "originalTaskId": "448902fe6649433e94a4e41dbfa00295",
+          "view": "transposed",
+          "label": "Transposed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "e941577ad5444338adc215f80fa97036",
+          "imageSha256": "d871ea33c83482a8c11286239469412d4f75f9f36f72dbafa7e0479934486b80",
+          "answer": "50",
+          "originalTaskId": "448902fe6649433e94a4e41dbfa00295",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "5269508f7eb1484a8855be0d62cd9f87",
+          "imageSha256": "0a85ebdcf2c0defce03f836bdfaa839cd6d98fbd080304ca551077087b5467b0",
+          "answer": "21",
+          "originalTaskId": "448902fe6649433e94a4e41dbfa00295",
+          "view": "cells",
+          "label": "Cells swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "3b9db7ec44474298b0fa544f857e5d8a",
+          "imageSha256": "77293ab22950050825f14aa3ede9933abc87648505723b555e4e7b479c14a1c1",
+          "answer": "26",
+          "originalTaskId": "bd50055fb8ca4b97b324d62705195b15",
+          "view": "transposed",
+          "label": "Transposed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "950ab6b28c504bb7a20389b0b224bf00",
+          "imageSha256": "6c4992c496d8f822b9f177bc7f599039daf78e4735a232baac31f4d36af98183",
+          "answer": "26",
+          "originalTaskId": "bd50055fb8ca4b97b324d62705195b15",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "381906b5d4ae46b98cfc966af38b06ad",
+          "imageSha256": "314c319b1c04fc3c24aca267e9b573be904926f1e3004e8dafe76dd7900fc6fa",
+          "answer": "39",
+          "originalTaskId": "bd50055fb8ca4b97b324d62705195b15",
+          "view": "cells",
+          "label": "Cells swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "efc3d2c69efe4dbdb6d20772ab15da03",
+          "imageSha256": "162fae59e6f0debf6994df9e93cdcf503a7fb10c0d771fe9292e5cb64772ae2c",
+          "answer": "72",
+          "originalTaskId": "90119384e7c04ff39bdd82f20244003c",
+          "view": "transposed",
+          "label": "Transposed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "18c588792bcf4d77ad0ef4147c325752",
+          "imageSha256": "6a5bb87279d0ee6ed3ec82e97f96517fdcd520a670a5ba34e34297fcc4294359",
+          "answer": "72",
+          "originalTaskId": "90119384e7c04ff39bdd82f20244003c",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "ae25f073700145598f271ce23fd11878",
+          "imageSha256": "0b3ecdd2d49ca50890faf028b25e24ceb4af696bed70f52b4655f37158aaf197",
+          "answer": "85",
+          "originalTaskId": "90119384e7c04ff39bdd82f20244003c",
+          "view": "cells",
+          "label": "Cells swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "c4c263bf26cb48f392d08edd0e073354",
+          "imageSha256": "caeaf754304c624fa26982faf5a2dee2ef2b68d291c8fd5e2d189a3c786a95a3",
+          "answer": "75",
+          "originalTaskId": "9ad97601493741a29a082f0bd5bfa78e",
+          "view": "transposed",
+          "label": "Transposed",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "7aee93b5806a4ae490272447bd02fe7b",
+          "imageSha256": "7d0d8b52bc64f1bbd1a5b58713029dd7582fe9b76b4bf1866fe8c296f484762f",
+          "answer": "75",
+          "originalTaskId": "9ad97601493741a29a082f0bd5bfa78e",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d35f6a66889f4635b1dfc89e7d8f9c77",
+          "imageSha256": "6adf1763dee810e19da86115c064cd2149a9153ad77f64b72897453c2a5e878b",
+          "answer": "66",
+          "originalTaskId": "9ad97601493741a29a082f0bd5bfa78e",
+          "view": "cells",
+          "label": "Cells swapped",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "table-grids",
+      "questionType": "row-aggregate",
+      "sourceExperimentId": "8d7caa42a7a9423bb10d0e5f0d509756",
+      "redrawExperimentId": "6fb5901d0acd424b9963a25590b5e52b",
+      "redraws": [
+        {
+          "taskId": "7e3b64461f604475a09caf468eee887f",
+          "imageSha256": "686187c26264fd1efc6368ba883aca474067d5ce3f116b310089f0ac7750908f",
+          "answer": "Team D",
+          "originalTaskId": "d99ba8e03c57463fa2c41c732dacf5cb",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d2e94f7939364f7687ba07414fdbbd5f",
+          "imageSha256": "62a50de7effc290bb5952029f7721b7ae59811a71983e2bd77f9708c4d9d4223",
+          "answer": "Team D",
+          "originalTaskId": "d99ba8e03c57463fa2c41c732dacf5cb",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "5500ca74067241efa10da5e16fa2921d",
+          "imageSha256": "02a6a27033895e741c659ab1e8b27127b5d6dfcbf822532a87e03b3ad2c4048c",
+          "answer": "Team C",
+          "originalTaskId": "d99ba8e03c57463fa2c41c732dacf5cb",
+          "view": "totals",
+          "label": "Row values swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "2f78c575ea424b09b68a30d6f103789a",
+          "imageSha256": "828c27cff2d6840040fc74928e7c1f4fd13909b717b4afa45ee45e58d83987b4",
+          "answer": "Team B",
+          "originalTaskId": "75dd3c2d54c245dab6e488e592ae9bb4",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "8c2de2a9fcdc4ec18806bb3cc77ec914",
+          "imageSha256": "d449bea251ba41ac01af2175134f50f46329fd2263cf8fe623a07bc1e89c5c78",
+          "answer": "Team B",
+          "originalTaskId": "75dd3c2d54c245dab6e488e592ae9bb4",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "d0fb23610d424a5a926fa28eb65e861d",
+          "imageSha256": "de07cd726a4adee6a43c89004640dc968ace3fd25ebe78051e03505eb0844b38",
+          "answer": "Team A",
+          "originalTaskId": "75dd3c2d54c245dab6e488e592ae9bb4",
+          "view": "totals",
+          "label": "Row values swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "3e65669c97d445afa852de69949439a7",
+          "imageSha256": "98c4620df56ca81de64f9d8341f50a76d1243fa1f9045e99d7a7fc18fbd86661",
+          "answer": "Team A",
+          "originalTaskId": "a4f99df597a749db93b21a201ccbbe8b",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "e3fb037ff21d4103aae949493baf8a23",
+          "imageSha256": "f6218d34785626a0c1b3aab870f777569917e68d296f085c9f550cb5c9782e78",
+          "answer": "Team A",
+          "originalTaskId": "a4f99df597a749db93b21a201ccbbe8b",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "cd48df9bd56f4309bb03a2e2087ce13f",
+          "imageSha256": "7bbdb77e669b878ff0f85464c54e6f7e76ddce1f0e8b3dcec4ea35fa45415a51",
+          "answer": "Team D",
+          "originalTaskId": "a4f99df597a749db93b21a201ccbbe8b",
+          "view": "totals",
+          "label": "Row values swapped",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "5dc49b48867b4b9bb59f46ccce496b4a",
+          "imageSha256": "f2a9d7fc8d02da402040443c82089a43c61d7bb91ef8319cdabb97eca0192c11",
+          "answer": "Team D",
+          "originalTaskId": "8a16eb7ae1504b2a858d5b8db9ce2cd5",
+          "view": "rows",
+          "label": "Rows shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "10b07c81f00f4c0ab7c811cc3c206c9c",
+          "imageSha256": "b6281625d322b238f15e6a40ea7f516f2763b418eb75c0be1de46e08e40059f3",
+          "answer": "Team D",
+          "originalTaskId": "8a16eb7ae1504b2a858d5b8db9ce2cd5",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "1237fd5078f34ea5a136aaae10e50e5e",
+          "imageSha256": "b0ed26278c3ff06609eb3d51108bf45359c6af36f35a87f82246edaa9e575ff1",
+          "answer": "Team B",
+          "originalTaskId": "8a16eb7ae1504b2a858d5b8db9ce2cd5",
+          "view": "totals",
+          "label": "Row values swapped",
+          "sameAnswer": false
+        }
+      ]
+    },
+    {
+      "family": "table-grids",
+      "questionType": "schedule-free",
+      "sourceExperimentId": "7bf484dee4804d2caaa4d8d506be05ee",
+      "redrawExperimentId": "bfa169786f544f2e80c190f305ba2276",
+      "redraws": [
+        {
+          "taskId": "fdacc5bec30846d5819e8fc46c00996b",
+          "imageSha256": "26880003d10d410ca213c83cb04412da81ba2c7f828123663500faffd0ab1742",
+          "answer": "1",
+          "originalTaskId": "d4c67dd81c6e4839a2575f0556450dbb",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "221acb8513a44d86b8ccc6d731720f08",
+          "imageSha256": "909ea2fd57ca021b09f42813b3552f5c2cd8f19b87f93f489fd22b28ee57b633",
+          "answer": "1",
+          "originalTaskId": "88fd38de21d24981bc97673f3dd0d27e",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "2161d81c261b461799cef34814a69c34",
+          "imageSha256": "934bec5b0a643c32355bfa564031cb9f2e1c5b082e9182ca8e7b022a2ea6a63d",
+          "answer": "1",
+          "originalTaskId": "a4bf294f677b485e9d44fd269f3b0388",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "060c2ff5639941a9a2b163c5cef52e13",
+          "imageSha256": "e556ff34c123ef35a12778ceaf565cd9b1d54cf0e873897ebb8d85e44de9367c",
+          "answer": "1",
+          "originalTaskId": "4fb3481956654c48b608723b4cad39a5",
+          "view": "columns",
+          "label": "Columns shuffled",
+          "sameAnswer": true
+        }
+      ]
+    },
+    {
+      "family": "water-reports",
+      "questionType": "water-limit",
+      "sourceExperimentId": "b492bcdfeb6e469c941d0503234f0a71",
+      "redrawExperimentId": "4b0b2c196d7f46cf9ba50b3473be9d6e",
+      "redraws": [
+        {
+          "taskId": "aa2a1dc7db8744bfb432dca09ccebe3a",
+          "imageSha256": "5b808f87c4e08e7ab31a62cdaf6c2e32865f0f2c4f040d58ff2502b18f4247a3",
+          "answer": "A",
+          "originalTaskId": "c8aa6a64ae8c46229eeb8bacba970748",
+          "view": "samples",
+          "label": "Samples reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "2c2e3ac581e344d7bcc3e7b8744aff90",
+          "imageSha256": "7f2bee69b0d23a7c347dd6dd86ac6aaba278f1ce3b8be83be26845b36ee9de89",
+          "answer": "B",
+          "originalTaskId": "3821294b038a46058d065cd3fcc2a07c",
+          "view": "samples",
+          "label": "Samples reordered",
+          "sameAnswer": false
+        },
+        {
+          "taskId": "003bc67ef3f94a55acfaf026e86e6746",
+          "imageSha256": "a97f2edbbce1b71042c9ec86293316b0346d5c578a2934834454c8c097d23b20",
+          "answer": "B",
+          "originalTaskId": "776440df4eb74a77b4d03a788192e686",
+          "view": "samples",
+          "label": "Samples reordered",
+          "sameAnswer": true
+        },
+        {
+          "taskId": "adde19640f8d45ab96e34896c3e3b27b",
+          "imageSha256": "34df880bceeb77fc2e5268208a688043973ca8ade3fa86079c046215fcbfd6fd",
+          "answer": "A",
+          "originalTaskId": "883ad04e12784a6b889eae87617bbb38",
+          "view": "samples",
+          "label": "Samples reordered",
+          "sameAnswer": false
+        }
+      ]
+    }
+  ],
+  "fingerprint": "ec3fb32dec3acb49be0f785f587464daceba424ad41760241780e1f0bd91a8e4"
+}

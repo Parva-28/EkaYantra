@@ -18,6 +18,10 @@
       }
     }
   ],
+  "pixelReadback": {
+    "checked": 151,
+    "agreed": 151
+  },
   "studies": {
     "cross-family": {
       "study": "cross-family-v1",
@@ -1165,6 +1169,16 @@
       "requirement": "Difficulty sweep: frozen inputs and reproducible grades",
       "status": "passed",
       "detail": "difficulty-sweep-v1"
+    },
+    {
+      "requirement": "Network answers read back from the rendered pixels alone",
+      "status": "passed",
+      "detail": "151/151 saved reachability and failover images"
+    },
+    {
+      "requirement": "Understanding study: saved redraws match their frozen manifest",
+      "status": "passed",
+      "detail": "understanding-v1"
     }
   ],
   "frontierStatus": "The organizers publish no list of accepted models, so acceptance as frontier is their decision. Mistral Large 4 (about 1T parameters) scored 16/16 on the frozen benchmark and its holdout, and several other hosted and local models are saved. Closed frontier models were not run because their APIs need paid access.",

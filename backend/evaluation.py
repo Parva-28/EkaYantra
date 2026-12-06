@@ -15,6 +15,7 @@ from .families.monthly_sales import QUESTIONS as SALES_QUESTIONS
 from .settings import read_settings
 from .comparison import CONTROLLED_MODE, run_metrics
 from .families.networks import misconception_answers
+from .text_inputs import PREAMBLE, TEXT_ONLY, describe
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/responses"
 SCORING_VERSION = "answer-v1"
@@ -73,7 +74,7 @@ class LocalVision:
         content = [
             {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64encode(png).decode("ascii")}},
             {"type": "text", "text": prompt},
-        ]
+        ] if png is not None else [{"type": "text", "text": prompt}]  # text-only condition: no image at all
         try:
             reply = client.post(f"{self._endpoints[model]}/chat/completions", json={
                 "model": model, "messages": [{"role": "user", "content": content}],
@@ -391,16 +392,23 @@ def run_evaluation(store, provider, run, *, pause_seconds=0, max_new_tasks=None,
                 return
             start = time.monotonic()
             stop = False
+            text_only = (run.get("requestSettings") or {}).get("inputMode") == TEXT_ONLY
+            facts = describe(task) if text_only else None
             result = {"taskId": task["id"], "expectedAnswer": task["referenceAnswer"], "question": task["question"],
-                      "imageSha256": task.get("imageSha256")}
+                      "imageSha256": None if text_only else task.get("imageSha256")}
             try:
-                png = read_question_png(store, task)
-            except OSError:
-                result.update(status="error", error="The saved question PNG is missing or its checksum does not match.")
+                png = None if text_only else read_question_png(store, task)
+                if text_only and facts is None:
+                    raise OSError("This family has no text form.")
+            except OSError as problem:
+                message = str(problem) if text_only else "The saved question PNG is missing or its checksum does not match."
+                result.update(status="error", error=message)
             else:
                 prompt = task["question"]
                 if task["questionType"] != SCENE_MODE and "inputFingerprint" not in run:
                     prompt = "\n\n".join((prompt, task["assumptions"], answer_instruction(task)))
+                if text_only:
+                    prompt = PREAMBLE + facts + "\n\n" + prompt
                 instruction = (run.get("requestSettings") or {}).get("responseInstruction")
                 if instruction:
                     prompt = prompt + "\n\n" + instruction
