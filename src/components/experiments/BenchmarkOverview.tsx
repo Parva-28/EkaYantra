@@ -16,12 +16,13 @@ const families = [
   { id: "object-scenes", title: "Object scenes", description: "Count objects and compare positions." },
 ] as const;
 
-export function BenchmarkOverview({ experiment, tasks, library, loading, unavailable, children }: {
+export function BenchmarkOverview({ experiment, tasks, library, loading, unavailable, tour, children }: {
   experiment?: ExperimentRecord;
   tasks: VisualTask[];
   library: VisualTask[];
   loading: boolean;
   unavailable: boolean;
+  tour?: ReactNode;
   children?: ReactNode;
 }) {
   const counts = variants.map(([id, label]) => ({
@@ -46,7 +47,7 @@ export function BenchmarkOverview({ experiment, tasks, library, loading, unavail
 
   return (
     <>
-      <BenchmarkHero experiment={experiment} tasks={tasks} loading={loading} />
+      <BenchmarkHero experiment={experiment} tasks={tasks} loading={loading} tour={tour} />
       {children}
       <section id="benchmark-overview" className="benchmark-overview" aria-label="Frozen benchmark composition">
         {experiment ? <>

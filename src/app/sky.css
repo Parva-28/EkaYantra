@@ -167,6 +167,8 @@ body::before {
 .workspace.emerald-shell :is(.primary-action, [class~="bg-[#315B85]"]):enabled:hover,
 .workspace.emerald-shell a.primary-action:hover { color: #fff; filter: brightness(1.15); }
 .workspace.emerald-shell :is(.secondary-action, .choice, .workspace-tour-replay .workspace-tour-start) { border-radius: 999px; }
+.research-actions .workspace-tour-replay .workspace-tour-start { border: 0; background: transparent; padding-inline: .4rem; color: var(--accent); }
+.research-actions .workspace-tour-replay .workspace-tour-start:hover { background: var(--accent-soft); }
 .workspace.emerald-shell .choice[aria-pressed=true] { border-color: transparent; background: var(--cta); color: #fff; }
 .workspace.emerald-shell .ey-select { border-radius: 999px; padding-inline: 1rem; }
 .workspace.emerald-shell :is(input:not([type=file], [type=checkbox], [type=radio]), textarea) { border-radius: 14px; }

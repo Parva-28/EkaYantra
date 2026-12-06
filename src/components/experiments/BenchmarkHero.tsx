@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { ExperimentRecord, VisualTask } from "@/types/ekayantra";
 
@@ -13,10 +13,11 @@ const variants = [
 
 type Variant = (typeof variants)[number][0];
 
-export function BenchmarkHero({ experiment, tasks, loading }: {
+export function BenchmarkHero({ experiment, tasks, loading, tour }: {
   experiment?: ExperimentRecord;
   tasks: VisualTask[];
   loading: boolean;
+  tour?: ReactNode;
 }) {
   const [variant, setVariant] = useState<Variant>(variants[0][0]);
   const [showProof, setShowProof] = useState(false);
@@ -35,6 +36,7 @@ export function BenchmarkHero({ experiment, tasks, loading }: {
           {href ? <Link className="research-primary" href={href}>Open benchmark <span aria-hidden="true">↗</span></Link> :
             <Link className="research-primary" href="/method">Read the method <span aria-hidden="true">↗</span></Link>}
           {href && experiment?.evaluationStatus === "evaluated" && <Link className="research-secondary" href={href + "#scores"}>See model results <span aria-hidden="true">→</span></Link>}
+          {tour}
         </div>
       </div>
       <section className="evidence-console" aria-label="Interactive benchmark diagram">

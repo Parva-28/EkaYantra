@@ -1,7 +1,7 @@
 .workspace-tour-replay{display:flex;align-items:center;gap:.65rem}
 .workspace-tour-replay button,.workspace-tour-actions button{min-height:44px;border-radius:8px;padding:.5rem .9rem;font-weight:600;cursor:pointer}
 .workspace-tour-start,.workspace-tour-actions .workspace-tour-next{color:white;background:#1e3a8a}.workspace-tour-start span{margin-right:.22rem}
-.workspace-tour-replay{justify-content:flex-end}.workspace-tour-replay .workspace-tour-start{background:var(--surface);color:var(--accent);border:1px solid var(--border)}
+.workspace-tour-replay{justify-content:flex-start}.workspace-tour-replay .workspace-tour-start{background:var(--surface);color:var(--accent);border:1px solid var(--border)}
 .workspace-tour-dialog[open]{position:fixed;inset:0;margin:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;border:0;background:transparent;color:var(--foreground)}
 .workspace-tour-dialog::backdrop{background:transparent}
 .workspace-tour-halo{position:absolute;pointer-events:none;border:2px solid #7dd3fc;border-radius:9px;box-shadow:0 0 0 200vmax rgb(8 18 40 / 66%)}
