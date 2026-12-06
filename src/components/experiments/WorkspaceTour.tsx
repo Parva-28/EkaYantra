@@ -87,7 +87,7 @@ export function WorkspaceTour() {
       {step && index !== null && <>
         <div aria-hidden="true" ref={halo} className="workspace-tour-halo" />
         <div ref={card} className="workspace-tour-card">
-          <div aria-live="polite" aria-atomic="true">
+          <div key={index} className="workspace-tour-text" aria-live="polite" aria-atomic="true">
             <small>Workspace tour · {index + 1} of {steps.length}</small>
             <h2 id="tour-title">{step.title}</h2><p id="tour-description">{step.text}</p>
           </div>

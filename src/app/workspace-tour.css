@@ -9,4 +9,11 @@
 .workspace-tour-card small{color:var(--accent);font-weight:650}.workspace-tour-card h2{font-size:1.26rem;line-height:1.2;margin:.4rem 0}.workspace-tour-card p{font-size:.93rem;line-height:1.5}
 .workspace-tour-actions{display:flex;align-items:center;gap:.35rem;margin-top:.8rem}.workspace-tour-actions button:first-child{margin-right:auto}.workspace-tour-actions button:hover{background:var(--accent-soft);color:var(--accent)}.workspace-tour-start:hover,.workspace-tour-actions .workspace-tour-next:hover{background:#10213f;color:white}
 .workspace-tour-dialog button:focus-visible,.workspace-tour-replay button:focus-visible{outline:3px solid #578bca;outline-offset:2px}
-@media(prefers-reduced-motion:no-preference){.workspace-tour-card{animation:tour-arrive .16s ease-out}@keyframes tour-arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:no-preference){
+/* The spotlight and the card glide to the next target instead of jumping. The first placement has no start point, so it appears in place. */
+.workspace-tour-halo{transition:left .5s var(--tour-ease),top .5s var(--tour-ease),width .5s var(--tour-ease),height .5s var(--tour-ease)}
+.workspace-tour-card{transition:left .5s var(--tour-ease),top .5s var(--tour-ease)}
+.workspace-tour-dialog{--tour-ease:cubic-bezier(.22,.8,.25,1)}
+.workspace-tour-text{animation:tour-text .35s ease-out .12s backwards}
+@keyframes tour-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.workspace-tour-card{animation:tour-arrive .16s ease-out}@keyframes tour-arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
