@@ -200,6 +200,51 @@ Snapshot from the running backend’s `/api/models` and `/api/evaluation/options
 
 On the original PC the model directory is `ekayantra\.runtime\local-vision`. The launcher uses `bin/llama-server.exe` and a matching `mmproj-*.gguf` for each model. Start Qwen with `.\start-local-vision.ps1 -Model Qwen -Port 8340` and SmolVLM in a second terminal with `.\start-local-vision.ps1 -Model SmolVLM -Port 8341`. Check the backend local-vision settings below and refresh the picker. The submission excludes runtime binaries, model weights and credentials. Reviewing past runs needs none of them.
 
+### Tools, reused components and AI assistance
+
+Declared so a reviewer knows exactly what was written here and what was reused.
+
+| What | Used for | Notes |
+|---|---|---|
+| NetworkX 3.4 | Primary network solver (reachability, critical links, shortest route, minimum cut) | The second solver is our own BFS/Dijkstra in `backend/families/networks.py`; it does not import NetworkX. |
+| Pillow 11.2 | Drawing every PNG, the pixel-only network reader and the reproducibility pixel comparison | All drawing and reading code is ours. |
+| FastAPI, Uvicorn, SQLite, httpx, openpyxl | Backend API, storage, provider calls, spreadsheet export | Standard libraries, pinned in `backend/requirements.txt`. |
+| Next.js 16, React 19, Tailwind CSS 4, Geist font | Workspace frontend | Pinned in `package.json`. |
+| pytest | 288 automated tests plus the mutation check | See [Mutation testing](#mutation-testing). |
+| llama.cpp with SmolVLM 500M and Qwen3-VL 2B | Local models under evaluation | Run as an external server; weights are not in the repository. |
+| OpenRouter, NVIDIA Build, Groq | Hosted models under evaluation | Listed in the [Model inventory](#model-inventory). Models are only evaluated; none of them produces a reference answer. |
+| Cloudflare Workers AI (FLUX.1 schnell) | Drawing described scenes on request | A person confirms each scene's answer before any model sees it. |
+| Claude Code (Anthropic) | AI coding assistant during development, documentation, the deck and the demo video | Every generator, verifier and grading rule is covered by the tests and the mutation check below; reference answers always come from the verifiers, never from an AI model. |
+| edge-tts and FFmpeg | Narration and encoding of the demo video | Not part of the running application. |
+
+No component from an existing visual benchmark (VQA, ChartQA or similar) is reused; tasks, images and answer keys are all produced by this repository's generators.
+
+### Mutation testing
+
+The guide recommends proving that the tests catch deliberately broken code. `backend/mutation_check.py` breaks one checker at a time, runs the full test suite against the broken code, and restores the file byte for byte. A mutant is killed when at least one test fails.
+
+```powershell
+backend\.venv\Scripts\python.exe -m backend.mutation_check
+```
+
+Result on 6 December 2026: **9 of 9 mutants killed.**
+
+| Mutant | What was broken | Caught by |
+|---|---|---|
+| `primary-solver-flipped` | NetworkX answers reachability backwards | `test_comparison.py::test_seeded_network_comparison_has_both_types_at_each_difficulty` |
+| `bfs-uses-failed-links` | The independent BFS treats failed links as usable | `test_comparison.py::test_seeded_network_comparison_has_both_types_at_each_difficulty` |
+| `agreement-always-true` | The two network solvers always "agree" | `test_pipeline.py::test_checker_disagreement_rejects_whole_batch_and_saves_evidence` |
+| `dijkstra-ignores-latency` | The independent route checker counts hops, not latency | `test_pipeline.py::test_all_families_generate_verify_render_and_isolate_overlays[network-diagrams-shortest-route]` |
+| `pixel-reader-counts-down-links` | The pixel-only reader follows failed links | `test_comparison.py::test_comparison_normal_flow_reproducibility_rendering_and_exports` |
+| `bar-pie-agreement-skipped` | Bar and pie charts skip the second checker | `test_pipeline.py::test_checker_disagreement_rejects_whole_batch_and_saves_evidence` |
+| `grader-accepts-anything` | Any parsable reply is graded correct | `test_comparison.py::test_comparison_normal_flow_reproducibility_rendering_and_exports` |
+| `yes-no-not-strict` | Yes/No questions accept any reply | `test_comparison.py::test_comparison_normal_flow_reproducibility_rendering_and_exports` |
+| `reproducibility-always-same` | The reproducibility check calls different pictures identical | `test_reproducibility.py::test_a_single_changed_pixel_is_still_a_mismatch` |
+
+The first run found a real gap: `bar-pie-agreement-skipped` survived, because no test fed the bar and pie verifier two disagreeing checkers. The checker-disagreement test now covers bar charts as well as networks, and the mutant is killed.
+
+Results are written to `submission/mutation-results.json`. The runner stops with an error if a mutant no longer matches exactly one line of live code, so the catalogue cannot silently go out of date.
+
 ### Saved studies and run ledger
 
 These are individual saved runs from the focused submission snapshot. A study can contain earlier attempts with different settings. The matched comparison above uses its two specified runs on identical inputs. Select the study in Method to inspect the exact run settings and failed or excluded cases.
@@ -807,7 +852,7 @@ From the `ekayantra` folder, run both the frontend and backend together with per
 docker compose up --build
 ```
 
-Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`; if the keys are already in `backend/.env.local` from local development, pass `--env-file backend/.env.local` instead. Without keys, saved studies, runs and proofs still open, and the investigation screens say that no model is connected. Port 3000 is bound to `127.0.0.1`, so other devices on the network cannot reach the app or spend your provider quota. Verified on 5 December 2026 with Docker Desktop 4.101.0 (engine 29.10.1, WSL2) on Windows 11: both images built, the backend passed its health check, a fresh volume seeded all the saved experiments and images (102 and 884 at that time; the sample data now holds 143 and 1,426), and every page, the study APIs and the six audit checks responded through the frontend container.
+Then open `http://localhost:3000`. The first start fills the empty volume from `backend/seed`. New records and PNG images remain in the `experiment-data` Docker volume across container restarts. The backend image also carries `benchmarks/` and the two evidence JSON files the Method page reads. To use provider keys, copy `.env.example` to `.env.local` and run `docker compose --env-file .env.local up --build`; if the keys are already in `backend/.env.local` from local development, pass `--env-file backend/.env.local` instead. Without keys, saved studies, runs and proofs still open, and the investigation screens say that no model is connected. Port 3000 is bound to `127.0.0.1`, so other devices on the network cannot reach the app or spend your provider quota. Verified on 5 December 2026 with Docker Desktop 4.101.0 (engine 29.10.1, WSL2) on Windows 11: both images built, the backend passed its health check, a fresh volume seeded all the saved experiments and images (102 and 884 at that time; the sample data now holds 143 and 1,426), and every page, the study APIs and the six audit checks responded through the frontend container. Re-checked on 6 December 2026 from a fresh clone of the GitHub repository with no keys: both images built, the backend passed its health check, the empty volume seeded all 143 saved experiments, and the workspace, Create, Task library, Method, Models, benchmark, investigation and described-scene pages all returned 200 through the frontend container.
 
 ## Folder Guide
 

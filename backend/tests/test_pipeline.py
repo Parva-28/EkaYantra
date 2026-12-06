@@ -88,6 +88,21 @@ def test_checker_disagreement_rejects_whole_batch_and_saves_evidence(tmp_path, m
     assert evidence["agreed"] is False
     assert evidence["networkx"]["reachable"] != evidence["bfs"]["reachable"]
 
+    # The same rule holds outside networks: a bar chart whose second checker disagrees is rejected too.
+    # (Found by backend/mutation_check.py: skipping the bar/pie agreement check used to go unnoticed.)
+    from backend.families import bar_pie
+    real_bar = bar_pie._independent_eval
+    def wrong_bar(spec):
+        result = real_bar(spec)
+        result["answerText"] = "not " + result["answerText"]
+        return result
+    monkeypatch.setattr(bar_pie, "_independent_eval", wrong_bar)
+    bar = dict(CONFIG, family="bar-pie-charts", questionType="bar-comparison", taskCount=3)
+    with pytest.raises(verification.VerificationError):
+        generate_experiment(store, bar, "disagreement-2")
+    assert store.experiments() == store.tasks() == []
+    assert list(store.images.iterdir()) == []
+
 
 def test_partial_render_failure_rolls_back_and_can_retry(tmp_path, monkeypatch):
     store = Store(tmp_path)
