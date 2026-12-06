@@ -403,6 +403,20 @@ def _draw_chart_data(draw, spec: dict):
         draw.text((PLOT_RIGHT - 4, ty - 10), f"Target: {spec['threshold']}", font=font(15), fill=TARGET_COLOR, anchor="rb")
 
     colors = [ALPHA_COLOR, BETA_COLOR]
+    if spec.get("style") == "bars":
+        count = len(spec["series"])
+        width = min(34, (PLOT_RIGHT - PLOT_LEFT - 80) / max(1, n - 1) * 0.7 / count)
+        for idx, s in enumerate(spec["series"]):
+            color = colors[idx % len(colors)]
+            for x, v in zip(xs, s["values"]):
+                x0 = x - width * count / 2 + idx * width
+                draw.rectangle((x0, _y_to_px(v), x0 + width, PLOT_BOTTOM), fill=color, outline="white", width=1)
+        ly = HEIGHT - 52
+        for idx, s in enumerate(spec["series"]):
+            ox = 85 + idx * 230
+            draw.rectangle((ox, ly - 8, ox + 18, ly + 8), fill=colors[idx % len(colors)])
+            draw.text((ox + 28, ly), s["name"], font=font(16), fill=INK, anchor="lm")
+        return xs
     for idx, s in enumerate(spec["series"]):
         color = colors[idx % len(colors)]
         pts = [(x, _y_to_px(v)) for x, v in zip(xs, s["values"])]
@@ -429,7 +443,7 @@ def render_chart_question(spec: dict, path) -> None:
         return
     clean = {
         key: spec[key]
-        for key in ("family", "questionType", "width", "height", "title", "labels", "series", "threshold", "candles")
+        for key in ("family", "questionType", "width", "height", "title", "labels", "series", "threshold", "candles", "style")
         if key in spec
     }
     image, draw, _ = _draw_chart_base(clean)

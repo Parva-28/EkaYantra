@@ -36,6 +36,7 @@ from .judge_package import make_judge_package, write_benchmark_inputs
 from .storage import Store
 from .families import monthly_sales
 from .service import RequestConflict, generate_experiment
+from .views import task_views
 
 
 class GenerateRequest(BaseModel):
@@ -673,6 +674,13 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
             except OSError:
                 raise HTTPException(409, "The saved input image is missing or changed.") from None
         return FileResponse(store.images / f"{task_id}.png", media_type="image/png", filename=f"{task_id}.png")
+
+    @router.get("/tasks/{task_id}/views")
+    def views(task_id: str):
+        task = get_task(task_id)
+        if task.get("verificationStatus") != "verified":
+            return {"views": []}
+        return {"views": task_views(task)}
 
     @router.get("/tasks/{task_id}/explanation")
     def explanation(task_id: str):

@@ -237,7 +237,33 @@ def check_bar_pie_layout(spec: dict) -> dict:
     }
 
 
+def _draw_horizontal_bars(draw, spec: dict, show_values: bool):
+    left, right, top, bottom = 170, 760, 110, 420
+    for tick in range(0, 101, 20):
+        x = left + (tick / 100.0) * (right - left)
+        draw.line((x, top, x, bottom), fill=GRID, width=1)
+        draw.text((x, bottom + 12), str(tick), font=font(15), fill=MUTED, anchor="mt")
+    draw.line((left, top, left, bottom), fill=INK, width=2)
+    draw.line((left, bottom, right, bottom), fill=INK, width=2)
+    cats, vals = spec["categories"], spec["values"]
+    slot_h = (bottom - top) / len(cats)
+    bar_h = min(40, slot_h * 0.56)
+    boxes = []
+    for i, (cat, val) in enumerate(zip(cats, vals)):
+        cy = top + slot_h * (i + 0.5)
+        x_end = left + (val / 100.0) * (right - left)
+        box = (left, cy - bar_h / 2, x_end, cy + bar_h / 2)
+        boxes.append(box)
+        draw.rectangle(box, fill=PALETTE[i % len(PALETTE)], outline=INK, width=2)
+        draw.text((left - 12, cy), cat, font=font(16), fill=INK, anchor="rm")
+        if show_values:
+            draw.text((x_end + 8, cy), str(val), font=font(16), fill=INK, anchor="lm")
+    return boxes
+
+
 def _draw_bars(draw, spec: dict, show_values: bool):
+    if spec.get("orientation") == "horizontal":
+        return _draw_horizontal_bars(draw, spec, show_values)
     left, right, top, bottom = 90, 770, 115, 410
     for tick in range(0, 101, 20):
         y = bottom - (tick / 100.0) * (bottom - top)
@@ -265,7 +291,7 @@ def _draw_bars(draw, spec: dict, show_values: bool):
 
 def _draw_pie(draw, spec: dict, show_pct: bool):
     cx, cy, r = 270, 275, 145
-    start = -90.0
+    start = float(spec.get("startAngle", -90.0))
     wedges = []
     for i, (cat, share) in enumerate(zip(spec["categories"], spec["shares"])):
         sweep = (share / 100.0) * 360.0
@@ -284,12 +310,18 @@ def _draw_pie(draw, spec: dict, show_pct: bool):
     return cx, cy, r, wedges
 
 
+def bar_pie_question(spec: dict) -> str:
+    """The printed question; bars drawn on their side are long rather than tall."""
+    question = BAR_PIE_QUESTIONS[spec["questionType"]]
+    return question.replace("tallest", "longest") if spec.get("orientation") == "horizontal" else question
+
+
 def render_bar_pie_question(spec: dict, path) -> None:
     image = Image.new("RGB", (WIDTH, HEIGHT), "white")
     draw = ImageDraw.Draw(image)
     qtype = spec["questionType"]
     draw.text((35, 22), spec["title"], font=font(24), fill=INK)
-    draw.text((35, 56), BAR_PIE_QUESTIONS[qtype], font=font(17), fill=MUTED)
+    draw.text((35, 56), bar_pie_question(spec), font=font(17), fill=MUTED)
     if qtype == "pie-share":
         _draw_pie(draw, spec, show_pct=False)
     else:

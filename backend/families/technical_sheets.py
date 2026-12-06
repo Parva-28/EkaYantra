@@ -160,24 +160,32 @@ def _house(draw, spec, selected):
 
 def _vehicle(draw, spec, selected):
     start, span = 123, 954
+    facing_right = spec.get("facing") == "right"
+
+    def m(x):
+        return 2*start+span-x if facing_right else x
+
+    def pts(points):
+        return [(m(x), y) for x, y in points]
     front, length = spec["front"], spec["front"]+spec["wheelbase"]+spec["rear"]
     axle1, axle2 = start+round(span*front/length), start+round(span*(front+spec["wheelbase"])/length)
-    draw.polygon([(start, 427), (start+16, 370), (start+133, 348), (start+295, 262),
-                  (start+510, 253), (start+672, 334), (start+910, 353), (start+954, 395),
-                  (start+954, 445), (start+40, 445)], fill="#e9eff2", outline=INK, width=4)
-    draw.polygon([(start+188, 344), (start+309, 280), (start+497, 273), (start+618, 340)],
+    draw.polygon(pts([(start, 427), (start+16, 370), (start+133, 348), (start+295, 262),
+                      (start+510, 253), (start+672, 334), (start+910, 353), (start+954, 395),
+                      (start+954, 445), (start+40, 445)]), fill="#e9eff2", outline=INK, width=4)
+    draw.polygon(pts([(start+188, 344), (start+309, 280), (start+497, 273), (start+618, 340)]),
                  fill=PAPER, outline=INK, width=3)
-    _line(draw, [(start+401, 276), (start+394, 435)], RULE)
-    _line(draw, [(start+625, 344), (start+632, 437)], RULE)
-    for axle in (axle1, axle2):
+    _line(draw, pts([(start+401, 276), (start+394, 435)]), RULE)
+    _line(draw, pts([(start+625, 344), (start+632, 437)]), RULE)
+    for axle in (m(axle1), m(axle2)):
         draw.ellipse((axle-59, 384, axle+59, 502), fill=PAPER, outline=INK, width=4)
         draw.ellipse((axle-34, 409, axle+34, 477), outline=RULE, width=3)
         _line(draw, [(axle-10, 443), (axle+10, 443)])
         _line(draw, [(axle, 433), (axle, 453)])
     for (left,right,y,value), label in zip(((start,axle1,548,front), (axle1,axle2,548,spec["wheelbase"]),
                                             (start,start+span,641,length)), spec["labels"]):
+        left, right = sorted((m(left), m(right)))
         _dim(draw, left, right, 506, y, f"{label}  {value}", PROOF if label == selected else INK)
-    _text(draw, (120, 190), "SIDE ELEVATION   /   FRONT AT LEFT", 21)
+    _text(draw, (120, 190), "SIDE ELEVATION   /   FRONT AT " + ("RIGHT" if facing_right else "LEFT"), 21)
 
 
 def _circuit(draw, spec, selected):

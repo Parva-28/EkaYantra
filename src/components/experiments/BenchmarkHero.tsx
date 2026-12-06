@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { IMAGE_FAMILIES } from "@/data/fixtures";
+import { api } from "@/lib/backend";
 import type { ExperimentRecord, ImageFamilyId, VisualTask } from "@/types/ekayantra";
 
 const variants = [
@@ -14,15 +15,19 @@ const variants = [
 
 type Variant = (typeof variants)[number][0];
 
-const looks = [
-  ["original", "Original"],
-  ["rotated", "Rotated 180°"],
-  ["mirrored", "Mirrored"],
-] as const;
-
-type Look = (typeof looks)[number][0];
+/** The same task data redrawn in a way that suits its family, then verified again. */
+interface TaskView {
+  id: string;
+  label: string;
+  note: string;
+  image: string;
+  question: string;
+  answer: string;
+  sameAnswer: boolean;
+}
 
 const NETWORK: ImageFamilyId = "network-diagrams";
+const ORIGINAL = "original";
 const familyLabel = (id: ImageFamilyId) => IMAGE_FAMILIES.find(item => item.id === id)?.label ?? id;
 const words = (value: string) => value.replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
 const pick = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)];
@@ -38,25 +43,50 @@ export function BenchmarkHero({ experiment, tasks, library = [], loading, tour }
   const [showProof, setShowProof] = useState(false);
   const [family, setFamily] = useState<ImageFamilyId>(NETWORK);
   const [otherId, setOtherId] = useState<string>();
-  const [look, setLook] = useState<Look>("original");
+  const [viewId, setViewId] = useState<string>(ORIGINAL);
+  const [loaded, setLoaded] = useState<{ taskId: string; views: TaskView[] }>();
   const showcase = library.filter(item => item.family !== NETWORK && item.questionImage && item.verificationStatus === "verified");
   const families = [...new Set(showcase.map(item => item.family))];
   const other = family === NETWORK ? undefined : showcase.find(item => item.id === otherId) ?? showcase.find(item => item.family === family);
   const task = other ?? tasks.find(item => item.comparison?.setIndex === 0 && item.comparison.variant === variant);
-  const image = showProof ? task?.explanationImage : task?.questionImage;
+  const otherTaskId = other?.id;
+
+  useEffect(() => {
+    if (!otherTaskId) return;
+    let live = true;
+    api<{ views: TaskView[] }>(`/tasks/${otherTaskId}/views`)
+      .then(body => { if (live) setLoaded({ taskId: otherTaskId, views: body.views }); })
+      .catch(() => { if (live) setLoaded({ taskId: otherTaskId, views: [] }); });
+    return () => { live = false; };
+  }, [otherTaskId]);
+
+  const views = loaded && loaded.taskId === otherTaskId ? loaded.views : [];
+  const viewsPending = Boolean(otherTaskId) && loaded?.taskId !== otherTaskId;
+  const view = other ? views.find(item => item.id === viewId) : undefined;
+  // A redrawn view has no proof image of its own, so its proof is the answer and the note.
+  const image = view?.image ?? (showProof ? task?.explanationImage : task?.questionImage);
   const label = other ? familyLabel(other.family) : variants.find(([id]) => id === variant)?.[1];
+  const resetView = () => { setShowProof(false); setViewId(ORIGINAL); };
   const changeFamily = () => {
     const choices = [NETWORK, ...families].filter(id => id !== family);
     const next = pick(choices);
-    setFamily(next); setShowProof(false); setLook("original");
+    setFamily(next); resetView();
     setOtherId(next === NETWORK ? undefined : pick(showcase.filter(item => item.family === next)).id);
   };
   const siblings = showcase.filter(item => item.family === family && item.id !== other?.id);
   const shuffleTask = () => {
-    if (siblings.length) { setOtherId(pick(siblings).id); setShowProof(false); setLook("original"); }
+    if (siblings.length) { setOtherId(pick(siblings).id); resetView(); }
   };
-  const altered = Boolean(other) && look !== "original" && !showProof;
+  const chooseView = (id: string) => {
+    setViewId(id); setShowProof(false);
+  };
   const href = experiment && `/experiments/${experiment.id}`;
+  const buttonCount = other ? views.length + 2 : variants.length;
+  const question = view?.question ?? task?.question;
+  const answer = view?.answer ?? task?.referenceAnswer;
+  const proofText = view
+    ? `${view.note} Both verifiers agreed on this answer for the redrawn image.`
+    : task?.explanation;
 
   return (
     <header className="research-hero">
@@ -81,9 +111,11 @@ export function BenchmarkHero({ experiment, tasks, library = [], loading, tour }
           </div>
         </div>
         {task && image ? <>
-          {other ? <div className="console-variants" role="group" aria-label="Image view">
-            {looks.map(([id, name]) => <button key={id} type="button" aria-pressed={look === id}
-              onClick={() => { setLook(id); setShowProof(false); }}>{name}</button>)}
+          {other ? <div className="console-variants console-redraws" role="group" aria-label="Redraw this image"
+            style={{ "--redraw-count": buttonCount } as CSSProperties}>
+            <button type="button" aria-pressed={!view} onClick={() => chooseView(ORIGINAL)}>Original</button>
+            {views.map(item => <button key={item.id} type="button" aria-pressed={view?.id === item.id}
+              onClick={() => chooseView(item.id)}>{item.label}</button>)}
             <button type="button" onClick={shuffleTask} disabled={!siblings.length}>Another task</button>
           </div> : <div className="console-variants" role="group" aria-label="Diagram variant">
             {variants.map(([id, name]) => <button key={id} type="button" aria-pressed={variant === id}
@@ -91,13 +123,16 @@ export function BenchmarkHero({ experiment, tasks, library = [], loading, tour }
           </div>}
           <div className="console-image" id="hero-network">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={image} src={image} className={altered ? `look-${look}` : undefined} alt={showProof ? `${label}. ${task.explanation}` : `${label} diagram. ${task.question}`} />
+            <img key={image} src={image} alt={showProof ? `${label}. ${task.explanation}` : `${label} diagram. ${question}`} />
           </div>
           <div className="console-footer">
             <div aria-live="polite">
-              <strong>{showProof ? `Verified answer · ${task.referenceAnswer}` : (other ? task.question : "Can Computer A reach Server B?")}</strong>
-              <p>{showProof ? task.explanation : altered ? "Display view only. Models were graded on the original image."
-                : other ? `${words(other.questionType)}. Use only what the image shows.` : "Use only active connections."}</p>
+              <strong>{showProof ? `Verified answer · ${answer}` : (other ? question : "Can Computer A reach Server B?")}</strong>
+              <p>{showProof ? proofText
+                : view ? `${view.note} Redrawn from the task data and checked again by both verifiers. Display only; models were graded on the original.`
+                : other ? (viewsPending ? "Preparing redraws from the task data…"
+                  : `${words(other.questionType)}. Use only what the image shows.`)
+                : "Use only active connections."}</p>
             </div>
             {task.explanationImage && <button type="button" className="console-proof" aria-expanded={showProof}
               aria-controls="hero-network" onClick={() => setShowProof(value => !value)}>
