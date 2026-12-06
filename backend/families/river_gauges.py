@@ -44,17 +44,26 @@ def render(spec, path):
     draw = ImageDraw.Draw(image)
     font = ImageFont.load_default(size=20)
     draw.text((32, 18), f"River gauge  /  Station {spec['station']}", fill="#182330", font=ImageFont.load_default(size=28))
-    draw.text((32, 60), "Synthetic observation   |   Scale in metres", fill="#455970", font=font)
+    feet = spec.get("units") == "ft"
+    draw.text((32, 60), f"Synthetic observation   |   Scale in {'feet' if feet else 'metres'}", fill="#455970", font=font)
     draw.rectangle((170, 105, 310, 455), fill="#eff4f6", outline="#445566")
     water_y = 455 - 7 * spec["level"]
     draw.rectangle((172, water_y, 308, 454), fill=WATER)
-    for tick in range(0, 51, 5):
-        y = 455 - 7 * tick
-        draw.line((157, y, 170, y), fill="#344955", width=2)
-        draw.text((148, y), f"{tick/10:.1f}", fill="#182330", font=font, anchor="rm")
+    if feet:  # one foot is 0.3048 m, and one decimetre is 7 px on this gauge
+        for tick in range(0, 17):
+            y = round(455 - 7 * tick * 3.048)
+            draw.line((157, y, 170, y), fill="#344955", width=2)
+            if tick % 2 == 0:
+                draw.text((148, y), str(tick), fill="#182330", font=font, anchor="rm")
+    else:
+        for tick in range(0, 51, 5):
+            y = 455 - 7 * tick
+            draw.line((157, y, 170, y), fill="#344955", width=2)
+            draw.text((148, y), f"{tick/10:.1f}", fill="#182330", font=font, anchor="rm")
     y = 455 - 7 * spec["threshold"]
     draw.line((311, y, 365, y), fill=MARK, width=3)
-    draw.text((374, y), f"Threshold {spec['threshold']/10:.1f} m", fill=MARK, font=font, anchor="lm")
+    mark = f"{spec['threshold'] / 3.048:.1f} ft" if feet else f"{spec['threshold']/10:.1f} m"
+    draw.text((374, y), f"Threshold {mark}", fill=MARK, font=font, anchor="lm")
     image.save(path)
 
 

@@ -80,6 +80,48 @@ def test_relabelled_sheet_moves_the_answer_letter(client):
     assert _verify(changed)["primaryAnswer"] == changed["target"]
 
 
+def _view(family, view_id):
+    return next(transform for vid, _, transform in VIEWS[family] if vid == view_id)
+
+
+def test_river_gauge_in_feet_keeps_the_answer_and_a_new_level_flips_it(client):
+    task = _tasks(client, "river-gauges", "water-threshold")[0]
+    feet, _ = _view("river-gauges", "feet")(dict(task["diagram"]), random.Random(1))
+    assert _verify(feet)["primaryAnswer"] == task["referenceAnswer"]
+    level, note = _view("river-gauges", "level")(dict(task["diagram"]), random.Random(1))
+    flipped = "No" if task["referenceAnswer"] == "Yes" else "Yes"
+    assert _verify(level)["primaryAnswer"] == flipped
+    assert f"to {flipped}" in note
+
+
+def test_river_gauge_view_is_rejected_when_its_png_disagrees(client, monkeypatch):
+    task = _tasks(client, "river-gauges", "water-threshold")[0]
+    from backend import rendering
+    from backend.families import river_gauges
+    assert _verify(dict(task["diagram"])) is not None
+
+    def misdrawn(spec, path):  # draws the water 0.5 m higher than the data says
+        river_gauges.render(dict(spec, level=spec["level"] + 5), path)
+    monkeypatch.setitem(rendering.QUESTION_RENDERERS, "river-gauges", misdrawn)
+    assert _verify(dict(task["diagram"])) is None
+
+
+def test_candlestick_redraws_keep_the_bullish_count(client):
+    task = _tasks(client, "financial-charts", "candlestick")[0]
+    views = {view["id"]: view for view in build_views(task)}
+    assert {"ohlc", "sessions"} <= set(views)
+    assert all(views[key]["answer"] == task["referenceAnswer"] for key in ("ohlc", "sessions"))
+
+
+@pytest.mark.parametrize("family,view_id", [("earthquakes", "shifted"), ("flood-maps", "moved"),
+                                            ("chest-phantoms", "side"), ("lab-reports", "result")])
+def test_moving_the_evidence_moves_the_answer(client, family, view_id):
+    task = _tasks(client, family, FAMILY_QUESTION_TYPES[family][0])[0]
+    changed, _ = _view(family, view_id)(dict(task["diagram"]), random.Random(3))
+    assert changed["constructionTarget"] != task["referenceAnswer"]
+    assert _verify(changed)["primaryAnswer"] == changed["constructionTarget"]
+
+
 def test_a_view_with_a_wrong_answer_key_is_rejected(client):
     task = _tasks(client, "house-blueprints", FAMILY_QUESTION_TYPES["house-blueprints"][0])[0]
     spec = dict(task["diagram"])

@@ -111,16 +111,26 @@ def draw_sales(spec, path=None, highlight=None):
     label(26, 30, spec["title"], 25, "lm")
     label(26, 68, "Gross sales (" + spec["unit"] + ")", 18, "lm")
     low, high = min(values), max(values)
-    for y in (130, 230, 330):
+    columns = spec.get("style") == "bars" and low >= 0
+    for y in () if columns else (130, 230, 330):
         draw.line((24, y, width-24, y), fill=GRID, width=1)
     points = []
     for i, value in enumerate(values):
         x = (i + .5) * (width - 36) / len(rows) + 18
-        y = 230 if high == low else 330 - float((value-low)/(high-low)) * 200
+        if columns:  # columns start at zero, so their heights compare honestly
+            y = 360 - float(value / high) * 230 if high else 360
+        else:
+            y = 230 if high == low else 330 - float((value-low)/(high-low)) * 200
         points.append((x, y))
-    draw.line(points, fill=ALPHA_COLOR, width=4)
+    if columns:
+        draw.line((24, 360, width-24, 360), fill=INK, width=2)
+        for x, y in points:
+            draw.rectangle((x-28, y, x+28, 360), fill=ALPHA_COLOR)
+    else:
+        draw.line(points, fill=ALPHA_COLOR, width=4)
     for i, (x, y) in enumerate(points):
-        draw.ellipse((x-5,y-5,x+5,y+5), fill=ALPHA_COLOR)
+        if not columns:
+            draw.ellipse((x-5,y-5,x+5,y+5), fill=ALPHA_COLOR)
         if i == highlight:
             draw.ellipse((x-11,y-11,x+11,y+11), outline=PROOF, width=3)
         label(x, y-16, labels[i], 19, "mb")

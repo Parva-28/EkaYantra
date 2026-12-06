@@ -385,6 +385,11 @@ def _draw_chart_data(draw, spec: dict):
             bullish = c["close"] > c["open"]
             color = BULL_COLOR if bullish else BEAR_COLOR
             draw.line((x, _y_to_px(c["high"]), x, _y_to_px(c["low"])), fill=color, width=3)
+            if spec.get("style") == "ohlc":
+                # OHLC bar: open tick to the left, close tick to the right.
+                draw.line((x - 14, _y_to_px(c["open"]), x, _y_to_px(c["open"])), fill=color, width=4)
+                draw.line((x, _y_to_px(c["close"]), x + 14, _y_to_px(c["close"])), fill=color, width=4)
+                continue
             y_top = _y_to_px(max(c["open"], c["close"]))
             y_bot = _y_to_px(min(c["open"], c["close"]))
             draw.rectangle((x - candle_w / 2, y_top, x + candle_w / 2, y_bot), fill=color, outline=INK, width=2)
@@ -394,6 +399,8 @@ def _draw_chart_data(draw, spec: dict):
         draw.text((112, ly), "Bullish (close > open)", font=font(16), fill=INK, anchor="lm")
         draw.rectangle((340, ly - 8, 358, ly + 8), fill=BEAR_COLOR, outline=INK, width=1)
         draw.text((367, ly), "Bearish (close < open)", font=font(16), fill=INK, anchor="lm")
+        if spec.get("style") == "ohlc":
+            draw.text((600, ly), "Left tick open, right tick close", font=font(15), fill=MUTED, anchor="lm")
         return xs
 
     if qtype == "threshold":

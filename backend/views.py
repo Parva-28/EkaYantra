@@ -14,8 +14,10 @@ import json
 import random
 from collections import OrderedDict
 from copy import deepcopy
+from decimal import Decimal
 from typing import Callable, Optional, Tuple
 
+from .families import river_gauges
 from .families.bar_pie import bar_pie_question
 from .rendering import check_layout, render_question
 from .verification import VerificationError, verify_saved_graph
@@ -78,9 +80,113 @@ def _pie_rotate(spec, rng):
 
 
 def _chart_bars(spec, rng):
-    if spec.get("source") or spec["questionType"] == "candlestick":
+    if spec["questionType"] == "candlestick":
         return None
+    if spec.get("source"):  # monthly sales supplied by the user
+        if any(Decimal(row["amount"]) < 0 for row in spec["rows"]):
+            return None
+        return dict(spec, style="bars"), "Same monthly amounts drawn as columns from zero instead of a line."
     return dict(spec, style="bars"), "Same values drawn as columns instead of a line."
+
+
+def _candle_ohlc(spec, rng):
+    if spec["questionType"] != "candlestick":
+        return None
+    return dict(spec, style="ohlc"), ("Same sessions drawn as OHLC bars: the wick is the range, the left tick "
+                                      "the open and the right tick the close. The count is unchanged.")
+
+
+def _candle_reorder(spec, rng):
+    if spec["questionType"] != "candlestick":
+        return None
+    order = _permutation(rng, len(spec["candles"]))
+    candles = [dict(spec["candles"][i], label=spec["labels"][k]) for k, i in enumerate(order)]
+    return dict(spec, candles=candles), "Same sessions in a different order. The number of bullish sessions is unchanged."
+
+
+def _power_columns(spec, rng):
+    return dict(spec, style="bars"), "Same hourly demand drawn as columns against the capacity line."
+
+
+def _lab_rows(spec, rng):
+    return dict(spec, potassiumFirst=True), "The potassium row is printed first. The answer stays the same."
+
+
+LAB_RESULTS = {"Below": ("Within", "4.32"), "Within": ("Above", "5.10"), "Above": ("Below", "3.40")}
+
+
+def _lab_result(spec, rng):
+    old = spec["constructionTarget"]
+    new, value = LAB_RESULTS[old]
+    return dict(spec, result=value, constructionTarget=new), \
+        f"A different potassium result ({value} mmol/L) is printed, so the answer moves from {old} to {new}."
+
+
+SAMPLES_PER_WINDOW = 180  # 10 seconds at 18 samples a second
+
+
+def _quake_gain(spec, rng):
+    return dict(spec, signal=[round(v / 2) for v in spec["signal"]]), \
+        "Station gain halved: every swing is drawn half as tall. The loudest window is the same."
+
+
+def _quake_shift(spec, rng):
+    old = LABELS.index(spec["constructionTarget"])
+    step = -SAMPLES_PER_WINDOW if old == len(LABELS) - 1 else SAMPLES_PER_WINDOW
+    signal = spec["signal"][-step:] + spec["signal"][:-step]
+    new = LABELS[old + (1 if step > 0 else -1)]
+    when = "later" if step > 0 else "earlier"
+    return dict(spec, signal=signal, constructionTarget=new), \
+        f"The same recording is redrawn 10 seconds {when}, so the largest motion moves from {LABELS[old]} to {new}."
+
+
+def _flood_relabel(spec, rng):
+    order = _permutation(rng, len(spec["roads"]))
+    old = LABELS.index(spec["constructionTarget"])
+    new = LABELS[order.index(old)]
+    note = (f"Road letters reassigned, so the answer moves from {LABELS[old]} to {new}." if new != LABELS[old]
+            else "Road letters reassigned. The flooded road keeps its letter.")
+    return dict(spec, roads=[spec["roads"][i] for i in order], constructionTarget=new), note
+
+
+FLOOD_ANCHOR = (72, 10)  # the first extent point sits this far left of and above the flood centre
+
+
+def _flood_move(spec, rng):
+    old = LABELS.index(spec["constructionTarget"])
+    road = rng.choice([i for i in range(len(spec["roads"])) if i != old])
+    cx, cy = spec["extent"][0][0] + FLOOD_ANCHOR[0], spec["extent"][0][1] + FLOOD_ANCHOR[1]
+    nx, ny = spec["roads"][road][rng.choice((2, 3, 4))]
+    extent = [[x - cx + nx, y - cy + ny] for x, y in spec["extent"]]
+    return dict(spec, extent=extent, constructionTarget=LABELS[road]), \
+        f"The same flood outline is placed over another road, so the answer moves from {LABELS[old]} to {LABELS[road]}."
+
+
+CHEST_MIDLINE = 340
+CHEST_ROWS = (174, 278)
+
+
+def _chest_side(spec, rng):
+    new = "B" if spec["constructionTarget"] == "A" else "A"
+    return dict(spec, cx=2 * CHEST_MIDLINE - spec["cx"], constructionTarget=new), \
+        f"The insert is placed in the other lung field, so the answer moves from {spec['constructionTarget']} to {new}."
+
+
+def _chest_height(spec, rng):
+    return dict(spec, cy=sum(CHEST_ROWS) - spec["cy"]), \
+        "The insert is moved up or down within the same lung field. The answer stays the same."
+
+
+def _river_feet(spec, rng):
+    return dict(spec, units="ft"), "The same gauge with its scale in feet. The water and the mark have not moved."
+
+
+def _river_level(spec, rng):
+    reaches = spec["level"] >= spec["threshold"]
+    level = spec["threshold"] - 3 if reaches else spec["threshold"] + 2
+    old, new = ("Yes", "No") if reaches else ("No", "Yes")
+    return dict(spec, level=level), \
+        f"The water is redrawn at {level / 10:.1f} m, so the answer moves from {old} to {new}."
 
 
 def _chart_swap(spec, rng):
@@ -235,7 +341,8 @@ def _access_swap(spec, rng):
 VIEWS = {
     "bar-pie-charts": [("horizontal", "Axes swapped", _bar_horizontal), ("rotated", "Rotated start", _pie_rotate),
                        ("reordered", "Reordered", _bar_reorder)],
-    "financial-charts": [("bars", "As columns", _chart_bars), ("swapped", "Series swapped", _chart_swap)],
+    "financial-charts": [("bars", "As columns", _chart_bars), ("swapped", "Series swapped", _chart_swap),
+                         ("ohlc", "OHLC bars", _candle_ohlc), ("sessions", "Sessions reordered", _candle_reorder)],
     "table-grids": [("transposed", "Transposed", _table_transpose), ("rows", "Rows shuffled", _table_rows),
                     ("columns", "Columns shuffled", _table_columns)],
     "vehicle-blueprints": [("facing-right", "Facing right", _vehicle_flip), ("relabelled", "Relabelled", _relabel)],
@@ -255,6 +362,12 @@ VIEWS = {
     "cold-chain": [("reversed", "Time reversed", _cold_reverse)],
     "ecg-strips": [("reversed", "Time reversed", _ecg_reverse)],
     "access-plans": [("swapped", "Routes swapped", _access_swap)],
+    "electricity": [("columns", "As columns", _power_columns)],
+    "lab-reports": [("rows", "Rows swapped", _lab_rows), ("result", "New result", _lab_result)],
+    "earthquakes": [("gain", "Gain halved", _quake_gain), ("shifted", "Shifted 10 s", _quake_shift)],
+    "flood-maps": [("relabelled", "Roads relabelled", _flood_relabel), ("moved", "Flood moved", _flood_move)],
+    "chest-phantoms": [("side", "Other side", _chest_side), ("height", "Moved vertically", _chest_height)],
+    "river-gauges": [("feet", "In feet", _river_feet), ("level", "Level changed", _river_level)],
 }
 
 
@@ -271,6 +384,13 @@ def _verify(spec: dict):
         return None
     try:
         evidence = verify_saved_graph(_RawSpec(json.dumps(spec, sort_keys=True).encode()))
+        if spec.get("family") == "river-gauges":
+            # The gauge's second verifier reads the waterline and the mark back from the PNG.
+            buffer = io.BytesIO()
+            buffer.name = "view.png"
+            render_question(spec, buffer)
+            buffer.seek(0)
+            river_gauges.verify_png(buffer, evidence, spec)
     except (VerificationError, KeyError, ValueError, IndexError, StopIteration):
         return None
     return evidence if evidence.get("agreed") else None

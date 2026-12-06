@@ -105,6 +105,32 @@ def test_challenge_self_contained_and_no_leaking_titles(tmp_path):
     assert "essential-failure" not in html
 
 
+def _challenge_data(html):
+    import json
+    start = html.index('type="application/json">') + len('type="application/json">')
+    return json.loads(html[start:html.index("</script>", start)])
+
+
+def test_challenge_offers_rounds_from_other_image_families(tmp_path):
+    client,store,eid,provider=setup(tmp_path)
+    for family, kind in (("geometry-grids", "grid-area"), ("lab-reports", "lab-range")):
+        config = {"name": "Challenge " + family, "family": family, "questionType": kind,
+                  "difficulty": "medium", "taskCount": 4, "seed": "challenge"}
+        assert client.post("/api/experiments/generate", json=config,
+                           headers={"Idempotency-Key": "challenge-" + family}).status_code == 200
+    data = _challenge_data(client.get(f"/api/experiments/{eid}/challenge").text)
+    assert data["pairs"]
+    families = {r["family"] for r in data["families"]}
+    assert {"geometry-grids", "lab-reports"} <= families
+    lab = next(r for r in data["families"] if r["family"] == "lab-reports")
+    assert lab["options"] == ["Below", "Within", "Above"] and lab["answer"] in lab["options"]
+    assert lab["image"] == f"/api/tasks/{lab['image'].split('/')[3]}/image"
+    grid = next(r for r in data["families"] if r["family"] == "geometry-grids")
+    assert grid["options"] == [] and grid["answer"]
+    offline = _challenge_data(challenge_html(store, dict(experiment=store.experiment(eid), tasks=store.tasks(eid), evaluations=[])))
+    assert all(r["image"].startswith("data:image/png;base64,") for r in offline["families"])
+
+
 def test_challenge_names_models_for_readers_and_dates_each_saved_run(tmp_path):
     client,store,eid,provider=setup(tmp_path)
     tasks=store.tasks(eid)

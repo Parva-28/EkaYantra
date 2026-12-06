@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <Link className="challenge-card" href={`/experiments/${PRIMARY_BENCHMARK_ID}/investigate?view=challenge`}>
           <strong>Judge’s Challenge</strong>
-          <span>Can you spot the outage better than the models did?</span>
+          <span>Can you read these images better than the models did?</span>
           <em>Try it</em>
         </Link>
         <ThemeToggle />

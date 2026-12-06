@@ -355,7 +355,8 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
         if not record:
             raise HTTPException(404,"Experiment not found.")
         report=dict(experiment=record,tasks=store.tasks(experiment_id),evaluations=store.evaluations(experiment_id))
-        return Response(challenge_html(store,report),media_type="text/html")
+        # The website links family images instead of embedding them, so the page stays light.
+        return Response(challenge_html(store,report,inline=False,per_family=4),media_type="text/html")
 
     @router.get("/experiments/{experiment_id}/investigations")
     def investigations(experiment_id: str):

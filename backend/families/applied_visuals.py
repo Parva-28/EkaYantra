@@ -189,7 +189,9 @@ def draw_image(s, evidence=None):
         text(68,364,"Elapsed time (seconds)    /    amplitude in relative units",16)
     elif kind in ("lab-range","water-limit"):
         if kind=="lab-range":
-            rows=[["Analyte","Result","Units","Reference interval"],["Sodium",s["sodium"],"mmol/L","135 - 145"],["Potassium",s["result"],"mmol/L",s["low"]+" - "+s["high"]]]
+            analytes=[["Sodium",s["sodium"],"mmol/L","135 - 145"],["Potassium",s["result"],"mmol/L",s["low"]+" - "+s["high"]]]
+            if s.get("potassiumFirst"): analytes.reverse()
+            rows=[["Analyte","Result","Units","Reference interval"],*analytes]
         else:
             rows=[["Sample","Nitrate","Unit","Scenario limit"]]+[[c,n,"mg/L","50"] for c,n in zip(LABELS,s["values"])]
         for i,row in enumerate(rows):
@@ -252,12 +254,15 @@ def draw_image(s, evidence=None):
                 text(x-6,y+36,LABELS[i])
     elif kind=="first-overload":
         limit=s["limit"]
-        text(30,105,f"Capacity {limit} MW   |   Blue line: demand (MW)")
+        columns=s.get("style")=="bars"
+        text(30,105,f"Capacity {limit} MW   |   Blue {'columns' if columns else 'line'}: demand (MW)")
         points=[(82+i*100,330-(n-35)*3) for i,n in enumerate(s["values"])]
+        if columns:
+            for x,y in points: d.rectangle((x-24,y,x+24,338),fill="#8fb8d6",outline=blue,width=2)
         d.line((55,330-(limit-35)*3,615,330-(limit-35)*3),fill="#b25422",width=3)
-        d.line(points,fill=blue,width=3)
+        if not columns: d.line(points,fill=blue,width=3)
         for i,(x,y) in enumerate(points):
-            d.ellipse((x-4,y-4,x+4,y+4),fill=blue)
+            if not columns: d.ellipse((x-4,y-4,x+4,y+4),fill=blue)
             text(x-10,y-28,s["values"][i]);text(x-18,345,f"{8+i}:00")
     elif kind=="hottest-panel" and s.get("imageVersion"):
         field_images.draw_solar(im,s,evidence)
