@@ -1,0 +1,351 @@
+1
+00:00:00,760 --> 00:00:03,084
+Say hello to EkaYantra.
+
+2
+00:00:04,059 --> 00:00:08,135
+A red cross on a network diagram means one connection has failed.
+
+3
+00:00:09,008 --> 00:00:12,460
+But the real question is: can the server still be reached?
+
+4
+00:00:13,323 --> 00:00:15,555
+A wrong Yes hides an outage.
+
+5
+00:00:15,555 --> 00:00:18,743
+A wrong No starts a needless escalation.
+
+6
+00:00:19,704 --> 00:00:23,183
+So, can AI vision models tell the difference?
+
+7
+00:00:23,183 --> 00:00:25,580
+We built a factory to find out.
+
+8
+00:00:28,723 --> 00:00:33,599
+This is the EkaYantra workspace, our entry for Track 2:
+
+9
+00:00:33,599 --> 00:00:35,727
+the Visual Task Factory.
+
+10
+00:00:36,154 --> 00:00:40,801
+Every question here is a picture, with an answer that code has proven,
+
+11
+00:00:40,801 --> 00:00:41,598
+not guessed.
+
+12
+00:00:42,021 --> 00:00:46,351
+And here's the trap in most benchmarks: on this one,
+
+13
+00:00:46,351 --> 00:00:50,681
+a model scores 75% just by answering Yes every time.
+
+14
+00:00:53,504 --> 00:00:57,634
+Code draws every image from a seed, writes the question,
+
+15
+00:00:57,634 --> 00:00:59,404
+and computes the answer.
+
+16
+00:00:59,836 --> 00:01:01,992
+Here's one network, four ways.
+
+17
+00:01:02,417 --> 00:01:05,917
+The same links, rearranged: still Yes.
+
+18
+00:01:06,349 --> 00:01:09,345
+One essential link fails: now it's No.
+
+19
+00:01:09,765 --> 00:01:14,801
+A different link fails, but a backup route survives: Yes again.
+
+20
+00:01:15,231 --> 00:01:17,003
+And here's my favourite part.
+
+21
+00:01:17,429 --> 00:01:21,059
+Every network answer is checked three ways: NetworkX,
+
+22
+00:01:21,059 --> 00:01:23,251
+a separate breadth-first search,
+
+23
+00:01:23,251 --> 00:01:26,881
+and a third checker that never sees the graph at all.
+
+24
+00:01:27,311 --> 00:01:30,954
+It reads the answer back from the pixels alone.
+
+25
+00:01:30,954 --> 00:01:33,667
+All 151 saved network images agree.
+
+26
+00:01:36,498 --> 00:01:38,822
+Anyone can build a new benchmark.
+
+27
+00:01:39,252 --> 00:01:45,728
+Pick one of 25 image families, a question type, a difficulty, and a seed.
+
+28
+00:01:46,153 --> 00:01:50,510
+The same seed always rebuilds the same images and answers,
+
+29
+00:01:50,510 --> 00:01:55,317
+and a batch is saved only when every task passes both verifiers.
+
+30
+00:01:55,738 --> 00:01:59,643
+Open the collection, and all 25 families are here,
+
+31
+00:01:59,643 --> 00:02:05,110
+each with a real example: networks, charts, object scenes, blueprints,
+
+32
+00:02:05,110 --> 00:02:07,062
+circuits and seismograms.
+
+33
+00:02:07,486 --> 00:02:09,859
+You can also bring your own pictures.
+
+34
+00:02:09,859 --> 00:02:13,067
+Upload images or a whole folder, write a question,
+
+35
+00:02:13,067 --> 00:02:16,146
+and confirm its answer before anything is saved.
+
+36
+00:02:16,567 --> 00:02:21,121
+And for real-world scenes, Cloudflare's FLUX model draws a brand-new
+
+37
+00:02:21,121 --> 00:02:23,331
+picture from a sentence you type.
+
+38
+00:02:25,680 --> 00:02:29,630
+Here's one it made: a cozy bookshop on a rainy evening.
+
+39
+00:02:29,630 --> 00:02:32,287
+The question: what colour is the cat?
+
+40
+00:02:32,287 --> 00:02:36,740
+A person confirms the answer, Black, before any model sees it.
+
+41
+00:02:37,159 --> 00:02:40,952
+Nemotron looked at the picture and answered: Black.
+
+42
+00:02:40,952 --> 00:02:41,547
+Correct.
+
+43
+00:02:44,875 --> 00:02:50,905
+The same factory makes 25 kinds of image: charts, tables, lab reports,
+
+44
+00:02:50,905 --> 00:02:52,455
+maps, seismograms.
+
+45
+00:02:52,886 --> 00:02:55,858
+And it can redraw any task from its own data.
+
+46
+00:02:56,284 --> 00:02:59,407
+Halve the gain: every swing is half as tall,
+
+47
+00:02:59,407 --> 00:03:01,536
+and the answer stays the same.
+
+48
+00:03:01,966 --> 00:03:06,262
+Shift the recording by ten seconds: the loudest window moves,
+
+49
+00:03:06,262 --> 00:03:08,586
+and the answer key moves with it.
+
+50
+00:03:09,015 --> 00:03:12,395
+Every redraw passes both verifiers again.
+
+51
+00:03:15,231 --> 00:03:19,493
+Then we test the models: big hosted ones like Mistral Large 4 and
+
+52
+00:03:19,493 --> 00:03:23,034
+Nemotron, and small open models like Qwen and SmolVLM,
+
+53
+00:03:23,034 --> 00:03:25,067
+running right here on a laptop.
+
+54
+00:03:25,495 --> 00:03:30,042
+On the network benchmark, SmolVLM scores 12 out of 16,
+
+55
+00:03:30,042 --> 00:03:33,579
+yet it catches none of the 4 real outages.
+
+56
+00:03:34,005 --> 00:03:37,961
+Answering Yes every time would score exactly the same.
+
+57
+00:03:40,806 --> 00:03:44,172
+Every reply is saved exactly as it came back,
+
+58
+00:03:44,172 --> 00:03:49,034
+and every score links to its image, the raw reply, and the proof.
+
+59
+00:03:49,455 --> 00:03:53,507
+We can hide the image, to see whether a model is only guessing.
+
+60
+00:03:53,934 --> 00:03:59,090
+Or ask it to trace its route, hop by hop, checked against the real graph.
+
+61
+00:04:01,925 --> 00:04:05,737
+But does a right answer mean the model understood the image?
+
+62
+00:04:06,162 --> 00:04:10,119
+We redrew 144 frozen tasks, 256 ways.
+
+63
+00:04:10,119 --> 00:04:17,606
+Some redraws keep every fact; some change one fact, and so the answer.
+
+64
+00:04:18,039 --> 00:04:23,122
+A task counts as understood only if the original and every redraw are
+
+65
+00:04:23,122 --> 00:04:24,227
+answered right.
+
+66
+00:04:24,656 --> 00:04:29,132
+SmolVLM is right on 35% of the originals,
+
+67
+00:04:29,132 --> 00:04:33,172
+but truly understands only 18 of 144.
+
+68
+00:04:33,605 --> 00:04:38,672
+When one fact changed, it gave the old answer back 24 times out of 36.
+
+69
+00:04:38,672 --> 00:04:41,857
+It answers from habit, not from the picture.
+
+70
+00:04:42,285 --> 00:04:48,737
+Mistral Large 4 kept every task it finished, and all 64 of their redraws.
+
+71
+00:04:49,170 --> 00:04:52,118
+We also asked every image twice.
+
+72
+00:04:52,549 --> 00:04:57,681
+Nemotron Super changes a quarter of its answers on the identical image,
+
+73
+00:04:57,681 --> 00:05:00,139
+so part of its drop is just noise.
+
+74
+00:05:00,139 --> 00:05:03,681
+That noise floor is the bar every gap must clear.
+
+75
+00:05:04,113 --> 00:05:07,451
+And with the data written as text instead of an image,
+
+76
+00:05:07,451 --> 00:05:11,717
+we can tell whether a model misread the picture, or failed to reason.
+
+77
+00:05:12,144 --> 00:05:16,940
+This heatmap shows exactly which redraws break which models.
+
+78
+00:05:20,674 --> 00:05:22,638
+And judges can play too.
+
+79
+00:05:23,059 --> 00:05:26,415
+Pick any family, and answer from the clean image.
+
+80
+00:05:26,836 --> 00:05:31,464
+Then reveal the verified proof, and see how the saved models answered.
+
+81
+00:05:33,284 --> 00:05:35,692
+25 image families.
+
+82
+00:05:35,692 --> 00:05:38,769
+737 saved visual tasks.
+
+83
+00:05:38,769 --> 00:05:41,177
+288 passing tests.
+
+84
+00:05:41,177 --> 00:05:45,592
+And a total cost of zero dollars.
+
+85
+00:05:46,896 --> 00:05:47,840
+EkaYantra.
+
+86
+00:05:47,840 --> 00:05:50,295
+Every image drawn by code.
+
+87
+00:05:50,295 --> 00:05:52,183
+Every answer proven.
+
+88
+00:05:52,183 --> 00:05:54,260
+Every score traceable.
