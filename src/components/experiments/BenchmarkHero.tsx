@@ -129,7 +129,7 @@ export function BenchmarkHero({ experiment, tasks, library = [], loading, tour }
             <div aria-live="polite">
               <strong>{showProof ? `Verified answer · ${answer}` : (other ? question : "Can Computer A reach Server B?")}</strong>
               <p>{showProof ? proofText
-                : view ? `${view.note} Redrawn from the task data and checked again by both verifiers. Display only; models were graded on the original.`
+                : view ? `${view.note} Redrawn from the task data and checked again by both verifiers. Models are graded on redraws like this in the Understanding study on the Method page.`
                 : other ? (viewsPending ? "Preparing redraws from the task data…"
                   : `${words(other.questionType)}. Use only what the image shows.`)
                 : "Use only active connections."}</p>
