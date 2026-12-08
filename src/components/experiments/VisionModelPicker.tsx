@@ -13,7 +13,9 @@ export function VisionModelPicker({ options, selected, disabled, onSelect }: {
   const setupModel = options.nvidiaModel && !options.models.includes(options.nvidiaModel) ? options.nvidiaModel : undefined;
   const localModels = options.localModels ?? (options.localModel ? [options.localModel] : []);
   const offlineModels = localModels.filter(model => !options.models.includes(model));
-  const models = [...options.models, ...offlineModels, ...(setupModel ? [setupModel] : [])];
+  // A hosted copy has no local server, so the local models are listed for information and cannot be picked.
+  const elsewhere: string[] = localModels.length === 0 ? [...LAPTOP_MODELS] : [];
+  const models = [...options.models, ...offlineModels, ...(setupModel ? [setupModel] : []), ...elsewhere];
 
   return (
     <fieldset className="vision-picker space-y-2" disabled={disabled}>
@@ -21,11 +23,12 @@ export function VisionModelPicker({ options, selected, disabled, onSelect }: {
       <div className="vision-picker-grid">
         {models.map(model => {
           const nvidia = model === options.nvidiaModel;
-          const local = localModels.includes(model);
-          const provider = nvidia ? "NVIDIA Build" : local ? "On this computer" : options.provider;
+          const local = localModels.includes(model) || elsewhere.includes(model);
+          const provider = nvidia ? "NVIDIA Build" : elsewhere.includes(model) ? "Runs offline on a local computer · results saved"
+            : local ? "On this computer" : options.provider;
           const badge = nvidia ? "NV" : local ? "PC" : provider === "OpenRouter" ? "OR" : provider.slice(0, 2).toUpperCase();
           const offline = offlineModels.includes(model);
-          const unavailable = model === setupModel || offline;
+          const unavailable = model === setupModel || offline || elsewhere.includes(model);
 
           return (
             <label className="vision-option" key={model} data-provider={nvidia ? "nvidia" : local ? "local" : "router"}>
@@ -34,7 +37,7 @@ export function VisionModelPicker({ options, selected, disabled, onSelect }: {
               <span className="vision-provider-badge" aria-hidden="true">{badge}</span>
               <span className="vision-option-copy">
                 <strong>{modelLabel(model)}</strong>
-                <small>{provider}{offline ? " · Server offline" : unavailable ? " · Setup required" : ""}</small>
+                <small>{provider}{offline ? " · Server offline" : model === setupModel ? " · Setup required" : ""}</small>
               </span>
               <span className="vision-option-indicator" aria-hidden="true" />
             </label>
@@ -47,10 +50,9 @@ export function VisionModelPicker({ options, selected, disabled, onSelect }: {
       {offlineModels.length > 0 && <p className="text-xs text-muted">
         Start the offline model’s local server, then refresh this page.
       </p>}
-      {localModels.length === 0 && <p className="text-xs text-muted">
-        The models above run through APIs, so you can try them here.{" "}
-        {LAPTOP_MODELS.map(modelLabel).join(" and ")} ran offline on the developer’s laptop with llama.cpp,
-        so this hosted demo cannot reach them. Their saved replies and scores are in{" "}
+      {elsewhere.length > 0 && <p className="text-xs text-muted">
+        EkaYantra also evaluates models fully offline with llama.cpp. This web demo runs on a small free server,
+        so try the API models here and see the local models’ replies and scores in{" "}
         <Link className="analytics-link" href="/method">Method</Link>.
       </p>}
     </fieldset>

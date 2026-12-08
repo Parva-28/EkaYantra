@@ -13,7 +13,7 @@ const statusLabel=(status:string)=>status==="Missing configuration"?"Not connect
 const LOCAL_PROVIDER="Local llama.cpp";
 const purpose=(provider:string)=>provider==="Cloudflare"||provider==="Mock image provider"?"draws scene images for new task sets":"answers benchmark tasks";
 
-/** Says which models a visitor can try here (API) and which ran only on the developer's laptop. */
+/** Says which models a visitor can try here (API) and which run offline on a local computer. */
 function ModelPlaces({providers}:{providers:Provider[]}){
   const viaApi=providers.filter(p=>p.provider!==LOCAL_PROVIDER&&p.model&&p.status!=="Missing configuration");
   const laptopHere=providers.some(p=>p.provider===LOCAL_PROVIDER);
@@ -27,11 +27,11 @@ function ModelPlaces({providers}:{providers:Provider[]}){
           : <p className="text-sm">No API key is connected on this copy, so the saved runs are what you can browse.</p>}
       </div>
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold">On the developer’s laptop{laptopHere?"":": not on this site"}</h3>
+        <h3 className="text-sm font-semibold">Offline on a local computer</h3>
         <ul className="list-disc space-y-1 pl-5 text-sm">{LAPTOP_MODELS.map(id=><li key={id}><strong>{modelLabel(id)}</strong> · llama.cpp, offline</li>)}</ul>
         <p className="text-sm">{laptopHere
           ?"These run on this computer once their llama.cpp servers are started."
-          :"They were downloaded and run offline on the developer’s laptop, so this hosted demo cannot reach them. Every reply, score and proof from their runs is saved and shown in "}
+          :"EkaYantra also evaluates models fully offline, with no API or cost. This web demo runs on a small free server, so their runs were done on a local computer and every reply, score and proof is saved in "}
           {!laptopHere&&<><Link className="analytics-link" href="/method">Method</Link>.</>}</p>
       </div>
     </div>

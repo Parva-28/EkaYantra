@@ -127,7 +127,7 @@ export function EvaluationPanel({ experimentId, taskId, comparisonTasks, tasks, 
           </label>}
           </div></details>}
           {isOpenRouter && <p className="text-xs text-[#5A626C]">
-            {allTasks.length || 1} planned OpenRouter {allTasks.length > 1 ? "requests" : "request"}. Model charges may apply.
+            {allTasks.length || 1} planned OpenRouter {allTasks.length > 1 ? "requests" : "request"}{selectedModel?.endsWith(":free") ? " using a free model." : ". Model charges may apply."}
           </p>}
           {isNvidia && <p className="text-xs text-[#5A626C]">
             {allTasks.length || 1} planned NVIDIA Build {allTasks.length > 1 ? "requests" : "request"} using your account’s trial allowance. Zero automatic retries.
