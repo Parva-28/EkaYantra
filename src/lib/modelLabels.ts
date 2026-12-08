@@ -8,7 +8,11 @@ const modelNames: Record<string, string> = {
   "gpt-4o-mini": "GPT-4o mini",
   "gemini-2.5-flash-lite": "Gemini 2.5 Flash-Lite",
   "mistral-large-4-1t-a52b": "Mistral Large 4",
+  "flux-1-schnell": "FLUX.1 schnell",
 };
+
+/** Small vision models that ran offline on the developer's laptop through llama.cpp; a hosted copy cannot reach them. */
+export const LAPTOP_MODELS = ["local/SmolVLM-500M-Instruct-Q8_0", "local/Qwen3VL-2B-Instruct-Q4_K_M"] as const;
 
 export function modelLabel(modelId: string): string {
   const name = (modelId.split("/").at(-1) || modelId).replace(/:free$/, "");

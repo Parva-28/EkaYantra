@@ -1,6 +1,6 @@
 import { useId } from "react";
 import Link from "next/link";
-import { modelLabel } from "@/lib/modelLabels";
+import { LAPTOP_MODELS, modelLabel } from "@/lib/modelLabels";
 import type { EvaluationOptions } from "@/types/ekayantra";
 
 export function VisionModelPicker({ options, selected, disabled, onSelect }: {
@@ -46,6 +46,12 @@ export function VisionModelPicker({ options, selected, disabled, onSelect }: {
       </p>}
       {offlineModels.length > 0 && <p className="text-xs text-muted">
         Start the offline model’s local server, then refresh this page.
+      </p>}
+      {localModels.length === 0 && <p className="text-xs text-muted">
+        The models above run through APIs, so you can try them here.{" "}
+        {LAPTOP_MODELS.map(modelLabel).join(" and ")} ran offline on the developer’s laptop with llama.cpp,
+        so this hosted demo cannot reach them. Their saved replies and scores are in{" "}
+        <Link className="analytics-link" href="/method">Method</Link>.
       </p>}
     </fieldset>
   );
