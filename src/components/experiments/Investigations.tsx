@@ -5,6 +5,7 @@ import {useEffect,useRef,useState} from "react";
 import {api,ExperimentDetail} from "@/lib/backend";
 import {useBackend} from "@/lib/useBackend";
 import {EvaluationOptions,VisualTask} from "@/types/ekayantra";
+import {HostedRunNote} from "./HostedRunNote";
 import {modelLabel} from "@/lib/modelLabels";
 import {PRIMARY_BENCHMARK_ID} from "@/lib/primaryBenchmark";
 import {TaskImage} from "@/components/tasks/TaskImage";
@@ -85,6 +86,7 @@ export function Investigations(){
  <Link className="enlarge" href="/models">Connect your own model (optional) →</Link></div>
  :!options.error&&<p role="status">Checking for connected models…</p>}
  {chosen&&<>{kind==="route"&&controlled&&<label className="form-field">Diagrams<Select aria-label="Diagrams" value={allRouteTasks?"all":"failures"} disabled={busy||active} onChange={e=>{setAllRouteTasks(e.target.value==="all");setPlan(undefined)}}><option value="failures">Failed-link diagrams</option><option value="all">All diagrams</option></Select></label>}
+ {options.data?.hostedDemo&&<HostedRunNote/>}
  <button className="choice" disabled={busy||active} onClick={()=>void action("/plan",{kind,model:chosen,scope:requestScope})}>Review request plan</button></>}
  {plan&&<div><p>{plan.items.length} scheduled inputs · {plan.reused} matching visible replies reused · <strong>{plan.requests} new requests</strong> · {plan.model}</p><p>{kind==="blind"?"Both conditions use the same question, model and settings. Requests run in a reproducible mixed order.":"The model gives a reachability verdict and an ordered route. Each hop is checked against the graph."}</p><button className="primary-action" disabled={busy||active} onClick={()=>void action("",{kind,model:chosen,scope:requestScope})}>Run {plan.requests} requests</button></div>}
  {error&&<p role="alert">{error}</p>}{options.error&&<p role="alert">{options.error}</p>}

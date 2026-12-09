@@ -7,6 +7,7 @@ import { modelLabel, savedRunLabel } from "@/lib/modelLabels";
 import { useBackend } from "@/lib/useBackend";
 import { EvaluationOptions, EvaluationRun, VisualTask } from "@/types/ekayantra";
 import { ModelResult, NetworkComparisonView } from "./NetworkComparisonView";
+import { HostedRunNote } from "./HostedRunNote";
 import { VisionModelPicker } from "./VisionModelPicker";
 import { Select } from "@/components/ui/Select";
 
@@ -133,6 +134,7 @@ export function EvaluationPanel({ experimentId, taskId, comparisonTasks, tasks, 
             {allTasks.length || 1} planned NVIDIA Build {allTasks.length > 1 ? "requests" : "request"} using your account’s trial allowance. Zero automatic retries.
           </p>}
           {isLocal && <p className="text-xs text-[#5A626C]">Runs on this computer. No external calls.</p>}
+          {options.data.hostedDemo && <HostedRunNote />}
           <button type="submit" disabled={!selectedModel || loading || submitting || Boolean(activeRun) || Boolean(history.error)}
             className="min-h-11 w-full rounded-lg bg-[#315B85] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#24496f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315B85] disabled:cursor-not-allowed disabled:opacity-50">
             {submitting ? "Starting…" : "Run evaluation"}

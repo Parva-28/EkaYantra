@@ -259,3 +259,8 @@ def test_local_model_selection_tracks_loaded_runtimes(tmp_path, monkeypatch):
         assert response.status_code == 422
         active.clear()
         assert client.get("/api/evaluation/options").json()["models"] == []
+        # Only the free hosted build announces that a restart can interrupt live runs.
+        assert "hostedDemo" not in client.get("/api/evaluation/options").json()
+    monkeypatch.setenv("EKAYANTRA_HOSTED_DEMO", "1")
+    with TestClient(create_app(tmp_path / "hosted")) as client:
+        assert client.get("/api/evaluation/options").json()["hostedDemo"] is True

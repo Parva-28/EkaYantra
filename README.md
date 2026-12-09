@@ -6,7 +6,7 @@ The primary study tests whether vision models can read network diagrams and dist
 
 ## Start here
 
-- **Live demo:** https://ekayantra.onrender.com. Every saved study, run, proof and image opens in the browser. It runs on Render's free plan without provider keys, built from `deploy/Dockerfile`: the first visit after 15 idle minutes can take up to a minute while it wakes, live model runs and FLUX scenes are off, and anything generated there is reset when it restarts.
+- **Live demo:** https://ekayantra.onrender.com. Every saved study, run, proof and image opens in the browser. It runs on Render's free plan, built from `deploy/Dockerfile`, with free-tier keys for Nemotron 3.5 Super VL (OpenRouter), Mistral Large 4 (NVIDIA Build) and FLUX scenes (Cloudflare). The first visit after 15 idle minutes can take up to a minute while it wakes. **The saved runs are the evidence.** A new live run on this small free server can stop part-way if the server restarts, and anything generated there is cleared when it does.
 - **Read without installing:** download `EkaYantra-submission.zip` from the [v1.0 release](https://github.com/Parva-28/EkaYantra/releases/tag/v1.0), extract it and open `READ-IN-2-MINUTES.html`. Its pages work offline in a browser with no API keys.
 - **Run the app:** follow the [Quickstart](#quickstart) or `docker compose up --build`. The saved studies and sample sets for all 25 image families load on first start.
 - **Check the claims:** see [Results at a glance](#results-at-a-glance), [the requirement audit](submission/REQUIREMENTS-AUDIT.md) and [the problem and solution note](submission/PROBLEM-AND-SOLUTION.md).

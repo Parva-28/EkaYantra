@@ -87,7 +87,7 @@ export type VerificationStatus =
 
 export type EvaluationStatus = "not-evaluated" | "queued" | "evaluated";
 
-export type EvaluationOptions = { localModel?: string; localModels?: string[]; nvidiaModel?: string; provider: string; models: string[] };
+export type EvaluationOptions = { hostedDemo?: boolean; localModel?: string; localModels?: string[]; nvidiaModel?: string; provider: string; models: string[] };
 export type EvaluationResultStatus =
   | "correct"
   | "incorrect"

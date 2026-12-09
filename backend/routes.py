@@ -33,6 +33,7 @@ from .evaluation import (
 from .generation import FAMILY_QUESTION_TYPES
 from .nvidia_vision import MODEL as NVIDIA_MODEL, PROVIDER as NVIDIA_PROVIDER, MAX_TOKENS as NVIDIA_MAX_TOKENS, NvidiaVision
 from .judge_package import make_judge_package, write_benchmark_inputs
+from .settings import read_settings
 from .storage import Store
 from .families import monthly_sales
 from .service import RequestConflict, generate_experiment
@@ -278,6 +279,9 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
             options = dict(options, models=[*local_models, *options["models"]], localModels=LocalVision.model_ids)
             if local_models:
                 options["localModel"] = local_models[0]
+        # Set only by the free hosted build, where a restart stops a live run part-way and clears what it saved.
+        if read_settings(("EKAYANTRA_HOSTED_DEMO",))["EKAYANTRA_HOSTED_DEMO"] == "1":
+            options = dict(options, hostedDemo=True)
         return options
 
     @router.get("/models")
