@@ -60,7 +60,8 @@ export function Investigations(){
  const [runId,setRunId]=useState(search.get("run")??"");
  const run=history.data?.find(r=>r.id===runId&&r.kind===kind)??history.data?.find(r=>r.kind===kind);
  const active=history.data?.some(r=>r.status==="running");
- useEffect(()=>{if(!active)return;const timer=setTimeout(history.refresh,1500);return()=>clearTimeout(timer)},[active,history.refresh]);
+ // Re-arm after every response: `active` stays true while a run is going, so it alone would poll only once.
+ useEffect(()=>{if(!active)return;const timer=setTimeout(history.refresh,1500);return()=>clearTimeout(timer)},[active,history.data,history.refresh]);
  const ids=[...new Set(run?.items.map(i=>i.taskId))];
  const taskId=ids.includes(selected)?selected:ids[0];
  const rows=run?.items.filter(i=>i.taskId===taskId)??[];
