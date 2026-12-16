@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 import pytest
 
-from backend import understanding
+from backend import teach, understanding
 from backend.evaluation import new_evaluation, run_evaluation
 from backend.families.network_pixels import check_against_graph, read_network_png
 from backend.families.networks import independent_bfs
@@ -192,6 +192,12 @@ def test_wilson_interval_brackets_the_rate():
     low, high = understanding.wilson(3, 4)
     assert low < 0.75 < high
     assert understanding.wilson(0, 0) is None
+    # The Teach a Model study reuses it, with an exact McNemar test and ChartQA's relaxed match.
+    assert teach.mcnemar([True] * 5, [True] * 5)["p"] == 1.0
+    assert teach.mcnemar([False] * 10, [True] * 10) == dict(baseOnly=0, tunedOnly=10, p=2 / 1024)
+    assert teach.relaxed_match("104", ["100"]) and not teach.relaxed_match("106", ["100"])
+    assert teach.relaxed_match("Yes.", ["yes"]) and not teach.relaxed_match("No", ["Yes"])
+    assert teach._split_counts(("a", "b")) == [15, 15] and sum(teach._split_counts(("a", "b", "c", "d"))) == 30
 
 
 def test_pixel_reader_recovers_the_answer_without_the_graph(client):

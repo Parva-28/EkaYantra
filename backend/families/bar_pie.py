@@ -95,7 +95,10 @@ def _generate_pie_share(seed: str, difficulty: str, index: int, attempt: int) ->
     winner_idx = rng.randrange(n)
 
     # Construct strictly unambiguous shares summing to 100 with winner leading by >= 12%.
-    winner_share = rng.randint(38, 48) if n <= 4 else rng.randint(36, 44)
+    # The others are capped at winner - 12, so the winner needs at least (100 + 12 * (n - 1)) / n percent:
+    # 42 with three slices. Below that the fill loop below could never finish.
+    low, high = (38, 48) if n <= 4 else (36, 44)
+    winner_share = rng.randint(max(low, -(-(100 + 12 * (n - 1)) // n)), high)
     remaining = 100 - winner_share
     other_count = n - 1
     parts = [10] * other_count
