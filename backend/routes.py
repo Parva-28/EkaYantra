@@ -255,10 +255,10 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
         return json.loads(path.read_text(encoding="utf-8"))
 
     @router.get("/studies/{slug}")
-    def saved_study(slug: Literal["cross-family", "difficulty-sweep", "understanding", "teach"]):
+    def saved_study(slug: Literal["cross-family", "difficulty-sweep", "understanding", "teach", "trust-audit"]):
         import json
         root=Path(__file__).resolve().parent.parent
-        path=root / "submission" / f"{slug}-results.json"
+        path=root / "submission" / ("trust-audit.json" if slug == "trust-audit" else f"{slug}-results.json")
         if slug == "teach":
             # Until a training run is graded, show the rule that was fixed before it.
             graded = path.is_file()
@@ -268,8 +268,8 @@ def api_router(store, evaluation_provider=None, scene_provider=None):
                 report = dict(report, datasetCard=json.loads(card.read_text(encoding="utf-8")))
             return dict(report, status="graded" if graded else "pending")
         if not path.is_file():
-            module = "understanding" if slug == "understanding" else "cross_family"
-            raise HTTPException(503, f"Generate the report using python -m backend.{module} --report.")
+            command = dict(understanding="understanding --report", **{"trust-audit": "trust_audit"}).get(slug, "cross_family --report")
+            raise HTTPException(503, f"Generate the report using python -m backend.{command}.")
         return json.loads(path.read_text(encoding="utf-8"))
 
     @router.get("/health")

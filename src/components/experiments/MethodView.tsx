@@ -4,6 +4,7 @@ import { modelLabel } from "@/lib/modelLabels";
 import {useBackend} from "@/lib/useBackend";
 import {StudyScorecard} from "@/components/experiments/StudyScorecard";
 import {UnderstandingStudy} from "@/components/experiments/UnderstandingStudy";
+import {TrustAudit} from "@/components/experiments/TrustAudit";
 import type {FailurePair} from "@/types/ekayantra";
 type Coverage = { correct: number; graded: number; eligible: number };
 type MatchedCounts = { eligible: number; paired: number; qwenCorrect: number; nemotronCorrect: number };
@@ -167,6 +168,7 @@ export function MethodView(){
  ].map(([title,text])=><div className="source-card" key={title}><strong>{title}</strong><p>{text}</p></div>)}</div>
  </section>
  <section className="panel space-y-4"><h2 className="text-xl font-semibold">What the four diagrams isolate</h2><p>The original and rearranged networks have the same nodes, labels and links. Their answers both remain Yes. An essential-link failure changes one link and the answer becomes No. A different failed link leaves a backup route and the answer stays Yes. Both failure variants retain the original positions.</p><p>A model that always says Yes gets 12/16 overall. On the eight failed-link images it gets 4/8. Paired scores count a comparison as passed only when both its original and variant answers are correct.</p><Link className="enlarge" href="/experiments/51e7ef3b6f794556bcbd29f3dd992375/investigate?view=challenge">Try the judge’s challenge ↗</Link></section>
+ <TrustAudit/>
  {loading&&<p role="status">Loading the saved audit evidence…</p>}{error&&<p role="alert">{error} <button className="choice" onClick={retry}>Reload</button></p>}
  {data&&<><section className="panel space-y-4"><h2 className="text-xl font-semibold">What the saved evaluations show</h2>
  {data.experiments.map(exp=><article key={exp.id} className="space-y-3 border-t border-[#DCE4E9] pt-4"><Link className="enlarge" href={`/experiments/${exp.id}`}>{exp.name} · {exp.tasks} diagrams ↗</Link><p>{exp.verified?"Audit verified the saved clean-image hashes, graph answers, layouts, reconstructed clean renders and saved grades.":"Audit needs attention."}</p><div className="table-scroll"><table className="score-table"><thead><tr>{["Model","Provider","Correct / graded","Attempted / tasks","Unscorable","Failed"].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{exp.runs.map((run,i)=>{const graded=run.summary.correct+run.summary.incorrect;return <tr key={i}><td>{modelLabel(run.model)}</td><td>{run.provider}</td><td>{graded?`${run.summary.correct}/${graded} · ${(100*run.summary.correct/graded).toFixed(1)}%`:"No score available"}</td><td>{run.attempted}/{run.eligible}</td><td>{run.summary.unscorable}</td><td>{run.summary.error}</td></tr>})}</tbody></table></div>{exp.id===data.pilot&&<p className="text-sm">Both models in the earlier hosted pilot were evaluated on the same 10 task IDs. Per-response image hashes and exact prompt settings were not recorded in those legacy replies, which limits retrospective provenance.</p>}</article>)}

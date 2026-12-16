@@ -16,3 +16,7 @@ submission/*
 !submission/requirement-evidence.json
 !submission/cross-family-results.json
 !submission/difficulty-sweep-results.json
+!submission/understanding-results.json
+!submission/teach-results.json
+!submission/teach-dataset-card.json
+!submission/trust-audit.json

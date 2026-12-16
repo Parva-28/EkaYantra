@@ -1,0 +1,575 @@
+{
+  "stress": {
+    "cases": 84,
+    "questionTypes": 41,
+    "outcome": {
+      "clean": {
+        "exact": {
+          "correct": 84
+        },
+        "lower case": {
+          "correct": 84
+        },
+        "full stop": {
+          "correct": 84
+        },
+        "padded": {
+          "correct": 84
+        }
+      },
+      "tricky": {
+        "wrong answer": {
+          "incorrect": 84
+        },
+        "two answers": {
+          "unscorable": 50,
+          "incorrect": 34
+        },
+        "either / or": {
+          "unscorable": 84
+        },
+        "slash": {
+          "unscorable": 84
+        },
+        "hedge": {
+          "unscorable": 84
+        },
+        "self-correction": {
+          "unscorable": 84
+        },
+        "question back": {
+          "unscorable": 50,
+          "incorrect": 34
+        },
+        "negated": {
+          "unscorable": 40,
+          "incorrect": 44
+        },
+        "list": {
+          "unscorable": 50,
+          "incorrect": 34
+        }
+      },
+      "format": {
+        "bold": {
+          "unscorable": 36,
+          "incorrect": 46,
+          "correct": 2
+        },
+        "sentence": {
+          "unscorable": 84
+        },
+        "explained": {
+          "unscorable": 82,
+          "correct": 2
+        }
+      }
+    },
+    "falseAccepts": [],
+    "cleanRejected": []
+  },
+  "replay": {
+    "replies": 3216,
+    "reproduced": 3215,
+    "changedCount": 1,
+    "changed": [
+      {
+        "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+        "taskId": "97ed6a3ba8be44729e597dbfb6eaf053",
+        "questionType": "described-scene",
+        "savedOn": "2026-12-04",
+        "saved": "incorrect",
+        "now": "correct"
+      }
+    ],
+    "missingTask": 0,
+    "benchmarkLooseRule": {
+      "leading answer only": 17,
+      "also names the opposite answer": 0,
+      "bold": 2,
+      "bold and correct": 2
+    }
+  },
+  "benchmarkRules": [
+    {
+      "set": "controlled-demo-v1",
+      "experiment": "50f397ee07034b9b922d8d6743ef76b2",
+      "answers": {
+        "Yes": 12,
+        "No": 4
+      },
+      "rows": [
+        {
+          "name": "always Yes",
+          "correct": 12,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "name": "always No",
+          "correct": 4,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              0,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "name": "nvidia/nemotron-3.5-super-vl:free",
+          "correct": 13,
+          "tasks": 16,
+          "unscorable": 2,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              2,
+              4
+            ],
+            "backupRoute": [
+              3,
+              4
+            ]
+          },
+          "date": "2026-11-30",
+          "sameAsAlwaysYes": false
+        },
+        {
+          "name": "nvidia/nemotron-3.5-super-vl:free",
+          "correct": 7,
+          "tasks": 16,
+          "unscorable": 1,
+          "pairs": {
+            "layout": [
+              0,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              1,
+              4
+            ]
+          },
+          "date": "2026-12-03",
+          "sameAsAlwaysYes": false
+        },
+        {
+          "name": "qwen/qwen3.8-27b",
+          "correct": 15,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              3,
+              4
+            ],
+            "criticalFailure": [
+              3,
+              4
+            ],
+            "backupRoute": [
+              3,
+              4
+            ]
+          },
+          "date": "2026-12-03",
+          "sameAsAlwaysYes": false
+        },
+        {
+          "name": "mistralai/mistral-large-4-1t-a52b",
+          "correct": 16,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              4,
+              4
+            ],
+            "backupRoute": [
+              4,
+              4
+            ]
+          },
+          "date": "2026-12-05",
+          "sameAsAlwaysYes": false
+        }
+      ]
+    },
+    {
+      "set": "controlled-demo-v1",
+      "experiment": "51e7ef3b6f794556bcbd29f3dd992375",
+      "answers": {
+        "Yes": 12,
+        "No": 4
+      },
+      "rows": [
+        {
+          "name": "always Yes",
+          "correct": 12,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "name": "always No",
+          "correct": 4,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              0,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "name": "local/SmolVLM-500M-Instruct-Q8_0",
+          "correct": 10,
+          "tasks": 16,
+          "unscorable": 3,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              2,
+              4
+            ]
+          },
+          "date": "2026-12-01",
+          "sameAsAlwaysYes": false
+        },
+        {
+          "name": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+          "correct": 0,
+          "tasks": 16,
+          "unscorable": 16,
+          "pairs": {
+            "layout": [
+              0,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              0,
+              4
+            ]
+          },
+          "date": "2026-12-01",
+          "sameAsAlwaysYes": false
+        },
+        {
+          "name": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+          "correct": 13,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              2,
+              4
+            ],
+            "backupRoute": [
+              3,
+              4
+            ]
+          },
+          "date": "2026-12-02",
+          "sameAsAlwaysYes": false
+        },
+        {
+          "name": "local/SmolVLM-500M-Instruct-Q8_0",
+          "correct": 12,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              4,
+              4
+            ]
+          },
+          "date": "2026-12-02",
+          "sameAsAlwaysYes": true
+        }
+      ]
+    },
+    {
+      "set": "controlled-holdout-v1",
+      "experiment": "77fdea2b348b42c9b31a7096d053da79",
+      "answers": {
+        "Yes": 12,
+        "No": 4
+      },
+      "rows": [
+        {
+          "name": "always Yes",
+          "correct": 12,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "name": "always No",
+          "correct": 4,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              0,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "name": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+          "correct": 12,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              2,
+              4
+            ],
+            "backupRoute": [
+              2,
+              4
+            ]
+          },
+          "date": "2026-12-03",
+          "sameAsAlwaysYes": false
+        },
+        {
+          "name": "local/SmolVLM-500M-Instruct-Q8_0",
+          "correct": 12,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              0,
+              4
+            ],
+            "backupRoute": [
+              4,
+              4
+            ]
+          },
+          "date": "2026-12-03",
+          "sameAsAlwaysYes": true
+        },
+        {
+          "name": "mistralai/mistral-large-4-1t-a52b",
+          "correct": 16,
+          "tasks": 16,
+          "unscorable": 0,
+          "pairs": {
+            "layout": [
+              4,
+              4
+            ],
+            "criticalFailure": [
+              4,
+              4
+            ],
+            "backupRoute": [
+              4,
+              4
+            ]
+          },
+          "date": "2026-12-05",
+          "sameAsAlwaysYes": false
+        }
+      ]
+    }
+  ],
+  "studyRules": {
+    "cross-family": {
+      "title": "Cross-family study",
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 137,
+          "attempted": 144,
+          "rows": 36,
+          "rowsAtOrBelow": 3,
+          "fixedAnswer": 70
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 86,
+          "attempted": 144,
+          "rows": 36,
+          "rowsAtOrBelow": 18,
+          "fixedAnswer": 70
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 100,
+          "attempted": 144,
+          "rows": 36,
+          "rowsAtOrBelow": 14,
+          "fixedAnswer": 70
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 69,
+          "attempted": 144,
+          "rows": 36,
+          "rowsAtOrBelow": 24,
+          "fixedAnswer": 70
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 50,
+          "attempted": 144,
+          "rows": 36,
+          "rowsAtOrBelow": 32,
+          "fixedAnswer": 70
+        }
+      }
+    },
+    "difficulty-sweep": {
+      "title": "Difficulty sweep",
+      "models": {
+        "mistralai/mistral-large-4-1t-a52b": {
+          "correct": 71,
+          "attempted": 72,
+          "rows": 18,
+          "rowsAtOrBelow": 0,
+          "fixedAnswer": 33
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "correct": 50,
+          "attempted": 72,
+          "rows": 18,
+          "rowsAtOrBelow": 6,
+          "fixedAnswer": 33
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "correct": 50,
+          "attempted": 72,
+          "rows": 18,
+          "rowsAtOrBelow": 7,
+          "fixedAnswer": 33
+        },
+        "local/Qwen3VL-2B-Instruct-Q4_K_M": {
+          "correct": 43,
+          "attempted": 72,
+          "rows": 18,
+          "rowsAtOrBelow": 11,
+          "fixedAnswer": 33
+        },
+        "local/SmolVLM-500M-Instruct-Q8_0": {
+          "correct": 37,
+          "attempted": 72,
+          "rows": 18,
+          "rowsAtOrBelow": 13,
+          "fixedAnswer": 33
+        }
+      }
+    }
+  },
+  "textOnly": {
+    "tasks": 401,
+    "textOnly": 125,
+    "majority": 125,
+    "flagged": []
+  }
+}

@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 import pytest
 
-from backend import teach, teach_card, understanding
+from backend import teach, teach_card, trust_audit, understanding
 from backend.evaluation import new_evaluation, run_evaluation
 from backend.families.network_pixels import check_against_graph, read_network_png
 from backend.families.networks import independent_bfs
@@ -208,9 +208,28 @@ def test_wilson_interval_brackets_the_rate(client):
     assert not teach_card.lopsided(dict(topShare=0.51, distinctAnswers=2))
     copies = [dict(family="f", questionType="q", imageSha256="x", diagram={"n": 1})] * 2
     assert teach_card.duplicates(copies) == dict(images=1, data=1, where={"f / q": 2})
+    # Reply habits: one fixed reply, and a family no reply ever answered in format.
+    assert teach.habit(["A.", "A", "B"], ["correct", "correct", "incorrect"]) == dict(reply="A", share=2 / 3, unscorable=0)
+    fixed = dict(base=dict(n=2), tuned=dict(n=2), habits=dict(base=dict(share=1.0, unscorable=2), tuned=dict(share=0.5, unscorable=2)))
+    assert teach.reading(dict(f=fixed)) == dict(threshold=0.7, families=1, fixedBase=1, fixedTuned=0, neverInFormat=["f"])
+    # The Trust Audit: Cohen's kappa, and a word model that cannot beat the most common answer on uninformative words.
+    assert trust_audit.kappa(list("aabb"), list("aabb")) == 1.0 and trust_audit.kappa(list("abab"), list("aabb")) == 0.0
+    rows = [dict(family="f", questionType="q", prompt="Same words", answer=a) for a in "AAB"]
+    # A run that says Yes to everything is graded exactly like the always-Yes rule.
+    mode = dict(mode=trust_audit.CONTROLLED_MODE)
+    pair = {i: dict(id=i, experimentId="x", seed="s", taskIndex=n, questionType="reachability", family="network-diagrams",
+                    referenceAnswer=a, misconceptionAnswers=[], configuration=mode) for n, (i, a) in enumerate((("y", "Yes"), ("n", "No")))}
+    run = dict(experimentId="x", model="m", createdAt="2026-12-16", results=[dict(taskId="y", status="correct"), dict(taskId="n", status="incorrect")])
+    (bench,) = trust_audit.benchmark_rules(pair, [run])
+    assert [(r["name"], r["correct"]) for r in bench["rows"]] == [("always Yes", 1), ("always No", 1), ("m", 1)]
+    assert bench["rows"][2]["sameAsAlwaysYes"]
+    assert trust_audit.text_only(rows, rows)["textOnly"] == trust_audit.text_only(rows, rows)["majority"] == 2
     # The results page shows the rule fixed before training, before and after a run is graded.
     study = client.get("/api/studies/teach").json()
     assert study["status"] in ("pending", "graded") and study["preregistration"]["success"].startswith("Tuned is at least 5")
+    # The Method page reads the saved Trust Audit; nothing tricky may be graded correct.
+    audit = client.get("/api/studies/trust-audit").json()
+    assert audit["stress"]["falseAccepts"] == [] and audit["replay"]["reproduced"] > 0
 
 
 def test_pixel_reader_recovers_the_answer_without_the_graph(client):

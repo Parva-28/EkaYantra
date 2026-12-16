@@ -217,6 +217,27 @@ def floor(tasks):
     return sum(max(c.values()) for c in by_type.values()) / len(tasks) if tasks else None
 
 
+HABIT_SHARE = 0.7  # a model giving one reply to this share of a family's questions is not reading the pictures
+
+
+def habit(replies, statuses):
+    """A model's most common reply on a set of questions, how often it gave it, and how many replies were unscorable."""
+    counts = Counter((reply or "").strip().rstrip(".").strip() for reply in replies)
+    reply, times = counts.most_common(1)[0]
+    return dict(reply=reply, share=times / len(replies), unscorable=sum(status == "unscorable" for status in statuses))
+
+
+def reading(families):
+    """How many held-out families each model answered mostly with one fixed reply, and which ones it never answered in format."""
+    def count(model):
+        return sum(entry["habits"][model]["share"] >= HABIT_SHARE for entry in families.values())
+
+    unanswered = [f for f, entry in families.items()
+                  if all(entry["habits"][m]["unscorable"] == entry[m]["n"] for m in ("base", "tuned"))]
+    return dict(threshold=HABIT_SHARE, families=len(families), fixedBase=count("base"), fixedTuned=count("tuned"),
+                neverInFormat=unanswered)
+
+
 def examples(tasks, replies, outcomes, split="held-out", gains=4, losses=2):
     """Tasks whose answer the fine-tuning changed, with their pictures copied for the results page."""
     base, tuned = outcomes.get((split, "base"), {}), outcomes.get((split, "tuned"), {})
@@ -281,11 +302,15 @@ def grade(path):
                      test=mcnemar([s == "correct" for s in b], [s == "correct" for s in t]))
         if split != "real-charts":
             entry["floor"] = floor([tasks[i] for i in shared])
-            per_family = defaultdict(lambda: ([], []))
+            per_family = defaultdict(lambda: ([], [], [], []))  # base and tuned grades, then base and tuned replies
             for i in shared:
                 per_family[families[i]][0].append(base[i])
                 per_family[families[i]][1].append(tuned[i])
-            entry["families"] = {f: dict(base=_summary(x), tuned=_summary(y)) for f, (x, y) in sorted(per_family.items())}
+                per_family[families[i]][2].append(replies[(split, "base", i)])
+                per_family[families[i]][3].append(replies[(split, "tuned", i)])
+            entry["families"] = {f: dict(base=_summary(x), tuned=_summary(y), habits=dict(base=habit(rx, x), tuned=habit(ry, y)))
+                                 for f, (x, y, rx, ry) in sorted(per_family.items())}
+            entry["reading"] = reading(entry["families"])
         results[split] = entry
     verdict = _verdict(results)
     split_facts = {key: body[key] for key in ("created", "counts", "heldOutFamilies", "trainedFamilies", "chartqa")}
@@ -321,6 +346,29 @@ def _pct(summary):
     return f"{summary['correct']}/{summary['n']} ({summary['accuracy']:.0%}, {low:.0%}–{high:.0%})"
 
 
+def _reading_lines(held, seen=None):
+    read, families = held["reading"], held["families"]
+    lines = ["", "## What the replies show", "",
+             f"On {read['fixedBase']} of {read['families']} held-out families the base model gave one reply to at least "
+             f"{read['threshold']:.0%} of the questions; the tuned model did so on {read['fixedTuned']}. A model that gives the "
+             "same answer to most questions is guessing, not reading the picture, so a change in its score there mostly "
+             "reflects which answer it settled on."
+             + (f" On the trained families, by contrast, the base model did so on {seen['reading']['fixedBase']} of "
+                f"{seen['reading']['families']} and the tuned model on {seen['reading']['fixedTuned']}: there it learned to "
+                "read the pictures." if seen and seen.get("reading") else ""), "",
+             "| Family | Base's most common reply | Tuned's most common reply | Unscorable (base / tuned) |",
+             "|---|---|---|---|"]
+    for family, entry in families.items():
+        b, t = entry["habits"]["base"], entry["habits"]["tuned"]
+        lines.append(f"| {family} | `{b['reply']}` ({b['share']:.0%}) | `{t['reply']}` ({t['share']:.0%}) "
+                     f"| {b['unscorable']} / {t['unscorable']} |")
+    for family in read["neverInFormat"]:
+        lines += ["", f"Every reply on {family} ignored the requested answer format (for example "
+                      f"`{families[family]['habits']['tuned']['reply']}`), so that family scores zero for both models "
+                      "and cannot move either way."]
+    return lines
+
+
 def markdown(report):
     names = {"seen": "Seen families, new seeds", "held-out": "Held-out families (never trained on)",
              "real-charts": "ChartQA real charts (human-written questions)"}
@@ -336,6 +384,7 @@ def markdown(report):
     if held:
         lines += ["", "## Held-out families", "", "| Family | Base | Tuned |", "|---|---|---|"]
         lines += [f"| {family} | {_pct(e['base'])} | {_pct(e['tuned'])} |" for family, e in held.items()]
+        lines += _reading_lines(report["results"]["held-out"], report["results"].get("seen"))
     pre = report["preregistration"]
     lines += ["", "## Pre-registered rule", "", f"- Success: {pre['success']}", f"- Harm: {pre['harm']}",
               f"- Otherwise: {pre['null']}", f"- Scoring: {pre['scoring']}", "",

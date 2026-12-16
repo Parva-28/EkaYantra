@@ -1,0 +1,602 @@
+[
+ {
+  "item": 1,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "6fdec347fa3a499b923bb29da37e9e35",
+  "grader": "unscorable"
+ },
+ {
+  "item": 2,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "a2c1d53077114fe6991c6d7aad7fe796",
+  "grader": "unscorable"
+ },
+ {
+  "item": 3,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "cb0d6eaa946d457ab67ef43659ac3cd4",
+  "grader": "correct"
+ },
+ {
+  "item": 4,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "749a18b9c4cb442099290468458c990b",
+  "grader": "incorrect"
+ },
+ {
+  "item": 5,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "fbbc779bb86542288ae34faf16c031a1",
+  "grader": "incorrect"
+ },
+ {
+  "item": 6,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "8f83113427b14570869ac25cee036a73",
+  "grader": "incorrect"
+ },
+ {
+  "item": 7,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "4d0aba4e77264bf0b474bea9ea745e91",
+  "grader": "incorrect"
+ },
+ {
+  "item": 8,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "209f6b9a8d2341e89df3185d4e0d9dde",
+  "grader": "correct"
+ },
+ {
+  "item": 9,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "613f7a77c4b74e979515fde7a9dcca18",
+  "grader": "incorrect"
+ },
+ {
+  "item": 10,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "1af14d75647c4f84856fbef877b7e92d",
+  "grader": "unscorable"
+ },
+ {
+  "item": 11,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "1face09a06d54cb79bfa1f4d323c095b",
+  "grader": "incorrect"
+ },
+ {
+  "item": 12,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "e7c1459fe63147af9ac22509b4d8fa72",
+  "grader": "unscorable"
+ },
+ {
+  "item": 13,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "33eeee1908514fb7aa9704cf77d4c4f6",
+  "grader": "correct"
+ },
+ {
+  "item": 14,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "5de13c1fe3874c96af3a0ec273818c96",
+  "grader": "correct"
+ },
+ {
+  "item": 15,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "80e5cf46e4eb47cda6adf575feccab09",
+  "grader": "incorrect"
+ },
+ {
+  "item": 16,
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "taskId": "c0bc2fac9438429aac10d0de56a11e4f",
+  "grader": "correct"
+ },
+ {
+  "item": 17,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "c1627856eb9b46b495725b9614f8ab0d",
+  "grader": "correct"
+ },
+ {
+  "item": 18,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "d272079f88854891ad3bee410aaedece",
+  "grader": "correct"
+ },
+ {
+  "item": 19,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "5269508f7eb1484a8855be0d62cd9f87",
+  "grader": "incorrect"
+ },
+ {
+  "item": 20,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "112e15f30bfd4af985f69d873da1b9ec",
+  "grader": "correct"
+ },
+ {
+  "item": 21,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "6912e4c875294a95b87b02b07f0c5e7e",
+  "grader": "correct"
+ },
+ {
+  "item": 22,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "6363194a2ec0425c8e570ee42451e393",
+  "grader": "incorrect"
+ },
+ {
+  "item": 23,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "40c2202fb37642748b6a0badbb89f141",
+  "grader": "unscorable"
+ },
+ {
+  "item": 24,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "689b2d330cb4402885b372a4a1263846",
+  "grader": "unscorable"
+ },
+ {
+  "item": 25,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "97300a85a672415d9774ff55e6ed33cd",
+  "grader": "correct"
+ },
+ {
+  "item": 26,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "28fb3f0562564b12b1220348cf858d0f",
+  "grader": "incorrect"
+ },
+ {
+  "item": 27,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "b14538de274746f3abbf7cb4557a38b2",
+  "grader": "correct"
+ },
+ {
+  "item": 28,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "89c1d5251e9e4947bed58eb0179bcb21",
+  "grader": "incorrect"
+ },
+ {
+  "item": 29,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "c903748fd7a8467c902ef470b727a001",
+  "grader": "incorrect"
+ },
+ {
+  "item": 30,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "499044f6b32043a09ece030828a1bd5a",
+  "grader": "unscorable"
+ },
+ {
+  "item": 31,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "4452c5f6155e417b80a89742e9cc7558",
+  "grader": "incorrect"
+ },
+ {
+  "item": 32,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "1acb63dab4024e0499e116d9db62bffc",
+  "grader": "correct"
+ },
+ {
+  "item": 33,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "4fb3481956654c48b608723b4cad39a5",
+  "grader": "correct"
+ },
+ {
+  "item": 34,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "a2c1d53077114fe6991c6d7aad7fe796",
+  "grader": "unscorable"
+ },
+ {
+  "item": 35,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "448902fe6649433e94a4e41dbfa00295",
+  "grader": "unscorable"
+ },
+ {
+  "item": 36,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "a96fca7a801241c5b11a5b74b7e71209",
+  "grader": "correct"
+ },
+ {
+  "item": 37,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "92fdfda4f6dd42b0bbf3551caed001b4",
+  "grader": "correct"
+ },
+ {
+  "item": 38,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "88fd38de21d24981bc97673f3dd0d27e",
+  "grader": "correct"
+ },
+ {
+  "item": 39,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "fdacc5bec30846d5819e8fc46c00996b",
+  "grader": "unscorable"
+ },
+ {
+  "item": 40,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "fc08cfe2db464ef085699d63f8b6bb70",
+  "grader": "unscorable"
+ },
+ {
+  "item": 41,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "23ceddeb9bd7479394ffdd9f71d8ea5d",
+  "grader": "incorrect"
+ },
+ {
+  "item": 42,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "4a405435ed4a4c4bb4baaf1a2a43f52c",
+  "grader": "correct"
+ },
+ {
+  "item": 43,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "10e214b7153443778e818b2a4ac0a544",
+  "grader": "correct"
+ },
+ {
+  "item": 44,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "d4c67dd81c6e4839a2575f0556450dbb",
+  "grader": "unscorable"
+ },
+ {
+  "item": 45,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "cda27825cd494104970cc03c4302c6e2",
+  "grader": "incorrect"
+ },
+ {
+  "item": 46,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "taskId": "63aaabc498164b4985beafc9cefdfd03",
+  "grader": "unscorable"
+ },
+ {
+  "item": 47,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "96251d86c8f74b64a068149fd952a1be",
+  "grader": "correct"
+ },
+ {
+  "item": 48,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "f20a113cd6aa40a8a0eeb24c60cf6c0a",
+  "grader": "incorrect"
+ },
+ {
+  "item": 49,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "a3c6e56c513445818e68abf77faad111",
+  "grader": "unscorable"
+ },
+ {
+  "item": 50,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "7530c67b050f43ce8c68cda4795fbbde",
+  "grader": "incorrect"
+ },
+ {
+  "item": 51,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "8d5fdd3cd1004e23b0b5f43366f1dad8",
+  "grader": "unscorable"
+ },
+ {
+  "item": 52,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "ccc49a39e9bb4a66b4cb8a50d4fb7d54",
+  "grader": "incorrect"
+ },
+ {
+  "item": 53,
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "taskId": "de0e0b65fadc4722bd778824e22e3516",
+  "grader": "correct"
+ },
+ {
+  "item": 54,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "b51f2e801d124861b38639a06b48f43f",
+  "grader": "incorrect"
+ },
+ {
+  "item": 55,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "448902fe6649433e94a4e41dbfa00295",
+  "grader": "correct"
+ },
+ {
+  "item": 56,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "34bb6dad413f42a6ab0446a9d4ec7a67",
+  "grader": "incorrect"
+ },
+ {
+  "item": 57,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "b4e3a9c541fb4002b3f71eac8e9c81cd",
+  "grader": "correct"
+ },
+ {
+  "item": 58,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "taskId": "f64cff27cec54a0b96ff9935a0662708",
+  "grader": "unscorable"
+ },
+ {
+  "item": 59,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "844d82972aa84cb189b1a496203968ce",
+  "grader": "correct"
+ },
+ {
+  "item": 60,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "53c39d645bbf47f8b7128fbfcdb299f8",
+  "grader": "incorrect"
+ },
+ {
+  "item": 61,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "41917b1cbc794cd1993eb9c2174598f8",
+  "grader": "incorrect"
+ },
+ {
+  "item": 62,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "75dd3c2d54c245dab6e488e592ae9bb4",
+  "grader": "incorrect"
+ },
+ {
+  "item": 63,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "291217e9f54642718328c07d535ff287",
+  "grader": "correct"
+ },
+ {
+  "item": 64,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "1a1ef346ce6f48dfbdf809e22e9c1bde",
+  "grader": "correct"
+ },
+ {
+  "item": 65,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "81d2f951adc243c18104b73769154ec6",
+  "grader": "correct"
+ },
+ {
+  "item": 66,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "fc08cfe2db464ef085699d63f8b6bb70",
+  "grader": "incorrect"
+ },
+ {
+  "item": 67,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "20fc6ba35c8c49b6a9afa8662cc705a2",
+  "grader": "correct"
+ },
+ {
+  "item": 68,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "eac9ab2a1230492980ad60eb47cd7673",
+  "grader": "correct"
+ },
+ {
+  "item": 69,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "672430472a6c47039ea29c9ab0cb4bde",
+  "grader": "correct"
+ },
+ {
+  "item": 70,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "cb0d6eaa946d457ab67ef43659ac3cd4",
+  "grader": "incorrect"
+ },
+ {
+  "item": 71,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "bd50055fb8ca4b97b324d62705195b15",
+  "grader": "unscorable"
+ },
+ {
+  "item": 72,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "c8aa6a64ae8c46229eeb8bacba970748",
+  "grader": "correct"
+ },
+ {
+  "item": 73,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "8f83113427b14570869ac25cee036a73",
+  "grader": "incorrect"
+ },
+ {
+  "item": 74,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "e941577ad5444338adc215f80fa97036",
+  "grader": "correct"
+ },
+ {
+  "item": 75,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "079ea70c84ce4582a18b57cd641fe6f0",
+  "grader": "unscorable"
+ },
+ {
+  "item": 76,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "db8d2d8af7f147929d7605f8075d2a39",
+  "grader": "correct"
+ },
+ {
+  "item": 77,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "047d67ee439844009a40cd8ec42ab879",
+  "grader": "correct"
+ },
+ {
+  "item": 78,
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "taskId": "93d840a34f3046a49761ed8f76872b23",
+  "grader": "correct"
+ },
+ {
+  "item": 79,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "79fcf73c93b04b27adaa14eb8ce39a7d",
+  "grader": "correct"
+ },
+ {
+  "item": 80,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "ac69cdba99c441999ae05048752fd925",
+  "grader": "incorrect"
+ },
+ {
+  "item": 81,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "9962aaaf8ba74a55861173415604f825",
+  "grader": "unscorable"
+ },
+ {
+  "item": 82,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "0f3f95ba1b2d414cb149fa79b11d528a",
+  "grader": "unscorable"
+ },
+ {
+  "item": 83,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "391c2a8514e74350af75ebb3fdfe98c8",
+  "grader": "incorrect"
+ },
+ {
+  "item": 84,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "4489e4c8bd5248508ed4710c89d2ed15",
+  "grader": "correct"
+ },
+ {
+  "item": 85,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "81d2f951adc243c18104b73769154ec6",
+  "grader": "unscorable"
+ },
+ {
+  "item": 86,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "57041cd7e02a4bac9fab4948f4de1f99",
+  "grader": "incorrect"
+ },
+ {
+  "item": 87,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "4489e4c8bd5248508ed4710c89d2ed15",
+  "grader": "correct"
+ },
+ {
+  "item": 88,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "07f74bc451524a6399e632f4133cecb8",
+  "grader": "incorrect"
+ },
+ {
+  "item": 89,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "957fce242f8f415898f10a57f1597fdd",
+  "grader": "unscorable"
+ },
+ {
+  "item": 90,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "ccc49a39e9bb4a66b4cb8a50d4fb7d54",
+  "grader": "unscorable"
+ },
+ {
+  "item": 91,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "fdacc5bec30846d5819e8fc46c00996b",
+  "grader": "incorrect"
+ },
+ {
+  "item": 92,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "613f7a77c4b74e979515fde7a9dcca18",
+  "grader": "incorrect"
+ },
+ {
+  "item": 93,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "a7e77c78700442a89f81e742e18da530",
+  "grader": "correct"
+ },
+ {
+  "item": 94,
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "taskId": "8f83113427b14570869ac25cee036a73",
+  "grader": "incorrect"
+ },
+ {
+  "item": 95,
+  "model": "openai/gpt-4o-mini",
+  "taskId": "540d51f3e36a4e529703ccaba28c56be",
+  "grader": "incorrect"
+ },
+ {
+  "item": 96,
+  "model": "local/SmolVLM-500M-Instruct-Q8_0",
+  "taskId": "93d840a34f3046a49761ed8f76872b23",
+  "grader": "unscorable"
+ },
+ {
+  "item": 97,
+  "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+  "taskId": "9adee5a6e4314a5ab4064fdbcba0a04f",
+  "grader": "unscorable"
+ },
+ {
+  "item": 98,
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "taskId": "10e214b7153443778e818b2a4ac0a544",
+  "grader": "correct"
+ },
+ {
+  "item": 99,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "taskId": "dcf7e25a6d5540bf83710b98cde2ca10",
+  "grader": "correct"
+ },
+ {
+  "item": 100,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "taskId": "081707971d104c128d265f8239172a90",
+  "grader": "incorrect"
+ }
+]

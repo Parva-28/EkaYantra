@@ -1,0 +1,1189 @@
+{
+  "study": "teach-v1",
+  "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "fingerprint": "c19aed330ca30294886d47a9da2a3e2a5dec0fdcc4259a7a8d36aec257908b4d",
+  "preregistration": {
+    "hypothesis": "LoRA fine-tuning on verified factory tasks raises accuracy on task families that were never trained on.",
+    "primary": "Held-out-family accuracy, tuned vs base, on the same tasks (exact McNemar test, two-sided).",
+    "success": "Tuned is at least 5 percentage points above base on held-out families and McNemar p < 0.05.",
+    "secondary": [
+      "Seen-family accuracy on new seeds (expected to rise; a sanity check, not the claim).",
+      "ChartQA human-written test charts with relaxed accuracy (5% numeric tolerance): real images, no factory style."
+    ],
+    "harm": "A drop of more than 2 points on ChartQA counts as harm and is reported as such.",
+    "null": "Any other outcome is reported as no measured transfer, with the same tables.",
+    "scoring": "Unscorable replies count as not correct, as in every other study in this project."
+  },
+  "created": "2026-12-16",
+  "counts": {
+    "train": 3400,
+    "seen": 401,
+    "held-out": 180
+  },
+  "heldOutFamilies": [
+    "flowcharts",
+    "solar-thermal",
+    "air-stations",
+    "electricity",
+    "water-reports",
+    "vehicle-blueprints"
+  ],
+  "trainedFamilies": [
+    "access-plans",
+    "bar-pie-charts",
+    "cad-drawings",
+    "chest-phantoms",
+    "circuit-schematics",
+    "cold-chain",
+    "earthquakes",
+    "ecg-strips",
+    "financial-charts",
+    "flood-maps",
+    "geometry-grids",
+    "house-blueprints",
+    "inspection",
+    "inventory-reports",
+    "lab-reports",
+    "network-diagrams",
+    "object-scenes",
+    "river-gauges",
+    "table-grids"
+  ],
+  "chartqa": {
+    "dataset": "HuggingFaceM4/ChartQA",
+    "split": "test",
+    "questions": "human-written",
+    "sample": 250,
+    "seed": 0
+  },
+  "results": {
+    "seen": {
+      "base": {
+        "n": 401,
+        "correct": 145,
+        "unscorable": 8,
+        "accuracy": 0.36159600997506236,
+        "interval": [
+          0.316,
+          0.41
+        ]
+      },
+      "tuned": {
+        "n": 401,
+        "correct": 253,
+        "unscorable": 12,
+        "accuracy": 0.6309226932668329,
+        "interval": [
+          0.583,
+          0.677
+        ]
+      },
+      "test": {
+        "baseOnly": 21,
+        "tunedOnly": 129,
+        "p": 3.749616482509678e-20
+      },
+      "floor": 0.38403990024937656,
+      "families": {
+        "access-plans": {
+          "base": {
+            "n": 12,
+            "correct": 6,
+            "unscorable": 0,
+            "accuracy": 0.5,
+            "interval": [
+              0.254,
+              0.746
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 6,
+            "unscorable": 0,
+            "accuracy": 0.5,
+            "interval": [
+              0.254,
+              0.746
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "No",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "No",
+              "share": 0.8333333333333334,
+              "unscorable": 0
+            }
+          }
+        },
+        "bar-pie-charts": {
+          "base": {
+            "n": 36,
+            "correct": 18,
+            "unscorable": 0,
+            "accuracy": 0.5,
+            "interval": [
+              0.345,
+              0.655
+            ]
+          },
+          "tuned": {
+            "n": 36,
+            "correct": 25,
+            "unscorable": 0,
+            "accuracy": 0.6944444444444444,
+            "interval": [
+              0.531,
+              0.82
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Compute",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Storage",
+              "share": 0.2222222222222222,
+              "unscorable": 0
+            }
+          }
+        },
+        "cad-drawings": {
+          "base": {
+            "n": 12,
+            "correct": 6,
+            "unscorable": 0,
+            "accuracy": 0.5,
+            "interval": [
+              0.254,
+              0.746
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 12,
+            "unscorable": 0,
+            "accuracy": 1.0,
+            "interval": [
+              0.757,
+              1.0
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 0.4166666666666667,
+              "unscorable": 0
+            }
+          }
+        },
+        "chest-phantoms": {
+          "base": {
+            "n": 12,
+            "correct": 11,
+            "unscorable": 0,
+            "accuracy": 0.9166666666666666,
+            "interval": [
+              0.646,
+              0.985
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 12,
+            "unscorable": 0,
+            "accuracy": 1.0,
+            "interval": [
+              0.757,
+              1.0
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "A",
+              "share": 0.5,
+              "unscorable": 0
+            }
+          }
+        },
+        "circuit-schematics": {
+          "base": {
+            "n": 12,
+            "correct": 3,
+            "unscorable": 0,
+            "accuracy": 0.25,
+            "interval": [
+              0.089,
+              0.532
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 12,
+            "unscorable": 0,
+            "accuracy": 1.0,
+            "interval": [
+              0.757,
+              1.0
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "420 ohm",
+              "share": 0.16666666666666666,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "R1",
+              "share": 0.25,
+              "unscorable": 0
+            }
+          }
+        },
+        "cold-chain": {
+          "base": {
+            "n": 12,
+            "correct": 4,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.138,
+              0.609
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 6,
+            "unscorable": 0,
+            "accuracy": 0.5,
+            "interval": [
+              0.254,
+              0.746
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "No",
+              "share": 0.6666666666666666,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "No",
+              "share": 0.6666666666666666,
+              "unscorable": 0
+            }
+          }
+        },
+        "earthquakes": {
+          "base": {
+            "n": 12,
+            "correct": 7,
+            "unscorable": 0,
+            "accuracy": 0.5833333333333334,
+            "interval": [
+              0.32,
+              0.807
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 12,
+            "unscorable": 0,
+            "accuracy": 1.0,
+            "interval": [
+              0.757,
+              1.0
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "B",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            }
+          }
+        },
+        "ecg-strips": {
+          "base": {
+            "n": 12,
+            "correct": 3,
+            "unscorable": 0,
+            "accuracy": 0.25,
+            "interval": [
+              0.089,
+              0.532
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 11,
+            "unscorable": 0,
+            "accuracy": 0.9166666666666666,
+            "interval": [
+              0.646,
+              0.985
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "4",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "4",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            }
+          }
+        },
+        "financial-charts": {
+          "base": {
+            "n": 48,
+            "correct": 24,
+            "unscorable": 0,
+            "accuracy": 0.5,
+            "interval": [
+              0.364,
+              0.636
+            ]
+          },
+          "tuned": {
+            "n": 48,
+            "correct": 28,
+            "unscorable": 0,
+            "accuracy": 0.5833333333333334,
+            "interval": [
+              0.443,
+              0.712
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Beta",
+              "share": 0.25,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "3",
+              "share": 0.2708333333333333,
+              "unscorable": 0
+            }
+          }
+        },
+        "flood-maps": {
+          "base": {
+            "n": 12,
+            "correct": 4,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.138,
+              0.609
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 9,
+            "unscorable": 0,
+            "accuracy": 0.75,
+            "interval": [
+              0.468,
+              0.911
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            }
+          }
+        },
+        "geometry-grids": {
+          "base": {
+            "n": 36,
+            "correct": 8,
+            "unscorable": 0,
+            "accuracy": 0.2222222222222222,
+            "interval": [
+              0.117,
+              0.381
+            ]
+          },
+          "tuned": {
+            "n": 36,
+            "correct": 14,
+            "unscorable": 0,
+            "accuracy": 0.3888888888888889,
+            "interval": [
+              0.248,
+              0.551
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Blue",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Blue",
+              "share": 0.25,
+              "unscorable": 0
+            }
+          }
+        },
+        "house-blueprints": {
+          "base": {
+            "n": 12,
+            "correct": 4,
+            "unscorable": 1,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.138,
+              0.609
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 8,
+            "unscorable": 0,
+            "accuracy": 0.6666666666666666,
+            "interval": [
+              0.391,
+              0.862
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.9166666666666666,
+              "unscorable": 1
+            },
+            "tuned": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            }
+          }
+        },
+        "inspection": {
+          "base": {
+            "n": 12,
+            "correct": 4,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.138,
+              0.609
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 12,
+            "unscorable": 0,
+            "accuracy": 1.0,
+            "interval": [
+              0.757,
+              1.0
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            }
+          }
+        },
+        "inventory-reports": {
+          "base": {
+            "n": 12,
+            "correct": 1,
+            "unscorable": 0,
+            "accuracy": 0.08333333333333333,
+            "interval": [
+              0.015,
+              0.354
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 3,
+            "unscorable": 0,
+            "accuracy": 0.25,
+            "interval": [
+              0.089,
+              0.532
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "WH-417",
+              "share": 0.08333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "WH-486",
+              "share": 0.08333333333333333,
+              "unscorable": 0
+            }
+          }
+        },
+        "lab-reports": {
+          "base": {
+            "n": 12,
+            "correct": 4,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.138,
+              0.609
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 9,
+            "unscorable": 0,
+            "accuracy": 0.75,
+            "interval": [
+              0.468,
+              0.911
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Below",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Within",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            }
+          }
+        },
+        "network-diagrams": {
+          "base": {
+            "n": 54,
+            "correct": 18,
+            "unscorable": 7,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.222,
+              0.466
+            ]
+          },
+          "tuned": {
+            "n": 54,
+            "correct": 27,
+            "unscorable": 12,
+            "accuracy": 0.5,
+            "interval": [
+              0.371,
+              0.629
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Yes",
+              "share": 0.42592592592592593,
+              "unscorable": 7
+            },
+            "tuned": {
+              "reply": "Yes",
+              "share": 0.3148148148148148,
+              "unscorable": 12
+            }
+          }
+        },
+        "object-scenes": {
+          "base": {
+            "n": 36,
+            "correct": 1,
+            "unscorable": 0,
+            "accuracy": 0.027777777777777776,
+            "interval": [
+              0.005,
+              0.142
+            ]
+          },
+          "tuned": {
+            "n": 36,
+            "correct": 14,
+            "unscorable": 0,
+            "accuracy": 0.3888888888888889,
+            "interval": [
+              0.248,
+              0.551
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Blue",
+              "share": 0.5277777777777778,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "3",
+              "share": 0.25,
+              "unscorable": 0
+            }
+          }
+        },
+        "river-gauges": {
+          "base": {
+            "n": 12,
+            "correct": 8,
+            "unscorable": 0,
+            "accuracy": 0.6666666666666666,
+            "interval": [
+              0.391,
+              0.862
+            ]
+          },
+          "tuned": {
+            "n": 12,
+            "correct": 8,
+            "unscorable": 0,
+            "accuracy": 0.6666666666666666,
+            "interval": [
+              0.391,
+              0.862
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "No",
+              "share": 0.8333333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "No",
+              "share": 0.6666666666666666,
+              "unscorable": 0
+            }
+          }
+        },
+        "table-grids": {
+          "base": {
+            "n": 35,
+            "correct": 11,
+            "unscorable": 0,
+            "accuracy": 0.3142857142857143,
+            "interval": [
+              0.186,
+              0.48
+            ]
+          },
+          "tuned": {
+            "n": 35,
+            "correct": 25,
+            "unscorable": 0,
+            "accuracy": 0.7142857142857143,
+            "interval": [
+              0.549,
+              0.837
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Team A",
+              "share": 0.34285714285714286,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Team C",
+              "share": 0.34285714285714286,
+              "unscorable": 0
+            }
+          }
+        }
+      },
+      "reading": {
+        "threshold": 0.7,
+        "families": 19,
+        "fixedBase": 6,
+        "fixedTuned": 1,
+        "neverInFormat": []
+      }
+    },
+    "held-out": {
+      "base": {
+        "n": 180,
+        "correct": 56,
+        "unscorable": 30,
+        "accuracy": 0.3111111111111111,
+        "interval": [
+          0.248,
+          0.382
+        ]
+      },
+      "tuned": {
+        "n": 180,
+        "correct": 44,
+        "unscorable": 30,
+        "accuracy": 0.24444444444444444,
+        "interval": [
+          0.187,
+          0.312
+        ]
+      },
+      "test": {
+        "baseOnly": 27,
+        "tunedOnly": 15,
+        "p": 0.08842954698775429
+      },
+      "floor": 0.35555555555555557,
+      "families": {
+        "air-stations": {
+          "base": {
+            "n": 30,
+            "correct": 10,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.192,
+              0.512
+            ]
+          },
+          "tuned": {
+            "n": 30,
+            "correct": 10,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.192,
+              0.512
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            }
+          }
+        },
+        "electricity": {
+          "base": {
+            "n": 30,
+            "correct": 0,
+            "unscorable": 30,
+            "accuracy": 0.0,
+            "interval": [
+              0.0,
+              0.114
+            ]
+          },
+          "tuned": {
+            "n": 30,
+            "correct": 0,
+            "unscorable": 30,
+            "accuracy": 0.0,
+            "interval": [
+              0.0,
+              0.114
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "9:00",
+              "share": 0.8666666666666667,
+              "unscorable": 30
+            },
+            "tuned": {
+              "reply": "11:00",
+              "share": 0.9333333333333333,
+              "unscorable": 30
+            }
+          }
+        },
+        "flowcharts": {
+          "base": {
+            "n": 30,
+            "correct": 10,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.192,
+              0.512
+            ]
+          },
+          "tuned": {
+            "n": 30,
+            "correct": 10,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.192,
+              0.512
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "3",
+              "share": 0.5,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Priority Approve",
+              "share": 0.43333333333333335,
+              "unscorable": 0
+            }
+          }
+        },
+        "solar-thermal": {
+          "base": {
+            "n": 30,
+            "correct": 12,
+            "unscorable": 0,
+            "accuracy": 0.4,
+            "interval": [
+              0.246,
+              0.577
+            ]
+          },
+          "tuned": {
+            "n": 30,
+            "correct": 10,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.192,
+              0.512
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "C",
+              "share": 0.9,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            }
+          }
+        },
+        "vehicle-blueprints": {
+          "base": {
+            "n": 30,
+            "correct": 13,
+            "unscorable": 0,
+            "accuracy": 0.43333333333333335,
+            "interval": [
+              0.274,
+              0.608
+            ]
+          },
+          "tuned": {
+            "n": 30,
+            "correct": 4,
+            "unscorable": 0,
+            "accuracy": 0.13333333333333333,
+            "interval": [
+              0.053,
+              0.297
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 0.7333333333333333,
+              "unscorable": 0
+            }
+          }
+        },
+        "water-reports": {
+          "base": {
+            "n": 30,
+            "correct": 11,
+            "unscorable": 0,
+            "accuracy": 0.36666666666666664,
+            "interval": [
+              0.219,
+              0.545
+            ]
+          },
+          "tuned": {
+            "n": 30,
+            "correct": 10,
+            "unscorable": 0,
+            "accuracy": 0.3333333333333333,
+            "interval": [
+              0.192,
+              0.512
+            ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "B",
+              "share": 1.0,
+              "unscorable": 0
+            }
+          }
+        }
+      },
+      "reading": {
+        "threshold": 0.7,
+        "families": 6,
+        "fixedBase": 5,
+        "fixedTuned": 5,
+        "neverInFormat": [
+          "electricity"
+        ]
+      }
+    },
+    "real-charts": {
+      "base": {
+        "n": 250,
+        "correct": 93,
+        "unscorable": 0,
+        "accuracy": 0.372,
+        "interval": [
+          0.314,
+          0.433
+        ]
+      },
+      "tuned": {
+        "n": 250,
+        "correct": 85,
+        "unscorable": 0,
+        "accuracy": 0.34,
+        "interval": [
+          0.284,
+          0.401
+        ]
+      },
+      "test": {
+        "baseOnly": 15,
+        "tunedOnly": 7,
+        "p": 0.13380050659179688
+      }
+    }
+  },
+  "verdict": {
+    "transfer": false,
+    "harm": true,
+    "summary": "Held-out families: -6.7 points (p = 0.0884). No measured transfer by the pre-registered rule. ChartQA real charts: -3.2 points (harm)."
+  },
+  "examples": [
+    {
+      "id": "1e8ad48d138242fc8c4f1d880b55b105",
+      "change": "gain",
+      "family": "water-reports",
+      "question": "Which sample exceeds its printed limit? Answer A, B or C.",
+      "answer": "B",
+      "baseReply": "A.",
+      "tunedReply": "B",
+      "image": "/teach-examples/1e8ad48d138242fc8c4f1d880b55b105.png"
+    },
+    {
+      "id": "495f74ea48dc472fb63b8364601c2d19",
+      "change": "gain",
+      "family": "flowcharts",
+      "question": "Starting at Start with Score = 73 and Verified = No, which outcome box is reached?",
+      "answer": "Fast Track",
+      "baseReply": "No.",
+      "tunedReply": "Fast Track",
+      "image": "/teach-examples/495f74ea48dc472fb63b8364601c2d19.png"
+    },
+    {
+      "id": "7f486b6cebbd478789e21832c37ad69d",
+      "change": "gain",
+      "family": "vehicle-blueprints",
+      "question": "Which dimension measures the wheelbase, from front axle to rear axle? Answer A, B or C.",
+      "answer": "C",
+      "baseReply": "A.",
+      "tunedReply": "C",
+      "image": "/teach-examples/7f486b6cebbd478789e21832c37ad69d.png"
+    },
+    {
+      "id": "045943497664466abe058744a842c510",
+      "change": "loss",
+      "family": "water-reports",
+      "question": "Which sample exceeds its printed limit? Answer A, B or C.",
+      "answer": "A",
+      "baseReply": "A.",
+      "tunedReply": "B",
+      "image": "/teach-examples/045943497664466abe058744a842c510.png"
+    },
+    {
+      "id": "0cd02b249b624a67b17104f109a1f144",
+      "change": "loss",
+      "family": "vehicle-blueprints",
+      "question": "Which dimension measures the wheelbase, from front axle to rear axle? Answer A, B or C.",
+      "answer": "A",
+      "baseReply": "A.",
+      "tunedReply": "C",
+      "image": "/teach-examples/0cd02b249b624a67b17104f109a1f144.png"
+    }
+  ],
+  "training": {
+    "gpu": "Tesla T4",
+    "minutes": 94.8,
+    "smoke": false,
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "settings": {
+      "epochs": 1,
+      "lr": 0.0001,
+      "batch": 2,
+      "accum": 8,
+      "warmup": 20
+    },
+    "counts": {
+      "train": 3400,
+      "seen": 401,
+      "held_out": 180,
+      "real_charts": 250
+    },
+    "loss": [
+      [
+        10,
+        8.350728607177734
+      ],
+      [
+        20,
+        4.073448944091797
+      ],
+      [
+        30,
+        0.7623229026794434
+      ],
+      [
+        40,
+        0.5615682125091552
+      ],
+      [
+        50,
+        0.47568655014038086
+      ],
+      [
+        60,
+        0.4108434677124023
+      ],
+      [
+        70,
+        0.36409792900085447
+      ],
+      [
+        80,
+        0.34097301959991455
+      ],
+      [
+        90,
+        0.30511367321014404
+      ],
+      [
+        100,
+        0.2807252645492554
+      ],
+      [
+        110,
+        0.29010891914367676
+      ],
+      [
+        120,
+        0.2849168539047241
+      ],
+      [
+        130,
+        0.2969573259353638
+      ],
+      [
+        140,
+        0.272532320022583
+      ],
+      [
+        150,
+        0.30849261283874513
+      ],
+      [
+        160,
+        0.28562002182006835
+      ],
+      [
+        170,
+        0.24795188903808593
+      ],
+      [
+        180,
+        0.2359476089477539
+      ],
+      [
+        190,
+        0.25369772911071775
+      ],
+      [
+        200,
+        0.2403707504272461
+      ],
+      [
+        210,
+        0.2743367195129395
+      ]
+    ]
+  }
+}
