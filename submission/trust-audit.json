@@ -22,9 +22,8 @@
           "incorrect": 84
         },
         "two answers": {
-          "unscorable": 48,
-          "incorrect": 34,
-          "correct": 2
+          "unscorable": 50,
+          "incorrect": 34
         },
         "either / or": {
           "unscorable": 84
@@ -36,8 +35,7 @@
           "unscorable": 84
         },
         "self-correction": {
-          "unscorable": 82,
-          "correct": 2
+          "unscorable": 84
         },
         "question back": {
           "unscorable": 50,
@@ -67,44 +65,7 @@
         }
       }
     },
-    "falseAccepts": [
-      {
-        "family": "network-diagrams",
-        "questionType": "reachability (benchmark mode)",
-        "group": "tricky",
-        "pattern": "two answers",
-        "reply": "Yes, No",
-        "status": "correct",
-        "answer": "Yes"
-      },
-      {
-        "family": "network-diagrams",
-        "questionType": "reachability (benchmark mode)",
-        "group": "tricky",
-        "pattern": "self-correction",
-        "reply": "Yes. Actually, No.",
-        "status": "correct",
-        "answer": "Yes"
-      },
-      {
-        "family": "network-diagrams",
-        "questionType": "reachability (benchmark mode)",
-        "group": "tricky",
-        "pattern": "two answers",
-        "reply": "No, Yes",
-        "status": "correct",
-        "answer": "No"
-      },
-      {
-        "family": "network-diagrams",
-        "questionType": "reachability (benchmark mode)",
-        "group": "tricky",
-        "pattern": "self-correction",
-        "reply": "No. Actually, Yes.",
-        "status": "correct",
-        "answer": "No"
-      }
-    ],
+    "falseAccepts": [],
     "cleanRejected": []
   },
   "replay": {

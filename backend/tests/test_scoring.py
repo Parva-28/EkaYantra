@@ -20,6 +20,14 @@ def test_a_paragraph_of_reasoning_is_not_a_label_answer_even_if_it_ends_with_the
     assert score_answer(_label_task(), "Station B")[0] == "incorrect"
     assert score_answer(_label_task(), reasoning)[0] == "unscorable"
     assert score_answer(_label_task(reference="C"), reasoning)[0] == "unscorable"
+    # The 16-diagram benchmark grades a leading Yes or No, but not one the reply then contradicts.
+    from backend.comparison import CONTROLLED_MODE
+    benchmark = dict(questionType="reachability", referenceAnswer="Yes", family="network-diagrams",
+                     misconceptionAnswers=[], configuration=dict(mode=CONTROLLED_MODE))
+    assert score_answer(benchmark, "Yes, there is no break on the path.")[0] == "correct"
+    assert score_answer(benchmark, "**Yes**")[0] == "correct"
+    assert score_answer(benchmark, "Yes. Actually, No.")[0] == "unscorable"
+    assert score_answer(benchmark, "No. Wait, yes.")[0] == "unscorable"
 
 
 def test_a_sentence_is_a_format_failure_whether_or_not_it_names_the_right_object():

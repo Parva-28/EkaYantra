@@ -7,7 +7,7 @@ Re-run: `python -m backend.trust_audit`. Human check: label `trust-audit/labelli
 
 84 generated tasks across 41 question types, plus the benchmark's own grading mode. Each was graded with clean right answers, replies that commit to no single answer, and right answers in the wrong format.
 
-**Tricky replies graded correct: 4.** **Clean right answers not graded correct: 0.**
+**Tricky replies graded correct: 0.** **Clean right answers not graded correct: 0.**
 
 ### Clean right answers (should all be correct)
 
@@ -23,11 +23,11 @@ Re-run: `python -m backend.trust_audit`. Human check: label `trust-audit/labelli
 | Reply pattern | Correct | Incorrect | Unscorable |
 |---|---|---|---|
 | wrong answer | 0 | 84 | 0 |
-| two answers | 2 | 34 | 48 |
+| two answers | 0 | 34 | 50 |
 | either / or | 0 | 0 | 84 |
 | slash | 0 | 0 | 84 |
 | hedge | 0 | 0 | 84 |
-| self-correction | 2 | 0 | 82 |
+| self-correction | 0 | 0 | 84 |
 | question back | 0 | 34 | 50 |
 | negated | 0 | 44 | 40 |
 | list | 0 | 34 | 50 |
@@ -39,13 +39,6 @@ Re-run: `python -m backend.trust_audit`. Human check: label `trust-audit/labelli
 | bold | 2 | 46 | 36 |
 | sentence | 0 | 0 | 84 |
 | explained | 2 | 0 | 82 |
-
-### Tricky replies the grader accepted
-
-| Question type | Pattern | Reply |
-|---|---|---|
-| reachability (benchmark mode) | two answers | `Yes, No` |
-| reachability (benchmark mode) | self-correction | `Yes. Actually, No.` |
 
 ## 2. Saved grades
 

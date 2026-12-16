@@ -337,7 +337,10 @@ def score_answer(task, prediction):
     answer = normalize_answer(kind, prediction)
     if task.get("configuration", {}).get("mode") == CONTROLLED_MODE and answer is None:
         match = re.match(r"^\s*(?:\*\*|__)?(yes|no)(?:\*\*|__)?(?=\s*[,.:;!—–-]|\s*$)", prediction, re.I)
-        if match:
+        opposite = match and ("no" if match.group(1).lower() == "yes" else "yes")
+        # A leading answer counts only if the reply never gives the other one as an answer of its own:
+        # "Yes. Actually, No." commits to neither, while "Yes, there is no break" still answers Yes.
+        if match and not re.search(rf"\b{opposite}\b(?:\*\*|__)?(?=\s*[.,;:!?)]|\s*$)", prediction[match.end():], re.I):
             answer = match.group(1).lower()
     if kind == SCENE_MODE and answer:
         answer = normalize_scene_reply(task["question"], answer) or None
