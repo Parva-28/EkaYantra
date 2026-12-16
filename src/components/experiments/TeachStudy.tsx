@@ -1,6 +1,7 @@
 "use client";
 import { IMAGE_FAMILIES } from "@/data/fixtures";
 import { useBackend } from "@/lib/useBackend";
+import { type DatasetCard, TeachDatasetCard } from "@/components/experiments/TeachDatasetCard";
 
 interface Summary {
   n: number;
@@ -65,6 +66,7 @@ interface TeachReport {
   verdict?: { transfer: boolean | null; harm: boolean | null; summary: string };
   examples?: Example[];
   training?: Training | null;
+  datasetCard?: DatasetCard;
 }
 
 const familyLabels: Record<string, string> = Object.fromEntries(IMAGE_FAMILIES.map(family => [family.id, family.label]));
@@ -251,5 +253,6 @@ export function TeachStudy() {
 
     <Rule report={data} />
     <Split report={data} />
+    {data.datasetCard && <TeachDatasetCard card={data.datasetCard} />}
   </div>;
 }

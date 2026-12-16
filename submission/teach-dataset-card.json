@@ -1,0 +1,479 @@
+{
+  "study": "teach-v1",
+  "created": "2026-12-16",
+  "fingerprint": "c19aed330ca30294886d47a9da2a3e2a5dec0fdcc4259a7a8d36aec257908b4d",
+  "heldOutFamilies": [
+    "flowcharts",
+    "solar-thermal",
+    "air-stations",
+    "electricity",
+    "water-reports",
+    "vehicle-blueprints"
+  ],
+  "splits": {
+    "train": {
+      "tasks": 3400,
+      "families": 19,
+      "questionTypes": 34,
+      "difficulty": {
+        "easy": 850,
+        "medium": 1700,
+        "hard": 850
+      },
+      "answerFormats": {
+        "Letter": 600,
+        "Word or label": 1300,
+        "Number": 900,
+        "Yes / No": 600
+      },
+      "guessingFloor": 0.326,
+      "uniqueImages": 3396,
+      "uniqueData": 3397
+    },
+    "seen": {
+      "tasks": 401,
+      "families": 19,
+      "questionTypes": 34,
+      "difficulty": {
+        "medium": 401
+      },
+      "answerFormats": {
+        "Letter": 72,
+        "Word or label": 150,
+        "Number": 107,
+        "Yes / No": 72
+      },
+      "guessingFloor": 0.384,
+      "uniqueImages": 401,
+      "uniqueData": 401
+    },
+    "held-out": {
+      "tasks": 180,
+      "families": 6,
+      "questionTypes": 7,
+      "difficulty": {
+        "medium": 180
+      },
+      "answerFormats": {
+        "Letter": 120,
+        "Number": 45,
+        "Word or label": 15
+      },
+      "guessingFloor": 0.356,
+      "uniqueImages": 180,
+      "uniqueData": 180
+    }
+  },
+  "overlapWithTraining": {
+    "seen": {
+      "images": 0,
+      "data": 0
+    },
+    "held-out": {
+      "images": 0,
+      "data": 0
+    }
+  },
+  "droppedForOverlap": {
+    "seen": 7
+  },
+  "verification": {
+    "verified": 3981,
+    "solversAgreed": 3981,
+    "total": 3981,
+    "checkersByFamily": {
+      "access-plans": [
+        "Seeded case target + Observation solver"
+      ],
+      "air-stations": [
+        "Seeded case target + Observation solver"
+      ],
+      "bar-pie-charts": [
+        "Chart spec evaluator + Independent aggregate & margin checker"
+      ],
+      "cad-drawings": [
+        "Drawing specification + Diameter callout lookup"
+      ],
+      "chest-phantoms": [
+        "Seeded case target + Observation solver"
+      ],
+      "circuit-schematics": [
+        "Drawing specification + Pin-to-component trace"
+      ],
+      "cold-chain": [
+        "Seeded case target + Observation solver"
+      ],
+      "earthquakes": [
+        "Seeded case target + Observation solver"
+      ],
+      "ecg-strips": [
+        "Seeded case target + Observation solver"
+      ],
+      "electricity": [
+        "Seeded case target + Observation solver"
+      ],
+      "financial-charts": [
+        "Chart spec evaluator + Independent margin & value checker"
+      ],
+      "flood-maps": [
+        "Seeded case target + Observation solver"
+      ],
+      "flowcharts": [
+        "NetworkX / Rule traversal + Independent DFS / predicate checker"
+      ],
+      "geometry-grids": [
+        "NetworkX / Grid model + Independent BFS / symmetry checker"
+      ],
+      "house-blueprints": [
+        "Drawing specification + Sorted internal dimensions"
+      ],
+      "inspection": [
+        "Seeded case target + Observation solver"
+      ],
+      "inventory-reports": [
+        "Drawing specification + Stock deficit calculation"
+      ],
+      "lab-reports": [
+        "Seeded case target + Observation solver"
+      ],
+      "network-diagrams": [
+        "NetworkX solver + Independent BFS / Dijkstra checker"
+      ],
+      "object-scenes": [
+        "Spatial geometry engine + Independent z-order & margin checker"
+      ],
+      "river-gauges": [
+        "Reading in decimetres + Waterline and threshold in saved PNG"
+      ],
+      "solar-thermal": [
+        "Seeded case target + Observation solver"
+      ],
+      "table-grids": [
+        "Table index evaluator + Independent row/cell checker"
+      ],
+      "vehicle-blueprints": [
+        "Drawing specification + Dimension endpoints"
+      ],
+      "water-reports": [
+        "Seeded case target + Observation solver"
+      ]
+    }
+  },
+  "rejectedBatches": 0,
+  "images": {
+    "count": 3981,
+    "megabytes": 123.5,
+    "commonSizes": {
+      "680x460": 1016,
+      "820x500": 784,
+      "1200x800": 478,
+      "760x500": 336,
+      "760x520": 336
+    }
+  },
+  "duplicatesInTraining": {
+    "images": 4,
+    "data": 3,
+    "where": {
+      "chest-phantoms / phantom-region": 2,
+      "network-diagrams / disconnecting-link": 6
+    }
+  },
+  "trainBalance": [
+    {
+      "family": "access-plans",
+      "questionType": "access-route",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "No",
+      "topShare": 0.5
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-comparison",
+      "tasks": 100,
+      "distinctAnswers": 6,
+      "topAnswer": "North",
+      "topShare": 0.22
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "bar-difference",
+      "tasks": 100,
+      "distinctAnswers": 13,
+      "topAnswer": "70",
+      "topShare": 0.16
+    },
+    {
+      "family": "bar-pie-charts",
+      "questionType": "pie-share",
+      "tasks": 100,
+      "distinctAnswers": 5,
+      "topAnswer": "Compute",
+      "topShare": 0.29
+    },
+    {
+      "family": "cad-drawings",
+      "questionType": "cad-hole",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "A",
+      "topShare": 0.42
+    },
+    {
+      "family": "chest-phantoms",
+      "questionType": "phantom-region",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "A",
+      "topShare": 0.5
+    },
+    {
+      "family": "circuit-schematics",
+      "questionType": "circuit-trace",
+      "tasks": 100,
+      "distinctAnswers": 6,
+      "topAnswer": "R6",
+      "topShare": 0.21
+    },
+    {
+      "family": "cold-chain",
+      "questionType": "cold-duration",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "No",
+      "topShare": 0.51
+    },
+    {
+      "family": "earthquakes",
+      "questionType": "quake-window",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "C",
+      "topShare": 0.34
+    },
+    {
+      "family": "ecg-strips",
+      "questionType": "ecg-count",
+      "tasks": 100,
+      "distinctAnswers": 4,
+      "topAnswer": "4",
+      "topShare": 0.26
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "candlestick",
+      "tasks": 100,
+      "distinctAnswers": 8,
+      "topAnswer": "4",
+      "topShare": 0.25
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "comparison",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "Series Beta",
+      "topShare": 0.51
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "threshold",
+      "tasks": 100,
+      "distinctAnswers": 9,
+      "topAnswer": "4",
+      "topShare": 0.18
+    },
+    {
+      "family": "financial-charts",
+      "questionType": "trend",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "Lower",
+      "topShare": 0.51
+    },
+    {
+      "family": "flood-maps",
+      "questionType": "flood-road",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "A",
+      "topShare": 0.34
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-area",
+      "tasks": 100,
+      "distinctAnswers": 20,
+      "topAnswer": "11",
+      "topShare": 0.16
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-path",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "No",
+      "topShare": 0.51
+    },
+    {
+      "family": "geometry-grids",
+      "questionType": "grid-symmetry",
+      "tasks": 100,
+      "distinctAnswers": 4,
+      "topAnswer": "Blue",
+      "topShare": 0.28
+    },
+    {
+      "family": "house-blueprints",
+      "questionType": "plan-width",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "A",
+      "topShare": 0.36
+    },
+    {
+      "family": "inspection",
+      "questionType": "missing-part",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "A",
+      "topShare": 0.34
+    },
+    {
+      "family": "inventory-reports",
+      "questionType": "inventory-shortage",
+      "tasks": 100,
+      "distinctAnswers": 95,
+      "topAnswer": "WH-651",
+      "topShare": 0.02
+    },
+    {
+      "family": "lab-reports",
+      "questionType": "lab-range",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "Above",
+      "topShare": 0.34
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "disconnecting-link",
+      "tasks": 100,
+      "distinctAnswers": 10,
+      "topAnswer": "Computer A \u2013 Router 2",
+      "topShare": 0.25
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "failover-route",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "Yes",
+      "topShare": 0.51
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "minimum-cut",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "1",
+      "topShare": 0.6
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "reachability",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "No",
+      "topShare": 0.5
+    },
+    {
+      "family": "network-diagrams",
+      "questionType": "shortest-route",
+      "tasks": 100,
+      "distinctAnswers": 83,
+      "topAnswer": "8 ms (Computer A \u2192 Router 2 \u2192 Server B)",
+      "topShare": 0.05
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "tasks": 100,
+      "distinctAnswers": 6,
+      "topAnswer": "3",
+      "topShare": 0.41
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "occlusion",
+      "tasks": 100,
+      "distinctAnswers": 16,
+      "topAnswer": "Coral Diamond",
+      "topShare": 0.13
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "relative-position",
+      "tasks": 100,
+      "distinctAnswers": 16,
+      "topAnswer": "Teal Circle",
+      "topShare": 0.09
+    },
+    {
+      "family": "river-gauges",
+      "questionType": "water-threshold",
+      "tasks": 100,
+      "distinctAnswers": 2,
+      "topAnswer": "Yes",
+      "topShare": 0.5
+    },
+    {
+      "family": "table-grids",
+      "questionType": "cell-lookup",
+      "tasks": 100,
+      "distinctAnswers": 57,
+      "topAnswer": "33",
+      "topShare": 0.05
+    },
+    {
+      "family": "table-grids",
+      "questionType": "row-aggregate",
+      "tasks": 100,
+      "distinctAnswers": 5,
+      "topAnswer": "Team A",
+      "topShare": 0.3
+    },
+    {
+      "family": "table-grids",
+      "questionType": "schedule-free",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "1",
+      "topShare": 0.5
+    }
+  ],
+  "lopsided": [
+    {
+      "family": "network-diagrams",
+      "questionType": "minimum-cut",
+      "tasks": 100,
+      "distinctAnswers": 3,
+      "topAnswer": "1",
+      "topShare": 0.6
+    },
+    {
+      "family": "object-scenes",
+      "questionType": "counting",
+      "tasks": 100,
+      "distinctAnswers": 6,
+      "topAnswer": "3",
+      "topShare": 0.41
+    }
+  ],
+  "licence": {
+    "factory": "Generated by EkaYantra from synthetic data; no real people, places or records.",
+    "repository": "No licence file in the repository yet: choose one before sharing the data.",
+    "chartqa": "HuggingFaceM4/ChartQA is used only for testing, under its own licence."
+  }
+}
