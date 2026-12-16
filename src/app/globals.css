@@ -248,6 +248,18 @@ body {
 [data-theme=dark] :is(.provider-state[data-status*="failed"],.provider-state[data-status*="Missing"],[class~="bg-[#FDF1ED]"],[class~="bg-[#FAF1EB]"],[class~="bg-[#F5E4D9]"]) {background-color:#4a302b;color:#ffbbaa}
 [data-theme=dark] :is(.text-red-800,[class~="text-[#9E3B2B]"],[class~="text-[#854626]"],[class~="text-[#8B3629]"]) {color:#ffbaa9}
 [data-theme=dark] :focus-visible {outline-color:var(--accent)}
+/* Study bars (Understanding, Teach a Model): a dark track and a light interval line, and the change badges. */
+[data-theme=dark] [class~="bg-[#E7ECF2]"] {background-color:#2b3b49}
+[data-theme=dark] [class~="bg-[#1F2937]"] {background-color:var(--foreground)}
+[data-theme=dark] [class~="bg-[#DDF3EF]"] {background-color:#1d4a44;color:#bdeee6}
+[data-theme=dark] [class~="bg-[#FDE7E4]"] {background-color:#4a302b;color:#ffbbaa}
+[data-theme=dark] [class~="text-[#0F766E]"] {color:#7fd8c9}
+[data-theme=dark] [class~="text-[#B42318]"] {color:#ffbaa9}
+.teach-verdict {border-radius:.5rem;border-inline-start:4px solid var(--border);padding:.75rem;font-weight:600}
+.teach-verdict[data-tone=transfer] {border-color:#0F766E;background:#EEF8F6}
+.teach-verdict[data-tone=harm] {border-color:#D97706;background:#FEF6EC}
+[data-theme=dark] .teach-verdict[data-tone=transfer] {background:#173832}
+[data-theme=dark] .teach-verdict[data-tone=harm] {background:#3d2e1c}
 
 .review-link {display:flex;justify-content:space-between;padding:12px 0;color:var(--accent);border-top:1px solid var(--border);font-weight:550}
 .review-images {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}

@@ -10,6 +10,7 @@ const shapes = {
   reproduce: <path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6" />,
   verify: <><path d="M12 3 5 6v6c0 5 3.5 8 7 9 3.5-1 7-4 7-9V6z" /><path d="m9 12 2 2 4-4" /></>,
   evaluate: <path d="M5 20V11M12 20V4M19 20v-6" />,
+  teach: <><path d="M3 9 12 5l9 4-9 4z" /><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4M21 9v5" /></>,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof shapes;

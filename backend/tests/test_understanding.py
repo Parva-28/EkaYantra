@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 import pytest
 
-from backend import teach, understanding
+from backend import teach, teach_card, understanding
 from backend.evaluation import new_evaluation, run_evaluation
 from backend.families.network_pixels import check_against_graph, read_network_png
 from backend.families.networks import independent_bfs
@@ -188,7 +188,7 @@ def test_an_unscorable_repeat_is_not_counted_as_noise(monkeypatch):
     assert understanding.score_model(None, "mock", data)["noiseFloor"]["of"] == 0
 
 
-def test_wilson_interval_brackets_the_rate():
+def test_wilson_interval_brackets_the_rate(client):
     low, high = understanding.wilson(3, 4)
     assert low < 0.75 < high
     assert understanding.wilson(0, 0) is None
@@ -198,6 +198,19 @@ def test_wilson_interval_brackets_the_rate():
     assert teach.relaxed_match("104", ["100"]) and not teach.relaxed_match("106", ["100"])
     assert teach.relaxed_match("Yes.", ["yes"]) and not teach.relaxed_match("No", ["Yes"])
     assert teach._split_counts(("a", "b")) == [15, 15] and sum(teach._split_counts(("a", "b", "c", "d"))) == 30
+    # The guessing floor: always giving each question type's most common answer.
+    tasks = [dict(family="f", questionType="q", referenceAnswer=a) for a in "AAB"] + [dict(family="g", questionType="q", referenceAnswer="Yes")]
+    assert teach.floor(tasks) == 3 / 4 and teach.floor([]) is None
+    # The dataset card: answer formats, balance against an even split, and repeats inside training.
+    assert [teach_card.answer_format(a) for a in ("Yes", "B", "12", "Coral")] == ["Yes / No", "Letter", "Number", "Word or label"]
+    rows = teach_card.balance([dict(family="f", questionType="q", referenceAnswer=a) for a in "AAAB"])
+    assert rows[0]["topShare"] == 0.75 and teach_card.lopsided(rows[0])
+    assert not teach_card.lopsided(dict(topShare=0.51, distinctAnswers=2))
+    copies = [dict(family="f", questionType="q", imageSha256="x", diagram={"n": 1})] * 2
+    assert teach_card.duplicates(copies) == dict(images=1, data=1, where={"f / q": 2})
+    # The results page shows the rule fixed before training, before and after a run is graded.
+    study = client.get("/api/studies/teach").json()
+    assert study["status"] in ("pending", "graded") and study["preregistration"]["success"].startswith("Tuned is at least 5")
 
 
 def test_pixel_reader_recovers_the_answer_without_the_graph(client):

@@ -12,6 +12,7 @@ const navigation: [href: string, label: string, icon: IconName][] = [
   ["/experiments/new", "Create experiment", "create"],
   ["/tasks", "Task library", "library"],
   ["/method", "Method", "method"],
+  ["/teach", "Teach a Model", "teach"],
   ["/models", "Models", "models"],
 ];
 

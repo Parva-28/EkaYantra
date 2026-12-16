@@ -31,6 +31,7 @@ MANIFEST = ROOT / "benchmarks" / f"{STUDY}.json"
 NOTEBOOK_SOURCE = ROOT / "kaggle" / "teach_a_model.py"
 REPORT = ROOT / "submission" / "teach-results.json"
 FINDINGS = ROOT / "submission" / "TEACH-A-MODEL-FINDINGS.md"
+EXAMPLES = ROOT / "public" / "teach-examples"
 MODEL = "HuggingFaceTB/SmolVLM-500M-Instruct"
 
 # One family per skill is never trained on, so a gain there can only come from transfer.
@@ -208,10 +209,55 @@ def _summary(outcomes):
                 accuracy=correct / len(outcomes) if outcomes else None, interval=[low, high])
 
 
+def floor(tasks):
+    """Accuracy of always giving each question type's most common answer: the score a guesser gets for free."""
+    by_type = defaultdict(Counter)
+    for task in tasks:
+        by_type[(task["family"], task["questionType"])][str(task["referenceAnswer"]).casefold()] += 1
+    return sum(max(c.values()) for c in by_type.values()) / len(tasks) if tasks else None
+
+
+def examples(tasks, replies, outcomes, split="held-out", gains=4, losses=2):
+    """Tasks whose answer the fine-tuning changed, with their pictures copied for the results page."""
+    base, tuned = outcomes.get((split, "base"), {}), outcomes.get((split, "tuned"), {})
+    shared = sorted(set(base) & set(tuned))
+    changed = dict(gain=[i for i in shared if base[i] != "correct" and tuned[i] == "correct"],
+                   loss=[i for i in shared if base[i] == "correct" and tuned[i] != "correct"])
+    picked = []
+    for wanted, limit in (("gain", gains), ("loss", losses)):
+        seen_families = set()
+        for i in changed[wanted]:  # one per family, so the examples are not all the same kind of picture
+            if len(seen_families) >= limit:
+                break
+            if tasks[i]["family"] in seen_families:
+                continue
+            seen_families.add(tasks[i]["family"])
+            picked.append(dict(id=i, change=wanted, family=tasks[i]["family"], question=tasks[i]["question"],
+                               answer=str(tasks[i]["referenceAnswer"]), baseReply=replies[(split, "base", i)],
+                               tunedReply=replies[(split, "tuned", i)], image=f"/teach-examples/{i}.png"))
+    if EXAMPLES.exists():
+        shutil.rmtree(EXAMPLES)
+    EXAMPLES.mkdir(parents=True)
+    for example in picked:
+        shutil.copyfile(WORK / "store" / "images" / f"{example['id']}.png", EXAMPLES / f"{example['id']}.png")
+    return picked
+
+
+def training(path):
+    info_path = Path(path).with_name("run_info.json")
+    if not info_path.is_file():
+        return None
+    info = json.loads(info_path.read_text(encoding="utf-8"))
+    return dict(gpu=info.get("gpu"), minutes=info.get("train_minutes"), smoke=info.get("smoke"), lora=info.get("lora"),
+                settings=info.get("train"), counts=info.get("counts"),
+                loss=[[entry.get("step"), entry["loss"]] for entry in info.get("log", []) if "loss" in entry])
+
+
 def grade(path):
     body = json.loads(MANIFEST.read_text(encoding="utf-8"))
     tasks = {t["id"]: t for t in Store(WORK / "store").tasks()}
     outcomes = defaultdict(dict)  # (split, model) -> id -> status
+    replies = {}
     families = {}
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
@@ -222,6 +268,7 @@ def grade(path):
             status = score_answer(tasks[row["id"]], row["reply"] or "")[0]
             families[row["id"]] = tasks[row["id"]]["family"]
         outcomes[(split, model)][row["id"]] = status
+        replies[(split, model, row["id"])] = row["reply"]
     results = {}
     for split in SPLITS:
         base, tuned = outcomes.get((split, "base"), {}), outcomes.get((split, "tuned"), {})
@@ -233,6 +280,7 @@ def grade(path):
         entry = dict(base=_summary(b), tuned=_summary(t),
                      test=mcnemar([s == "correct" for s in b], [s == "correct" for s in t]))
         if split != "real-charts":
+            entry["floor"] = floor([tasks[i] for i in shared])
             per_family = defaultdict(lambda: ([], []))
             for i in shared:
                 per_family[families[i]][0].append(base[i])
@@ -240,8 +288,10 @@ def grade(path):
             entry["families"] = {f: dict(base=_summary(x), tuned=_summary(y)) for f, (x, y) in sorted(per_family.items())}
         results[split] = entry
     verdict = _verdict(results)
+    split_facts = {key: body[key] for key in ("created", "counts", "heldOutFamilies", "trainedFamilies", "chartqa")}
     report = dict(study=STUDY, model=MODEL, fingerprint=body["fingerprint"], preregistration=body["preregistration"],
-                  results=results, verdict=verdict)
+                  **split_facts, results=results, verdict=verdict, examples=examples(tasks, replies, outcomes),
+                  training=training(path))
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     FINDINGS.write_text(markdown(report), encoding="utf-8")
     print(verdict["summary"])
@@ -276,11 +326,12 @@ def markdown(report):
              "real-charts": "ChartQA real charts (human-written questions)"}
     lines = ["# Teach a Model: findings", "", f"Model: `{report['model']}`, LoRA fine-tuned on verified factory tasks.",
              f"Split fingerprint: `{report['fingerprint']}` (benchmarks/{STUDY}.json, written before training).", "",
-             f"**{report['verdict']['summary']}**", "", "| Test set | Base | Tuned | Change | McNemar p |",
-             "|---|---|---|---|---|"]
+             f"**{report['verdict']['summary']}**", "",
+             "| Test set | Base | Tuned | Change | McNemar p | Guessing floor |", "|---|---|---|---|---|---|"]
     for split, entry in report["results"].items():
+        guess = f"{entry['floor']:.0%}" if entry.get("floor") is not None else "n/a"
         lines.append(f"| {names[split]} | {_pct(entry['base'])} | {_pct(entry['tuned'])} | {_gain(entry):+.1f} pts "
-                     f"| {entry['test']['p']:.3g} |")
+                     f"| {entry['test']['p']:.3g} | {guess} |")
     held = report["results"].get("held-out", {}).get("families", {})
     if held:
         lines += ["", "## Held-out families", "", "| Family | Base | Tuned |", "|---|---|---|"]
@@ -288,7 +339,8 @@ def markdown(report):
     pre = report["preregistration"]
     lines += ["", "## Pre-registered rule", "", f"- Success: {pre['success']}", f"- Harm: {pre['harm']}",
               f"- Otherwise: {pre['null']}", f"- Scoring: {pre['scoring']}", "",
-              "Intervals are 95% Wilson intervals. Unscorable replies count as not correct."]
+              "Intervals are 95% Wilson intervals. Unscorable replies count as not correct. The guessing floor is the score "
+              "of always giving each question type's most common answer."]
     return "\n".join(lines) + "\n"
 
 
