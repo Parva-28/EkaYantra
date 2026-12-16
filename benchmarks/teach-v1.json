@@ -1,0 +1,70 @@
+{
+  "study": "teach-v1",
+  "created": "2026-12-16",
+  "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "heldOutFamilies": [
+    "flowcharts",
+    "solar-thermal",
+    "air-stations",
+    "electricity",
+    "water-reports",
+    "vehicle-blueprints"
+  ],
+  "trainedFamilies": [
+    "access-plans",
+    "bar-pie-charts",
+    "cad-drawings",
+    "chest-phantoms",
+    "circuit-schematics",
+    "cold-chain",
+    "earthquakes",
+    "ecg-strips",
+    "financial-charts",
+    "flood-maps",
+    "geometry-grids",
+    "house-blueprints",
+    "inspection",
+    "inventory-reports",
+    "lab-reports",
+    "network-diagrams",
+    "object-scenes",
+    "river-gauges",
+    "table-grids"
+  ],
+  "counts": {
+    "train": 3400,
+    "seen": 401,
+    "held-out": 180
+  },
+  "droppedForOverlap": {
+    "seen": 7
+  },
+  "trainDifficulties": [
+    "easy",
+    "medium",
+    "hard",
+    "medium"
+  ],
+  "testDifficulty": "medium",
+  "seeds": "teach-v1-<split>-<family>-<questionType>-<offset>",
+  "chartqa": {
+    "dataset": "HuggingFaceM4/ChartQA",
+    "split": "test",
+    "questions": "human-written",
+    "sample": 250,
+    "seed": 0
+  },
+  "preregistration": {
+    "hypothesis": "LoRA fine-tuning on verified factory tasks raises accuracy on task families that were never trained on.",
+    "primary": "Held-out-family accuracy, tuned vs base, on the same tasks (exact McNemar test, two-sided).",
+    "success": "Tuned is at least 5 percentage points above base on held-out families and McNemar p < 0.05.",
+    "secondary": [
+      "Seen-family accuracy on new seeds (expected to rise; a sanity check, not the claim).",
+      "ChartQA human-written test charts with relaxed accuracy (5% numeric tolerance): real images, no factory style."
+    ],
+    "harm": "A drop of more than 2 points on ChartQA counts as harm and is reported as such.",
+    "null": "Any other outcome is reported as no measured transfer, with the same tables.",
+    "scoring": "Unscorable replies count as not correct, as in every other study in this project."
+  },
+  "fingerprint": "c19aed330ca30294886d47a9da2a3e2a5dec0fdcc4259a7a8d36aec257908b4d"
+}

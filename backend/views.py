@@ -542,6 +542,12 @@ def _verify(spec: dict):
     return evidence if evidence.get("agreed") else None
 
 
+def verified_answer(spec: dict) -> str | None:
+    """The answer both solvers agree on for this spec, or None when it does not verify."""
+    evidence = _verify(spec)
+    return None if evidence is None else str(evidence.get("primaryAnswer", ""))
+
+
 def _png(spec: dict) -> str:
     buffer = io.BytesIO()
     buffer.name = "view.png"  # renderers that save without a format infer PNG from the name

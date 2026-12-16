@@ -39,6 +39,10 @@ def test_seed_layout_and_answer_variety(difficulty):
     assert len({json.dumps(g, sort_keys=True) for g in graphs}) == 25
     assert {verification.networkx_reference(g)["reachable"] for g in graphs} == {True, False}
     assert all(check_layout(g)["passed"] for g in graphs)
+    # Pie shares must be constructible at every level: three slices once looped forever when the winner drew under 42%.
+    for pie in generate_batch("repro-123", difficulty, 25, family="bar-pie-charts", question_type="pie-share"):
+        top, second = sorted(pie["shares"], reverse=True)[:2]
+        assert sum(pie["shares"]) == 100 and top - second >= 12
 
 
 def test_easy_disconnecting_link_supports_maximum_batch():

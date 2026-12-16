@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 import pytest
 
-from backend import understanding
+from backend import teach, understanding
 from backend.evaluation import new_evaluation, run_evaluation
 from backend.families.network_pixels import check_against_graph, read_network_png
 from backend.families.networks import independent_bfs
@@ -59,7 +59,7 @@ def test_network_redraws_keep_or_change_the_verified_answer(client):
         assert answer == originals[link["originalTaskId"]]["referenceAnswer"]
 
 
-def test_redraws_are_saved_as_verified_tasks_linked_to_their_originals(client):
+def test_redraws_are_saved_as_verified_tasks_linked_to_their_originals(client, tmp_path, monkeypatch):
     store = client.app.state.store
     source = _generate(client, "bar-pie-charts", "bar-comparison")
     record = _redraw_experiment(store, source, "bar-pie-charts", "bar-comparison")
@@ -74,6 +74,17 @@ def test_redraws_are_saved_as_verified_tasks_linked_to_their_originals(client):
     for task in swapped:
         assert task["referenceAnswer"] != originals[task["redraw"]["originalTaskId"]]["referenceAnswer"]
     assert _redraw_experiment(store, source, "bar-pie-charts", "bar-comparison")["id"] == record["id"]
+    # verify() re-solves each redraw, so a manifest answer that disagrees with the solvers is caught.
+    rows = [dict(taskId=t["id"], imageSha256=t["imageSha256"], answer=t["referenceAnswer"],
+                 **{k: t["redraw"][k] for k in ("originalTaskId", "view")}) for t in saved]
+    entry = dict(family="bar-pie-charts", questionType="bar-comparison", sourceExperimentId=source,
+                 redrawExperimentId=record["id"], redraws=rows)
+    monkeypatch.setattr(understanding, "MANIFEST", tmp_path / "understanding.json")
+    understanding.MANIFEST.write_text(json.dumps({"combinations": [entry]}), encoding="utf-8")
+    assert understanding.verify(store)
+    rows[0]["answer"] = "not the answer"
+    understanding.MANIFEST.write_text(json.dumps({"combinations": [entry]}), encoding="utf-8")
+    assert not understanding.verify(store)
 
 
 def test_a_source_without_redraws_is_refused(client, monkeypatch):
@@ -181,6 +192,12 @@ def test_wilson_interval_brackets_the_rate():
     low, high = understanding.wilson(3, 4)
     assert low < 0.75 < high
     assert understanding.wilson(0, 0) is None
+    # The Teach a Model study reuses it, with an exact McNemar test and ChartQA's relaxed match.
+    assert teach.mcnemar([True] * 5, [True] * 5)["p"] == 1.0
+    assert teach.mcnemar([False] * 10, [True] * 10) == dict(baseOnly=0, tunedOnly=10, p=2 / 1024)
+    assert teach.relaxed_match("104", ["100"]) and not teach.relaxed_match("106", ["100"])
+    assert teach.relaxed_match("Yes.", ["yes"]) and not teach.relaxed_match("No", ["Yes"])
+    assert teach._split_counts(("a", "b")) == [15, 15] and sum(teach._split_counts(("a", "b", "c", "d"))) == 30
 
 
 def test_pixel_reader_recovers_the_answer_without_the_graph(client):

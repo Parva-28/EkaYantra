@@ -28,7 +28,7 @@ from .evaluation import normalize_answer
 from .service import generate_experiment
 from .storage import Store
 from .text_inputs import TEXT_ONLY, supports
-from .views import REDRAW_MODE, redraw_entries
+from .views import REDRAW_MODE, redraw_entries, verified_answer
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDY = "understanding-v1"
@@ -88,8 +88,12 @@ def verify(store):
             buffer = BytesIO()
             buffer.name = "redraw.png"
             render_question(spec, buffer)
+            # Re-solve the rebuilt spec: the saved task, the manifest and both solvers must give one answer.
+            answer = verified_answer(spec)
+            same_answer = answer is not None and \
+                answer.casefold() == str(row["answer"]).casefold() == str(task["referenceAnswer"]).casefold()
             if (link["view"], link["originalTaskId"]) != (row["view"], row["originalTaskId"]) or task["diagram"] != spec \
-                    or sha256(buffer.getvalue()).hexdigest() != row["imageSha256"]:
+                    or not same_answer or sha256(buffer.getvalue()).hexdigest() != row["imageSha256"]:
                 problems.append(f"{entry['family']}/{entry['questionType']}: redraw {row['view']} of {row['originalTaskId'][:8]} differs")
     print("\n".join(problems) or "Every redraw rebuilds from its original with the same data, answer and PNG hash.")
     return not problems
