@@ -188,7 +188,7 @@ def test_an_unscorable_repeat_is_not_counted_as_noise(monkeypatch):
     assert understanding.score_model(None, "mock", data)["noiseFloor"]["of"] == 0
 
 
-def test_wilson_interval_brackets_the_rate():
+def test_wilson_interval_brackets_the_rate(client):
     low, high = understanding.wilson(3, 4)
     assert low < 0.75 < high
     assert understanding.wilson(0, 0) is None
@@ -198,6 +198,12 @@ def test_wilson_interval_brackets_the_rate():
     assert teach.relaxed_match("104", ["100"]) and not teach.relaxed_match("106", ["100"])
     assert teach.relaxed_match("Yes.", ["yes"]) and not teach.relaxed_match("No", ["Yes"])
     assert teach._split_counts(("a", "b")) == [15, 15] and sum(teach._split_counts(("a", "b", "c", "d"))) == 30
+    # The guessing floor: always giving each question type's most common answer.
+    tasks = [dict(family="f", questionType="q", referenceAnswer=a) for a in "AAB"] + [dict(family="g", questionType="q", referenceAnswer="Yes")]
+    assert teach.floor(tasks) == 3 / 4 and teach.floor([]) is None
+    # The results page shows the rule fixed before training, before and after a run is graded.
+    study = client.get("/api/studies/teach").json()
+    assert study["status"] in ("pending", "graded") and study["preregistration"]["success"].startswith("Tuned is at least 5")
 
 
 def test_pixel_reader_recovers_the_answer_without_the_graph(client):
