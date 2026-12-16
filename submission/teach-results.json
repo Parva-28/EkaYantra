@@ -105,6 +105,18 @@
               0.254,
               0.746
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "No",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "No",
+              "share": 0.8333333333333334,
+              "unscorable": 0
+            }
           }
         },
         "bar-pie-charts": {
@@ -127,6 +139,18 @@
               0.531,
               0.82
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Compute",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Storage",
+              "share": 0.2222222222222222,
+              "unscorable": 0
+            }
           }
         },
         "cad-drawings": {
@@ -149,6 +173,18 @@
               0.757,
               1.0
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 0.4166666666666667,
+              "unscorable": 0
+            }
           }
         },
         "chest-phantoms": {
@@ -171,6 +207,18 @@
               0.757,
               1.0
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "A",
+              "share": 0.5,
+              "unscorable": 0
+            }
           }
         },
         "circuit-schematics": {
@@ -193,6 +241,18 @@
               0.757,
               1.0
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "420 ohm",
+              "share": 0.16666666666666666,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "R1",
+              "share": 0.25,
+              "unscorable": 0
+            }
           }
         },
         "cold-chain": {
@@ -215,6 +275,18 @@
               0.254,
               0.746
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "No",
+              "share": 0.6666666666666666,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "No",
+              "share": 0.6666666666666666,
+              "unscorable": 0
+            }
           }
         },
         "earthquakes": {
@@ -237,6 +309,18 @@
               0.757,
               1.0
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "B",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            }
           }
         },
         "ecg-strips": {
@@ -259,6 +343,18 @@
               0.646,
               0.985
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "4",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "4",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            }
           }
         },
         "financial-charts": {
@@ -281,6 +377,18 @@
               0.443,
               0.712
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Beta",
+              "share": 0.25,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "3",
+              "share": 0.2708333333333333,
+              "unscorable": 0
+            }
           }
         },
         "flood-maps": {
@@ -303,6 +411,18 @@
               0.468,
               0.911
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            }
           }
         },
         "geometry-grids": {
@@ -325,6 +445,18 @@
               0.248,
               0.551
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Blue",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Blue",
+              "share": 0.25,
+              "unscorable": 0
+            }
           }
         },
         "house-blueprints": {
@@ -347,6 +479,18 @@
               0.391,
               0.862
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 0.9166666666666666,
+              "unscorable": 1
+            },
+            "tuned": {
+              "reply": "A",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            }
           }
         },
         "inspection": {
@@ -369,6 +513,18 @@
               0.757,
               1.0
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 0.3333333333333333,
+              "unscorable": 0
+            }
           }
         },
         "inventory-reports": {
@@ -391,6 +547,18 @@
               0.089,
               0.532
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "WH-417",
+              "share": 0.08333333333333333,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "WH-486",
+              "share": 0.08333333333333333,
+              "unscorable": 0
+            }
           }
         },
         "lab-reports": {
@@ -413,6 +581,18 @@
               0.468,
               0.911
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Below",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Within",
+              "share": 0.5833333333333334,
+              "unscorable": 0
+            }
           }
         },
         "network-diagrams": {
@@ -435,6 +615,18 @@
               0.371,
               0.629
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Yes",
+              "share": 0.42592592592592593,
+              "unscorable": 7
+            },
+            "tuned": {
+              "reply": "Yes",
+              "share": 0.3148148148148148,
+              "unscorable": 12
+            }
           }
         },
         "object-scenes": {
@@ -457,6 +649,18 @@
               0.248,
               0.551
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Blue",
+              "share": 0.5277777777777778,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "3",
+              "share": 0.25,
+              "unscorable": 0
+            }
           }
         },
         "river-gauges": {
@@ -479,6 +683,18 @@
               0.391,
               0.862
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "No",
+              "share": 0.8333333333333334,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "No",
+              "share": 0.6666666666666666,
+              "unscorable": 0
+            }
           }
         },
         "table-grids": {
@@ -501,8 +717,27 @@
               0.549,
               0.837
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "Team A",
+              "share": 0.34285714285714286,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Team C",
+              "share": 0.34285714285714286,
+              "unscorable": 0
+            }
           }
         }
+      },
+      "reading": {
+        "threshold": 0.7,
+        "families": 19,
+        "fixedBase": 6,
+        "fixedTuned": 1,
+        "neverInFormat": []
       }
     },
     "held-out": {
@@ -553,6 +788,18 @@
               0.192,
               0.512
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            }
           }
         },
         "electricity": {
@@ -575,6 +822,18 @@
               0.0,
               0.114
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "9:00",
+              "share": 0.8666666666666667,
+              "unscorable": 30
+            },
+            "tuned": {
+              "reply": "11:00",
+              "share": 0.9333333333333333,
+              "unscorable": 30
+            }
           }
         },
         "flowcharts": {
@@ -597,6 +856,18 @@
               0.192,
               0.512
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "3",
+              "share": 0.5,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "Priority Approve",
+              "share": 0.43333333333333335,
+              "unscorable": 0
+            }
           }
         },
         "solar-thermal": {
@@ -619,6 +890,18 @@
               0.192,
               0.512
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "C",
+              "share": 0.9,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 1.0,
+              "unscorable": 0
+            }
           }
         },
         "vehicle-blueprints": {
@@ -641,6 +924,18 @@
               0.053,
               0.297
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "C",
+              "share": 0.7333333333333333,
+              "unscorable": 0
+            }
           }
         },
         "water-reports": {
@@ -663,8 +958,29 @@
               0.192,
               0.512
             ]
+          },
+          "habits": {
+            "base": {
+              "reply": "A",
+              "share": 1.0,
+              "unscorable": 0
+            },
+            "tuned": {
+              "reply": "B",
+              "share": 1.0,
+              "unscorable": 0
+            }
           }
         }
+      },
+      "reading": {
+        "threshold": 0.7,
+        "families": 6,
+        "fixedBase": 5,
+        "fixedTuned": 5,
+        "neverInFormat": [
+          "electricity"
+        ]
       }
     },
     "real-charts": {

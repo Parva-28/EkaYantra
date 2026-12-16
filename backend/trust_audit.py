@@ -16,7 +16,7 @@ import random
 import re
 import sqlite3
 
-from .comparison import CONTROLLED_MODE
+from .comparison import CONTROLLED_MODE, run_metrics
 from .evaluation import answer_instruction, normalize_answer, score_answer
 from .generation import FAMILY_QUESTION_TYPES
 from .service import generate_experiment
@@ -30,6 +30,8 @@ TEACH = ROOT / ".runtime" / TEACH_STUDY / "dataset"
 REPORT = ROOT / "submission" / "trust-audit.json"
 FINDINGS = ROOT / "submission" / "TRUST-AUDIT.md"
 SHEETS = ROOT / "submission" / "trust-audit"
+STUDIES = {"cross-family": ROOT / "submission" / "cross-family-results.json",
+           "difficulty-sweep": ROOT / "submission" / "difficulty-sweep-results.json"}
 TASKS_PER_TYPE = 6
 YES_NO = ("reachability", "failover-route", "grid-path", "water-threshold", "cold-duration", "access-route")
 SHEET_QUOTA = dict(correct=40, incorrect=35, unscorable=25)  # rarer verdicts over-sampled so disagreements can show
@@ -258,6 +260,50 @@ def compare_labels(path):
     return result
 
 
+def _benchmark_row(name, tasks, results):
+    metrics = run_metrics(tasks, results)
+    return dict(name=name, correct=metrics["accuracy"]["correct"], tasks=len(tasks), unscorable=metrics["accuracy"]["unscorable"],
+                pairs={k: [v["passed"], v["eligible"]] for k, v in metrics["pairs"].items()})
+
+
+def benchmark_rules(tasks, runs):
+    """The 16-diagram benchmark against rules that never look: always Yes, always No."""
+    experiments = defaultdict(list)
+    for task in tasks.values():
+        if (task.get("configuration") or {}).get("mode") == CONTROLLED_MODE:
+            experiments[task["experimentId"]].append(task)
+    out = []
+    for experiment, group in sorted(experiments.items(), key=lambda item: item[1][0]["seed"]):
+        group.sort(key=lambda task: task["taskIndex"])
+        rules = {answer: [dict(taskId=t["id"], status=score_answer(t, answer)[0]) for t in group] for answer in ("Yes", "No")}
+        rows = [_benchmark_row(f"always {answer}", group, results) for answer, results in rules.items()]
+        for run in sorted((r for r in runs if r["experimentId"] == experiment), key=lambda r: r["createdAt"]):
+            row = _benchmark_row(run["model"], group, run["results"])
+            by_task = {r["taskId"]: r.get("status") for r in run["results"]}
+            row.update(date=run["createdAt"][:10],
+                       sameAsAlwaysYes=all(by_task.get(r["taskId"]) == r["status"] for r in rules["Yes"]))
+            rows.append(row)
+        out.append(dict(set=group[0]["seed"], experiment=experiment, answers=dict(Counter(t["referenceAnswer"] for t in group)), rows=rows))
+    return out
+
+
+def study_rules():
+    """Published studies against the best single fixed answer for each row's tasks, chosen with hindsight."""
+    out = {}
+    for name, path in STUDIES.items():
+        if not path.is_file():
+            continue
+        study = json.loads(path.read_text(encoding="utf-8"))
+        models = {}
+        for model, total in study["totals"].items():
+            rows = [row for row in study["rows"] if model in row["models"]]
+            at_or_below = sum(row["models"][model]["correct"] <= row["majorityBaseline"] for row in rows)
+            models[model] = dict(correct=total["correct"], attempted=total["attempted"], rows=len(rows), rowsAtOrBelow=at_or_below,
+                                 fixedAnswer=sum(row["majorityBaseline"] for row in rows))
+        out[name] = dict(title=study["title"], models=models)
+    return out
+
+
 def _read(split):
     path = TEACH / f"{split}.jsonl"
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.is_file() else []
@@ -266,7 +312,8 @@ def _read(split):
 def run_audit():
     generated = _generate(Store(WORK / "store"))
     saved_tasks, runs = _saved()
-    report = dict(stress=stress_test(generated), replay=replay(saved_tasks, runs))
+    report = dict(stress=stress_test(generated), replay=replay(saved_tasks, runs),
+                  benchmarkRules=benchmark_rules(saved_tasks, runs), studyRules=study_rules())
     train, test = _read("train"), _read("seen")
     report["textOnly"] = text_only(train, test) if train and test else None
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -319,7 +366,32 @@ def markdown(report):
                   f"answered {text['textOnly']}/{text['tasks']} of the new-seed test questions. Always giving each type's most "
                   f"common answer gets {text['majority']}/{text['tasks']}.",
                   f"Question types where the words alone beat the most common answer by a wide margin: {flagged}."]
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines + _rule_lines(report)) + "\n"
+
+
+def _rule_lines(report):
+    lines = ["", "## 4. Scores against rules that never look", "",
+             "The 16-diagram benchmark has 12 Yes answers and 4 No, so always answering Yes scores 12/16 without reading a "
+             "single picture. Its paired checks are what catch that: when an essential link fails, the answer flips to No, "
+             "and a constant answer cannot follow it.", ""]
+    for item in report["benchmarkRules"]:
+        lines += [f"### Diagram set `{item['set']}`, experiment `{item['experiment'][:8]}`", "",
+                  "| Who answered | Date | Correct | Same layout redrawn | Essential link fails | Backup link fails |",
+                  "|---|---|---|---|---|---|"]
+        for row in item["rows"]:
+            pairs = [f"{a}/{b}" for a, b in (row["pairs"][k] for k in ("layout", "criticalFailure", "backupRoute"))]
+            name = row["name"] + (" (graded exactly like always Yes)" if row.get("sameAsAlwaysYes") else "")
+            lines.append(f"| {name} | {row.get('date', 'rule')} | {row['correct']}/{row['tasks']} | " + " | ".join(pairs) + " |")
+        lines.append("")
+    for item in report["studyRules"].values():
+        lines += [f"### {item['title']}", "",
+                  "The best fixed answer gives one answer to every task in a row (family, question type and difficulty), "
+                  "picked with hindsight: no rule that ignores the picture can beat it.", "",
+                  "| Model | Correct | Best fixed answer | Rows at or below it |", "|---|---|---|---|"]
+        lines += [f"| {model} | {m['correct']}/{m['attempted']} | {m['fixedAnswer']}/{m['attempted']} | "
+                  f"{m['rowsAtOrBelow']} of {m['rows']} |" for model, m in item["models"].items()]
+        lines.append("")
+    return lines
 
 
 def main():

@@ -11,15 +11,31 @@ interface Summary {
   interval: [number, number];
 }
 
+interface Habit {
+  reply: string;
+  share: number;
+  unscorable: number;
+}
+
 interface Comparison {
   base: Summary;
   tuned: Summary;
+  habits?: { base: Habit; tuned: Habit };
+}
+
+interface Reading {
+  threshold: number;
+  families: number;
+  fixedBase: number;
+  fixedTuned: number;
+  neverInFormat: string[];
 }
 
 interface SplitResult extends Comparison {
   test: { baseOnly: number; tunedOnly: number; p: number };
   floor?: number | null;
   families?: Record<string, Comparison>;
+  reading?: Reading;
 }
 
 type SplitName = "seen" | "held-out" | "real-charts";
@@ -115,17 +131,37 @@ function SplitCard({ title, note, result }: { title: string; note: string; resul
   </div>;
 }
 
+function habitText(habit: Habit): string {
+  return `“${habit.reply}” ${pct(habit.share)}`;
+}
+
+function ReadingNote({ held, seen }: { held: Reading; seen?: Reading }) {
+  return <div className="space-y-1 text-sm">
+    <h3 className="font-semibold">What the replies show</h3>
+    <p>On {held.fixedBase} of {held.families} held-out families the base model gave one reply to at least {pct(held.threshold)} of
+      the questions; after fine-tuning, {held.fixedTuned} of {held.families}. A model that gives the same answer to most questions
+      is guessing, not reading the picture, so its score there mostly reflects which answer it settled on.
+      {seen && <> On the trained families, by contrast, that fell from {seen.fixedBase} of {seen.families} to {seen.fixedTuned}:
+        there it learned to read the pictures.</>}</p>
+    {held.neverInFormat.length > 0 && <p>Every reply on {held.neverInFormat.map(label).join(", ")} ignored the requested answer
+      format, so {held.neverInFormat.length === 1 ? "that family scores" : "those families score"} zero for both models and
+      cannot move either way.</p>}
+  </div>;
+}
+
 function FamilyTable({ families }: { families: Record<string, Comparison> }) {
   return <div className="table-scroll"><table className="score-table">
     <caption>Held-out families, one per visual skill. About 30 tasks each, so single rows are noisy.</caption>
-    <thead><tr><th scope="col">Family</th><th scope="col">Base</th><th scope="col">Tuned</th><th scope="col">Change</th></tr></thead>
+    <thead><tr><th scope="col">Family</th><th scope="col">Base</th><th scope="col">Tuned</th><th scope="col">Change</th>
+      <th scope="col">Most common reply, base → tuned</th></tr></thead>
     <tbody>{Object.entries(families).map(([family, entry]) => {
       const change = points(entry);
       return <tr key={family}><th scope="row">{label(family)}</th>
         <td>{pct(entry.base.accuracy)}<small>{entry.base.correct}/{entry.base.n}</small></td>
         <td>{pct(entry.tuned.accuracy)}<small>{entry.tuned.correct}/{entry.tuned.n}</small></td>
         <td className={change > 0 ? "text-[#0F766E]" : change < 0 ? "text-[#B42318]" : undefined}>
-          {change >= 0 ? "+" : ""}{change.toFixed(0)} pts</td></tr>;
+          {change >= 0 ? "+" : ""}{change.toFixed(0)} pts</td>
+        <td>{entry.habits ? <>{habitText(entry.habits.base)} → {habitText(entry.habits.tuned)}</> : "–"}</td></tr>;
     })}</tbody>
   </table></div>;
 }
@@ -238,6 +274,7 @@ export function TeachStudy() {
       <p className="text-sm text-muted">Base and tuned answered exactly the same tasks. The thin line on each bar is the 95% Wilson
         interval. Unscorable replies count as wrong.</p>
       {held?.families && <FamilyTable families={held.families} />}
+      {held?.reading && <ReadingNote held={held.reading} seen={(results.seen as SplitResult | undefined)?.reading} />}
       {data.examples && <Examples examples={data.examples} />}
       {data.training && <div className="grid gap-4 md:grid-cols-2">
         <LossCurve loss={data.training.loss} />
