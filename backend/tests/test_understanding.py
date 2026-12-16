@@ -59,7 +59,7 @@ def test_network_redraws_keep_or_change_the_verified_answer(client):
         assert answer == originals[link["originalTaskId"]]["referenceAnswer"]
 
 
-def test_redraws_are_saved_as_verified_tasks_linked_to_their_originals(client):
+def test_redraws_are_saved_as_verified_tasks_linked_to_their_originals(client, tmp_path, monkeypatch):
     store = client.app.state.store
     source = _generate(client, "bar-pie-charts", "bar-comparison")
     record = _redraw_experiment(store, source, "bar-pie-charts", "bar-comparison")
@@ -74,6 +74,17 @@ def test_redraws_are_saved_as_verified_tasks_linked_to_their_originals(client):
     for task in swapped:
         assert task["referenceAnswer"] != originals[task["redraw"]["originalTaskId"]]["referenceAnswer"]
     assert _redraw_experiment(store, source, "bar-pie-charts", "bar-comparison")["id"] == record["id"]
+    # verify() re-solves each redraw, so a manifest answer that disagrees with the solvers is caught.
+    rows = [dict(taskId=t["id"], imageSha256=t["imageSha256"], answer=t["referenceAnswer"],
+                 **{k: t["redraw"][k] for k in ("originalTaskId", "view")}) for t in saved]
+    entry = dict(family="bar-pie-charts", questionType="bar-comparison", sourceExperimentId=source,
+                 redrawExperimentId=record["id"], redraws=rows)
+    monkeypatch.setattr(understanding, "MANIFEST", tmp_path / "understanding.json")
+    understanding.MANIFEST.write_text(json.dumps({"combinations": [entry]}), encoding="utf-8")
+    assert understanding.verify(store)
+    rows[0]["answer"] = "not the answer"
+    understanding.MANIFEST.write_text(json.dumps({"combinations": [entry]}), encoding="utf-8")
+    assert not understanding.verify(store)
 
 
 def test_a_source_without_redraws_is_refused(client, monkeypatch):
