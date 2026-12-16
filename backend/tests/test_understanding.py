@@ -227,6 +227,9 @@ def test_wilson_interval_brackets_the_rate(client):
     # The results page shows the rule fixed before training, before and after a run is graded.
     study = client.get("/api/studies/teach").json()
     assert study["status"] in ("pending", "graded") and study["preregistration"]["success"].startswith("Tuned is at least 5")
+    # The Method page reads the saved Trust Audit; nothing tricky may be graded correct.
+    audit = client.get("/api/studies/trust-audit").json()
+    assert audit["stress"]["falseAccepts"] == [] and audit["replay"]["reproduced"] > 0
 
 
 def test_pixel_reader_recovers_the_answer_without_the_graph(client):
