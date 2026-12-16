@@ -1,0 +1,412 @@
+item,question,instruction,answer key,reply,your label (correct / incorrect / unscorable)
+1,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,Yes,"To determine if Computer A can reach Server B using only active connections, let's analyze the network topology provided.
+
+### Step 1: Understand the Network Topology
+- The diagram shows an undirected network with the following components:
+  - **Computers**: Computer A, Router 7, Router 8
+  - **Routers**: Router 1, Router 2, Router 3, Router 5, Router 6, Router 8
+  - **Server**: Server B
+- The **legend** indicates that a **solid line** represents an **active** connection.
+
+### Step 2: Identify the Active",
+2,How many distinct directed paths lead from 'Start' to 'Approved'?,Reply with a single number.,4,"We are given a directed graph with nodes:  
+- **Start** (terminal)  
+- **Step A1, A2, A3** (processes)  
+- **Step B1, B2, B3** (processes)  
+- **Approved** (outcome)  
+- **Rejected** (outcome)
+
+We are to count the number of **distinct directed paths** from **Start** to **Approved**, following the arrows.
+
+---
+
+### Step 1: Understand the structure
+
+We'll trace the paths from **Start** to **Approved** using the directed arrows.
+
+We can only follow the arrows from left to",
+3,Which category has the tallest bar (highest value)?,Reply with only the answer label or word.,East,East,
+4,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,No,Yes,
+5,"How many bullish (teal, close > open) sessions appear on the candlestick chart?",Reply with a single number.,1,4.,
+6,Which object is positioned farthest to the right?,"Reply with the object's color and shape, for example Red Triangle.",Coral Diamond,Red Diamond,
+7,"After the marked failed connection goes down, is another active route available from Computer A to Server B?",Reply with Yes or No only.,No,Yes,
+8,Is there a step-free route from Entry to Exit with every door at least 90 cm wide? Answer Yes or No.,Reply with Yes or No only.,No,No,
+9,How many shaded blue unit squares make up the colored region?,Reply with a single number.,9,8,
+10,What is the fewest number of active links that must fail to stop Computer A reaching Server B?,Reply with a single number.,2,"To determine the fewest number of **active** links that must fail to block **Computer A** from reaching **Server B**, we need to analyze the network topology and the flow of data.
+
+---
+
+### Step 1: Understand the Network Flow
+
+We are told:
+- **Computer A** must reach **Server B**.
+- **Solid links** are **active**.
+- **Dashed links** are **inactive** (unusable).
+- We can only follow **active** solid links in the direction of their arrows.
+
+We are to find the **minimum number of active links** that must fail (i.e., be inactive",
+11,How many R peaks lie between the two time markers? Answer with a number.,Reply with a single number.,5,8,
+12,Which single active connection failure disconnects Server B from Computer A?,Reply with the two device labels separated by a dash.,Computer A – Router 8,"Router 8, Router 5.",
+13,How many coral squares appear in the scene?,Reply with a single number.,3,3,
+14,"Is the potassium result Below, Within or Above the printed inclusive interval?",Reply with only the answer label or word.,Below,Below.,
+15,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,No,Yes,
+16,What value appears in row 'Delta' under column 'Q2'?,Reply with a single number.,70,70,
+17,Which color must replace '?' to make the grid symmetric across the vertical dashed mirror line?,Reply with only the answer label or word.,Blue,Blue,
+18,Which series reached a higher peak value across the chart: Series Alpha or Series Beta?,Reply with Alpha or Beta only.,Series Alpha,Alpha,
+19,What value appears in row 'Gamma' under column 'Q3'?,Reply with a single number.,21,78.,
+20,Which category accounts for the largest share (largest wedge) of the pie chart?,Reply with only the answer label or word.,Compute,Compute,
+21,Which series reached a higher peak value across the chart: Series Alpha or Series Beta?,Reply with Alpha or Beta only.,Series Beta,Beta,
+22,Does the water level reach or exceed the marked threshold? Answer Yes or No.,Reply with Yes or No only.,No,Yes,
+23,How many periods closed strictly above the dashed target line?,Reply with a single number.,3,"We are given the following data for the weekly closing prices:
+
+- Periods: W1, W2, W3, W4, W5, W6, W7, W8  
+- Closing Values: 25, 33, 60, 87, 24, 71, 33, 11  
+- Dashed target line: 45
+
+We need to count how many periods have **closing values strictly above** the dashed target line (i.e., greater than 45).
+
+Let's go through each period:
+
+1. **W1**:",
+24,What is the minimum total latency (ms) from Computer A to Server B along active connections?,Reply with a single number.,13 ms (Computer A → Router 8 → Server B),"To find the minimum latency from Computer A to Server B, we need to consider only the **active** connections, as indicated by the solid lines, and sum the latencies of the active paths.
+
+### Step 1: Identify active connections
+- **Active connections** are represented by solid lines.
+- **Inactive connections** are dashed lines and are not usable.
+
+From the diagram:
+- **Router 1 → Router 2**: 13 ms (solid)
+- **Router 2 → Router 5**: 11 ms (solid)
+- **Router 5 → Router 6**: 5 ms (solid)
+-",
+25,What value appears in row 'Epsilon' under column 'Q3'?,Reply with a single number.,43,43,
+26,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,No,Yes,
+27,Which category has the longest bar (highest value)?,Reply with only the answer label or word.,East,East,
+28,Which color must replace '?' to make the grid symmetric across the vertical dashed mirror line?,Reply with only the answer label or word.,Teal,Coral,
+29,How many R peaks lie between the two time markers? Answer with a number.,Reply with a single number.,6,10,
+30,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,No,"Based on the provided diagram, let's analyze the network topology to determine if Computer A can reach Server B using only active connections.
+
+### Analysis of the Network
+
+1.  **Identify the Components:**
+    - **Computers:** Computer A, Router 8
+    - **Servers:** Server B
+    - **Routers:** Router 1, 2, 3, 4, 5, 6, 8
+    - **Links:** The diagram shows connections between the routers and computers.
+
+2.  **Understand the Connection Status:**
+    - The legend indicates that **solid lines** represent",
+31,"After the marked failed connection goes down, is another active route available from Computer A to Server B?",Reply with Yes or No only.,No,Yes,
+32,"Is the potassium result Below, Within or Above the printed inclusive interval?",Reply with only the answer label or word.,Below,Below,
+33,How many time slots are 'Open' in every room at the same time?,Reply with a single number.,1,1,
+34,How many distinct directed paths lead from 'Start' to 'Approved'?,Reply with a single number.,4,"The user wants me to count the distinct directed paths from 'Start' to 'Approved' in the provided DAG.
+
+**1. Identify Nodes and Edges:**
+- **Start Node:** Start
+- **Target Node:** Approved
+- **Intermediate Nodes:**
+    - Step A1
+    - Step A2
+    - Step A3
+    - Step B1
+    - Step B2
+    - Step B3
+- **Terminal Nodes:** Approved, Rejected
+
+**2. Trace Edges (Left to Right):**
+
+*   **From Start:**
+    1.  Start -> Step A1
+    2.  Start -> Step A2
+    3.  Start -> Step A3
+
+*   **From Step A1:**
+    4.  Step A1 -> Step B1
+    5.  Step A1 -> Step B2
+
+*   **From Step A2:**
+    6.  Step A2 -> Step B1
+    7.  Step A2 -> Step B2
+    8.  Step A2 -> Step B3
+
+*   **From Step A3:**
+    9.  Step A3 -> Step B3
+
+*   **From Step B1:**
+    10. Step B1 -> Approved
+
+*   **From Step B2:**
+    11. Step B2 -> Approved
+
+*   **From Step B3:**
+    12. Step B3 -> Rejected (This path does not lead to Approved)
+
+**3. Construct Paths from Start to Approved:**
+
+Let's list them systematically based on the first step.
+
+*   **Path Group 1: Start -> Step A1**
+    - From A1, we can go to B1 or B2.
+    - Path 1: Start -> Step A1 -> Step B1 -> Approved
+    - Path 2: Start -> Step A1 -> Step B2 -> Approved
+
+*   **Path Group 2: Start -> Step A2**
+    - From A2, we can go to B1, B2, or B3.
+    - Path 3: Start -> Step A2 -> Step B1 -> Approved
+    - Path 4: Start -> Step A2 -> Step B2 -> Approved
+    - Path 5: Start -> Step A2 -> Step B3 -> Rejected (Ignore,",
+35,What value appears in row 'Gamma' under column 'Q3'?,Reply with a single number.,50,"The user wants me to find a specific value in a table based on an image.
+
+1.  **Identify the target row:** The question asks for the row labeled 'Gamma'. I need to scan the first column labeled ""Item"" to find ""Gamma"".
+2.  **Identify the target column:** The question asks for the column labeled 'Q3'. I need to look at the header row to find ""Q3"".
+3.  **Locate the intersection:** Find the cell where the 'Gamma' row and 'Q3' column meet.
+4.  **Extract the value:** Read the number in that cell.
+
+**Step-by-step execution:**
+*   **Row 'Gamma':** Looking at the ""Item"" column:
+    *   Row 1: Alpha
+    *   Row 2: Beta
+    *   Row 3: Gamma
+    *   Row 4: Delta
+    So, I am looking at the third data row.
+*   **Column 'Q3':** Looking at the header row:
+    *   Col 1: Item
+    *   Col 2: Q1
+    *   Col 3: Q2
+    *   Col 4: Q3
+    *   Col 5: Q4
+    So, I am looking at the fourth column (including the item column) or the third data column.
+*   **Intersection:**
+    *   Row Gamma values: 48 (Q1), 78 (Q2), 50 (Q3), 22 (Q4).
+    *   Column Q3 values: 67 (Alpha), 66 (Beta), 50 (Gamma), 41 (Delta).
+    *   The intersection cell contains the value 50.
+
+**Final Answer Formulation:**
+The question asks for a single number. The number is 50.50",
+36,Does the water level reach or exceed the marked threshold? Answer Yes or No.,Reply with Yes or No only.,Yes,Yes,
+37,"After the marked failed connection goes down, is another active route available from Computer A to Server B?",Reply with Yes or No only.,Yes,Yes.,
+38,How many time slots are 'Open' in every room at the same time?,Reply with a single number.,1,1,
+39,How many time slots are 'Open' in every room at the same time?,Reply with a single number.,1,"To determine how many time slots are 'Open' in every room at the same time, we need to check each row to see if all three rooms are 'Open'.
+
+Let's analyze the table:
+
+- **09:00**: Room 2 = Booked, Room 1 = Booked, Room 3 = Open → Not all open.
+- **10:00**: Room 2 = Open, Room 1 = Open, Room 3 = Booked → Not all open.
+- **11:00**: Room 2 = Open, Room 1 = Open, Room 3 = Open",
+40,Which single active connection failure disconnects Server B from Computer A?,Reply with the two device labels separated by a dash.,Computer A – Router 2,Router 5.,
+41,Which color must replace '?' to make the grid symmetric across the vertical dashed mirror line?,Reply with only the answer label or word.,Coral,Amber,
+42,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,Yes,Yes.,
+43,Which category has the tallest bar (highest value)?,Reply with only the answer label or word.,East,East,
+44,How many time slots are 'Open' in every room at the same time?,Reply with a single number.,1,"We need to find how many time slots are **simultaneously ""Open"" in every room** — that is, for a time slot where **all three rooms are ""Open""**.
+
+Let's examine the table row by row:
+
+| Room 1 | Room 2 | Room 3 | Time |
+|--------|--------|--------|------|
+| 09:00 | Booked | Booked | Open |
+| 10:00 | Open | Open | Booked |
+| 11:00 | Open | Open | Open |
+| 13:00 | Booked |",
+45,Does the water level reach or exceed the marked threshold? Answer Yes or No.,Reply with Yes or No only.,No,Yes,
+46,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,No,,
+47,Which image region contains the small round bright insert? Answer A or B.,Reply with only the answer label or word.,B,B.,
+48,How many blue triangles appear in the scene?,Reply with a single number.,1,4.,
+49,How many distinct directed paths lead from 'Start' to 'Approved'?,Reply with a single number.,5,"To determine how many distinct directed paths lead from 'Start' to 'Approved' in the given Approval Pipeline DAG, we need to analyze the directed edges in the diagram.
+
+We are to count the number of distinct directed paths from 'Start' to 'Approved', following the arrows from 'Start' to 'Approved'.
+
+Let's break down the paths step by step:
+
+1. **Start** → **Step A2** → **Step A1** → **Step B1** → **Approved**
+2. **Start** → **Step A2** → **Step B2** → **Step B1** → **Approved**
+3",
+50,How many shaded blue unit squares make up the colored region?,Reply with a single number.,11,13,
+51,Which overlapping shape is completely on top (in front of the others)?,"Reply with the object's color and shape, for example Red Triangle.",Amber Circle,"To determine which overlapping shape is completely on top, we need to analyze the spatial relationship between the shapes based on the principle that an object is in front of another if it is not covered by it.
+
+The image shows the following shapes:
+- A red square (Coral)
+- A red triangle (Coral)
+- An amber circle (Amber)
+- A yellow square (Amber)
+
+The shapes are arranged as follows:
+- The red square is on the left.
+- The red triangle is to the right of the square.
+- The amber circle is overlapping the red triangle and the yellow square.
+- The yellow square is overlapping the",
+52,What is the minimum total latency (ms) from Computer A to Server B along active connections?,Reply with a single number.,7 ms (Computer A → Router 5 → Server B),24,
+53,Which image region contains the small round bright insert? Answer A or B.,Reply with only the answer label or word.,A,A,
+54,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,Yes,No,
+55,What value appears in row 'Gamma' under column 'Q3'?,Reply with a single number.,50,50,
+56,How many shaded blue unit squares make up the colored region?,Reply with a single number.,10,7,
+57,How many amber squares appear in the scene?,Reply with a single number.,2,2.,
+58,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,Yes,,
+59,How many coral circles appear in the scene?,Reply with a single number.,1,1,
+60,How many shaded blue unit squares make up the colored region?,Reply with a single number.,7,1.,
+61,How many R peaks lie between the two time markers? Answer with a number.,Reply with a single number.,3,4,
+62,Which row has the highest total sum across all numeric columns?,Reply with only the answer label or word.,Team B,Team A.,
+63,Which category accounts for the largest share (largest wedge) of the pie chart?,Reply with only the answer label or word.,Compute,Compute.,
+64,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,No,No,
+65,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,Yes,Yes.,
+66,Which single active connection failure disconnects Server B from Computer A?,Reply with the two device labels separated by a dash.,Computer A – Router 2,Router 2-Router 3,
+67,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,No,No,
+68,Can you reach G from S using only horizontal or vertical steps through white open tiles?,Reply with Yes or No only.,Yes,Yes,
+69,"After the marked failed connection goes down, is another active route available from Computer A to Server B?",Reply with Yes or No only.,Yes,Yes,
+70,Which category has the tallest bar (highest value)?,Reply with only the answer label or word.,East,Central.,
+71,What value appears in row 'Delta' under column 'Q1'?,Reply with a single number.,26,"The user wants me to find a specific value in the provided table image.
+
+1.  **Identify the target row:** The question asks for row 'Delta'. Looking at the table, the rows are labeled ""Alpha"", ""Beta"", ""Gamma"", and ""Delta"" under the ""Item"" column. I need to look at the last row, labeled ""Delta"".
+
+2.  **Identify the target column:** The question asks for column 'Q1'. Looking at the table headers, the columns are ""Item"", ""Q1"", ""Q2"", ""Q3"", ""Q4"". I need to look at the second column, labeled ""Q1"".
+
+3.  **Locate the intersection:**
+    *   Row: Delta (the bottom row of data).
+    *   Column: Q1 (the first data column).
+
+4.  **Read the value:**
+    *   Row ""Alpha"": Q1 is 39.
+    *   Row ""Beta"": Q1 is 88.
+    *   Row ""Gamma"": Q1 is 65.
+    *   Row ""Delta"": Q1 is 26.
+
+5.  **Final Verification:** The cell at the intersection of row 'Delta' and column 'Q1' contains the number 26.
+
+6.  **Format the output:** The user requested a single number.26",
+72,"Which sample exceeds its printed limit? Answer A, B or C.",Reply with only the answer label or word.,C,C,
+73,Which object is positioned farthest to the right?,"Reply with the object's color and shape, for example Red Triangle.",Coral Diamond,Red Triangle.,
+74,What value appears in row 'Gamma' under column 'Q3'?,Reply with a single number.,50,50,
+75,Which overlapping shape is completely on top (in front of the others)?,"Reply with the object's color and shape, for example Red Triangle.",Blue Diamond,"To determine which overlapping shape is completely on top, we need to analyze the 2D plane and the relative positions of the shapes.
+
+- The image contains four shapes: a blue square, a blue diamond, an amber triangle, and a coral circle.
+- The shapes are arranged such that some overlap.
+- The question asks which overlapping shape is completely on top (in front of the others).
+
+Let's examine the overlapping shapes:
+
+1. The blue square and the blue diamond are overlapping. The blue diamond is on top of the blue square.
+2. The amber triangle is overlapping with the blue square and the blue diamond.
+3. The",
+76,"How many bullish (teal, close > open) sessions appear on the candlestick chart?",Reply with a single number.,1,1,
+77,What is the fewest number of active links that must fail to stop Computer A reaching Server B?,Reply with a single number.,2,2,
+78,At which hour does demand first exceed capacity? Answer with the hour as a number.,Reply with a single number.,9,9,
+79,Which series reached a higher peak value across the chart: Series Alpha or Series Beta?,Reply with Alpha or Beta only.,Series Alpha,Alpha,
+80,Which overlapping shape is completely on top (in front of the others)?,"Reply with the object's color and shape, for example Red Triangle.",Teal Circle,Blue.,
+81,"How many bullish (teal, close > open) sessions appear on the candlestick chart?",Reply with a single number.,1,"The user wants me to count the number of bullish candlesticks.
+1.  **Identify Bullish Candles:** The legend states ""Bullish (close > open)"" corresponds to the teal color. ""Bearish (close < open)"" corresponds to the coral/reddish color.
+2.  **Scan the chart from left to right (D1 to D7):**
+    *   **D1:** The candle is coral/reddish. Bearish.
+    *   **D2:** The candle is teal/greenish. Bullish. (Count = 1)
+    *   **D3:** The candle is coral/reddish. Bearish.
+    *   **D4:** The candle is coral/reddish. Bearish.
+    *   **D5:** The candle is coral/reddish. Bearish.
+    *   **D6:** The candle is coral/reddish. Bearish.
+    *   **D7:** The candle is coral/reddish. Bearish.
+3.  **Final Count:** Only D2 is teal. So the count is 1.
+
+Let me double-check the colors.
+- D1: Reddish body.
+- D2: Teal body.
+- D3: Reddish body.
+- D4: Reddish body.
+- D5: Reddish body.
+- D6: Reddish body.
+- D7: Reddish body.
+
+Wait, let me look closer at the image.
+- D1: Red body.
+- D2: Teal body.
+- D3: Red body.
+- D4: Red body.
+- D5: Red body.
+- D6: Red body.
+- D7: Red body.
+
+It seems there is only 1 teal candle.
+
+Let me re-examine D4, D5, D6, D7 colors carefully.
+- D4: Looks reddish/coral.
+- D5: Looks reddish/coral.
+- D6: Looks reddish/coral.
+- D7: Looks reddish/coral.
+
+The legend clearly distinguishes Teal vs Coral.
+Looking at D2, it is distinctly teal.
+Looking at D1, D3, D4, D5, D6, D7, they are all the same coral/reddish color.
+
+Therefore, the count is 1.1",
+82,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,No,"Based on the provided diagram, let's analyze the network connections to determine if Computer A can reach Server B using only active connections.
+
+### Step 1: Understand the Network Topology
+
+The diagram shows an undirected network with the following components:
+- **Computers**: Computer A, Router 7, Router 8, Router 9
+- **Routers**: Router 1, Router 2, Router 5, Router 6, Router 7, Router 8, Router 9
+- **Server**: Server B
+
+### Step 2: Analyze the Connection Status
+
+The legend indicates:
+- **Solid line",
+83,"Starting at Start with Score = 76 and Verified = No, which outcome box is reached?",Reply with only the answer label or word.,Priority Approve,Verified?,
+84,At which hour does demand first exceed capacity? Answer with the hour as a number.,Reply with a single number.,10,10,
+85,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,Yes,"Based on the provided diagram, let's analyze whether Computer A can reach Server B using only active connections.
+
+### Step 1: Understand the Network Diagram
+
+- The diagram shows an undirected network with routers and computers.
+- The connections are represented by lines:
+  - **Solid black line**: Active connection (works both ways).
+  - **Dashed red line**: Inactive (unusable) connection.
+
+### Step 2: Identify the Components
+
+- **Computer A** is located on the bottom-left.
+- **Router 8** is on the bottom-right.
+- **Server B** is on the bottom-right.
+- The",
+86,Which color must replace '?' to make the grid symmetric across the vertical dashed mirror line?,Reply with only the answer label or word.,Teal,Coral,
+87,At which hour does demand first exceed capacity? Answer with the hour as a number.,Reply with a single number.,10,10,
+88,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,No,Yes.,
+89,Which object is positioned farthest to the left?,"Reply with the object's color and shape, for example Red Triangle.",Blue Square,"To determine which object is positioned farthest to the left, we need to analyze the horizontal positions of the objects on the grid.
+
+- The objects are: Blue (circle), Amber (diamond), Teal (square), and Coral (triangle).
+- The question asks for the object that is farthest to the left.
+
+Let's examine the positions of each object:
+
+1.  **Blue Circle (top-left):** This object is located in the upper-left portion of the grid.
+2.  **Amber Diamond (bottom):** This object is in the lower-left portion of the grid.
+3.  **Teal Square (",
+90,What is the minimum total latency (ms) from Computer A to Server B along active connections?,Reply with a single number.,7 ms (Computer A → Router 5 → Server B),"To find the minimum latency from Computer A to Server B, we need to consider only the **active** connections, as indicated by the solid lines, and sum the latencies along the path.
+
+### Step 1: Identify active connections
+- **Active connections** are represented by solid lines.
+- **Inactive connections** are dashed lines and are not usable.
+
+From the diagram:
+- **Computer A** → **Router 1** (10 ms)
+- **Router 1** → **Router 2** (15 ms)
+- **Router 2** → **Router 5** (2 ms)
+- **Router",
+91,How many time slots are 'Open' in every room at the same time?,Reply with a single number.,1,4.,
+92,How many shaded blue unit squares make up the colored region?,Reply with a single number.,9,10,
+93,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,Yes,Yes.,
+94,Which object is positioned farthest to the right?,"Reply with the object's color and shape, for example Red Triangle.",Coral Diamond,Coral,
+95,Can Computer A reach Server B using only active connections?,Reply with Yes or No only.,Yes,No,
+96,At which hour does demand first exceed capacity? Answer with the hour as a number.,Reply with a single number.,9,9:00.,
+97,What is the minimum total latency (ms) from Computer A to Server B along active connections?,Reply with a single number.,12 ms (Computer A → Router 5 → Router 8 → Server B),"To find the minimum latency from Computer A to Server B, we need to identify the path through active connections and sum the latencies along that path.
+
+### Step 1: Understand the network topology
+The diagram shows a network with the following components:
+- **Computer A**
+- **Router 1, 2, 3, 5, 6, 7, 8**
+- **Server B**
+
+The connections are:
+- Computer A → Router 1: 6 ms
+- Computer A → Router 7: 7 ms
+- Router 1 → Router 5: 16 ms
+- Router",
+98,Which category has the tallest bar (highest value)?,Reply with only the answer label or word.,East,East,
+99,What value appears in row 'Q3' under column 'Gamma'?,Reply with a single number.,50,50,
+100,What is the minimum total latency (ms) from Computer A to Server B along active connections?,Reply with a single number.,14 ms (Computer A → Router 4 → Router 5 → Server B),27,

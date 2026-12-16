@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 import pytest
 
-from backend import teach, teach_card, understanding
+from backend import teach, teach_card, trust_audit, understanding
 from backend.evaluation import new_evaluation, run_evaluation
 from backend.families.network_pixels import check_against_graph, read_network_png
 from backend.families.networks import independent_bfs
@@ -208,6 +208,10 @@ def test_wilson_interval_brackets_the_rate(client):
     assert not teach_card.lopsided(dict(topShare=0.51, distinctAnswers=2))
     copies = [dict(family="f", questionType="q", imageSha256="x", diagram={"n": 1})] * 2
     assert teach_card.duplicates(copies) == dict(images=1, data=1, where={"f / q": 2})
+    # The Trust Audit: Cohen's kappa, and a word model that cannot beat the most common answer on uninformative words.
+    assert trust_audit.kappa(list("aabb"), list("aabb")) == 1.0 and trust_audit.kappa(list("abab"), list("aabb")) == 0.0
+    rows = [dict(family="f", questionType="q", prompt="Same words", answer=a) for a in "AAB"]
+    assert trust_audit.text_only(rows, rows)["textOnly"] == trust_audit.text_only(rows, rows)["majority"] == 2
     # The results page shows the rule fixed before training, before and after a run is graded.
     study = client.get("/api/studies/teach").json()
     assert study["status"] in ("pending", "graded") and study["preregistration"]["success"].startswith("Tuned is at least 5")

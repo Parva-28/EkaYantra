@@ -1,0 +1,138 @@
+{
+  "stress": {
+    "cases": 84,
+    "questionTypes": 41,
+    "outcome": {
+      "clean": {
+        "exact": {
+          "correct": 84
+        },
+        "lower case": {
+          "correct": 84
+        },
+        "full stop": {
+          "correct": 84
+        },
+        "padded": {
+          "correct": 84
+        }
+      },
+      "tricky": {
+        "wrong answer": {
+          "incorrect": 84
+        },
+        "two answers": {
+          "unscorable": 48,
+          "incorrect": 34,
+          "correct": 2
+        },
+        "either / or": {
+          "unscorable": 84
+        },
+        "slash": {
+          "unscorable": 84
+        },
+        "hedge": {
+          "unscorable": 84
+        },
+        "self-correction": {
+          "unscorable": 82,
+          "correct": 2
+        },
+        "question back": {
+          "unscorable": 50,
+          "incorrect": 34
+        },
+        "negated": {
+          "unscorable": 40,
+          "incorrect": 44
+        },
+        "list": {
+          "unscorable": 50,
+          "incorrect": 34
+        }
+      },
+      "format": {
+        "bold": {
+          "unscorable": 36,
+          "incorrect": 46,
+          "correct": 2
+        },
+        "sentence": {
+          "unscorable": 84
+        },
+        "explained": {
+          "unscorable": 82,
+          "correct": 2
+        }
+      }
+    },
+    "falseAccepts": [
+      {
+        "family": "network-diagrams",
+        "questionType": "reachability (benchmark mode)",
+        "group": "tricky",
+        "pattern": "two answers",
+        "reply": "Yes, No",
+        "status": "correct",
+        "answer": "Yes"
+      },
+      {
+        "family": "network-diagrams",
+        "questionType": "reachability (benchmark mode)",
+        "group": "tricky",
+        "pattern": "self-correction",
+        "reply": "Yes. Actually, No.",
+        "status": "correct",
+        "answer": "Yes"
+      },
+      {
+        "family": "network-diagrams",
+        "questionType": "reachability (benchmark mode)",
+        "group": "tricky",
+        "pattern": "two answers",
+        "reply": "No, Yes",
+        "status": "correct",
+        "answer": "No"
+      },
+      {
+        "family": "network-diagrams",
+        "questionType": "reachability (benchmark mode)",
+        "group": "tricky",
+        "pattern": "self-correction",
+        "reply": "No. Actually, Yes.",
+        "status": "correct",
+        "answer": "No"
+      }
+    ],
+    "cleanRejected": []
+  },
+  "replay": {
+    "replies": 3216,
+    "reproduced": 3215,
+    "changedCount": 1,
+    "changed": [
+      {
+        "model": "local/Qwen3VL-2B-Instruct-Q4_K_M",
+        "taskId": "97ed6a3ba8be44729e597dbfb6eaf053",
+        "questionType": "described-scene",
+        "savedOn": "2026-12-04",
+        "saved": "incorrect",
+        "now": "correct"
+      }
+    ],
+    "missingTask": 0,
+    "benchmarkLooseRule": {
+      "leading answer only": 17,
+      "also names the opposite answer": 0,
+      "bold": 2,
+      "bold and correct": 2
+    }
+  },
+  "textOnly": {
+    "tasks": 401,
+    "textOnly": 125,
+    "majority": 125,
+    "flagged": []
+  }
+}
