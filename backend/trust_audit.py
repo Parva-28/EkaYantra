@@ -248,7 +248,7 @@ def kappa(first, second):
 
 def compare_labels(path):
     key = {row["item"]: row["grader"] for row in json.loads((SHEETS / "labelling-key.json").read_text(encoding="utf-8"))}
-    with open(path, newline="", encoding="utf-8") as sheet:
+    with open(path, newline="", encoding="utf-8-sig") as sheet:  # Excel adds a byte-order mark to UTF-8 CSV files
         rows = [row for row in csv.DictReader(sheet) if row[LABEL_COLUMN].strip()]
     person = [row[LABEL_COLUMN].strip().casefold() for row in rows]
     grader = [key[int(row["item"])] for row in rows]
