@@ -2,7 +2,7 @@
 
 EkaYantra is a visual reasoning task factory and evaluation workspace built for the **Innodata AI Hackathon — Track 2 (Visual Task Factory)**.
 
-The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs 20 of the 25 image families (36 question types) through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. An [Understanding study](#understanding-study) then asks whether a right answer survives when the same task is redrawn: 256 verified redraws of those tasks, a repeat-ask noise floor, and a text-only condition that separates misreading the image from failing to reason. [Results at a glance](#results-at-a-glance) summarises all three.
+The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs 20 of the 25 image families (36 question types) through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. An [Understanding study](#understanding-study) then asks whether a right answer survives when the same task is redrawn: 256 verified redraws of those tasks, a repeat-ask noise floor, and a text-only condition that separates misreading the image from failing to reason. [Teach a Model](#teach-a-model) trains a small model on 3,400 of the factory's verified tasks under rules fixed before training, and a [Trust Audit](#trust-audit) tests the grader that every score depends on. [Results at a glance](#results-at-a-glance) summarises them all.
 
 ## Start here
 
@@ -13,7 +13,7 @@ The primary study tests whether vision models can read network diagrams and dist
 
 ## Quickstart
 
-Requires Python 3.12 and Node.js 22. From this folder:
+Requires Python 3.12 and Node.js 22. Run every command in this README from the `ekayantra` folder, the one that holds `package.json` and `backend/`. One folder up, PowerShell reports that the module could not be loaded. Set up and start the backend:
 
 ```powershell
 python -m venv backend/.venv
@@ -58,7 +58,7 @@ Both models attempted 16. One Qwen request had an interrupted outcome and one Ne
 
 Everything below is saved in the repository and reproducible offline. Open **Method** for the live tables, or `submission/READ-IN-2-MINUTES.html` in the release for a two-minute summary.
 
-**Network reachability, the primary study** (16 frozen diagrams and a 16-diagram holdout of different topologies, one-word Yes/No prompt, identical inputs for every model). Always answering Yes scores 12/16 overall and 4/8 on the failed-link diagrams.
+**Network reachability, the primary study** (16 frozen diagrams and a 16-diagram holdout of different topologies, one-word Yes/No prompt, identical inputs for every model). Always answering Yes scores 12/16 overall and 4/8 on the failed-link diagrams. SmolVLM's 12/16 runs on both sets are graded exactly like that rule.
 
 | Model | Frozen 16 | Unseen holdout 16 | Failed-link diagrams (8) |
 |---|---:|---:|---:|
@@ -116,6 +116,18 @@ What the Understanding study shows:
 - **The noise floor decides what counts.** Asked the identical image again, Nemotron 120B changed 25% of its gradable answers and Nano 18%, so a good part of their redraw drop is ordinary variation. The local models almost never changed (Qwen3-VL 4 of 122, SmolVLM 0 of 136), so their drops come from the redraws themselves.
 - **Seeing or reasoning depends on the family.** On network diagrams Nemotron 120B answered 7 tasks correctly from the written link list but wrongly from the picture, a reading failure. Nano got 13 of 20 network tasks wrong both ways, a reasoning failure. The small models were often right only with the image, so the text form is no shortcut for them.
 - **Coverage.** Mistral's run was stopped at 16:00 IST on 6 December when NVIDIA Build slowed to minutes per reply, so it has redraw results for 28 tasks and no repeat-ask or text-only results. Hosted models covered six families. Four originals per question type make these screening results, like the other studies.
+
+**Teach a Model** (SmolVLM 0.5B fine-tuned with LoRA for 95 minutes on a free Kaggle T4, on 3,400 verified tasks from 19 families; the test split and the success rule were fixed before training). Correct answers, base model and after training:
+
+| Test set | Base | Trained | Change | McNemar p |
+|---|---:|---:|---:|---:|
+| New pictures from the 19 trained families (401) | 145 (36%) | 253 (63%) | +26.9 pts | < 0.001 |
+| 6 families never trained on (180) | 56 (31%) | 44 (24%) | −6.7 pts | 0.088 |
+| ChartQA real charts (250) | 93 (37%) | 85 (34%) | −3.2 pts | 0.13 |
+
+By the pre-registered rule there is no measured transfer to unseen families, and the ChartQA drop counts as harm (more than 2 points). The verified tasks teach the families they cover; they did not teach general picture reading. On 5 of the 6 unseen families both models gave one fixed reply to at least 70% of the questions.
+
+**Trust Audit.** None of 756 tricky replies (hedges, two answers, self-corrections) is graded correct, 3,215 of 3,216 saved grades reproduce, and the question words alone score 125/401, the same as always giving the most common answer. SmolVLM's network replies are graded exactly like always answering Yes: 12/16, but 0 of the 4 essential-link outages.
 
 **What these results support, and what they do not.**
 
@@ -181,7 +193,8 @@ Braces in paths denote saved record IDs. Multiple buttons that perform the same 
 | Experiment downloads and management | **Download offline evidence** exports a controlled study. **More actions → Download results JSON** includes grading evidence. **Download benchmark ZIP** contains clean evaluation inputs. **Delete** asks for confirmation before removing the experiment and its saved tasks/evaluations. **New experiment / Describe another scene** opens the relevant generator. |
 | Investigate model behavior | Opens `/experiments/{id}/investigate`. **Blind vs. Sighted** compares hidden and visible inputs. **Show Me the Route** checks the verdict and each reported hop. Choose model and applicable scope. **Review request plan** previews reused inputs and new requests. **Run … requests** executes the plan. **Saved investigations** opens history. **Resume unattempted requests** continues eligible partial work. Select a response to inspect it and **Reveal proof** to check it. **Back to benchmark** returns to the experiment. |
 | Judge’s Challenge | Family chips across the top choose what to play: **Network pairs** or any saved image family. **⤮ Random family** jumps to a different one. For network pairs, choose Network A or B. For other families, pick from the answer buttons (Yes/No, Below/Within/Above, Higher/Lower, letters and similar) or type a number. **Reveal proof** shows the verified answer, the proof image and the saved model replies for that task. **Try another pair / Try another image** changes the case. **Enlarge / Close** inspects an image. Playing the challenge only reads saved evidence and makes no model requests. |
-| Method | **Inspect the benchmark**, study titles and example links open saved records. The Understanding section shows accuracy against the Understanding Score per model, the noise floor, the seeing-or-reasoning table and **Which redraws break which models**, a heatmap that can be collapsed. Expand the excluded-case explanation and follow a model-specific link to its exact task review. **Download hosted evidence / Download offline evidence** retrieves the relevant study package. **Reload** retries the evidence read. |
+| Method | **Inspect the benchmark**, study titles and example links open saved records. The Understanding section shows accuracy against the Understanding Score per model, the noise floor, the seeing-or-reasoning table and **Which redraws break which models**, a heatmap that can be collapsed. Expand the excluded-case explanation and follow a model-specific link to its exact task review. **Download hosted evidence / Download offline evidence** retrieves the relevant study package. **Reload** retries the evidence read. *Can the grader be trusted?* shows the Trust Audit: tricky replies accepted, saved grades reproduced, the words-only score and every network run next to the always-Yes and always-No rules. |
+| Teach a Model | Shows the pre-registered result: the verdict, base and trained bars with 95% Wilson intervals and the guessing floor, each held-out family with its most common reply before and after training, the tasks training changed (expand to see the images), the loss curve, the frozen rule and the dataset card. |
 | Models | **Refresh status** reloads backend configuration and recorded checks. Select a verified saved set and choose **Open evaluation and saved runs** to open its experiment. If no eligible set exists, the creation link opens the generator. Refreshing status does not grade an image. |
 | Offline judge review | Extract the release and open `review.html`. Follow the two-reply example, reveal the proof, inspect exclusions and open the holdout. |
 
@@ -332,6 +345,39 @@ Scores per model: **accuracy** on the originals; **understanding** (original and
 
 The cross-family rules apply unchanged: one request per task, no retries inside a set, free tiers only, and a quota or access error stops that model. Only tasks whose original and every redraw received a gradable reply are scored. Limits: four originals per question type, so read the heatmap as a pattern rather than cell by cell; hosted models covered six families, and Mistral Large 4 only part of them (its run was stopped when NVIDIA Build slowed to minutes per reply); and the text form is one plain rendering of the data, so a model can still fail it for reasons unrelated to the image.
 
+### Teach a Model
+
+Can the factory's verified tasks teach a model, and does what it learns carry over to images it never trained on? SmolVLM-500M-Instruct was fine-tuned with LoRA (rank 16, one epoch) on 3,400 verified tasks from 19 families, on a free Kaggle T4 GPU. It was then tested on 401 new-seed tasks from the trained families, 180 tasks from 6 families it never saw, and 250 human-written ChartQA questions on real charts.
+
+The split, its fingerprint and the success rule were written to `benchmarks/teach-v1.json` and committed before training. Success needs at least 5 points on the held-out families with an exact McNemar p below 0.05; a drop of more than 2 points on ChartQA counts as harm. Any test task sharing an image or its data with training was removed. The dataset card (`submission/TEACH-DATASET-CARD.md`) records the checks: both solvers agreed on 3,981 of 3,981 tasks, and no test task overlaps training.
+
+Kaggle produced only the replies (`submission/teach-v1/predictions.jsonl`, with `run_info.json`). They are graded here by the project's own grader. On a fresh clone, grading reads the committed answer key, `submission/teach-v1/tasks.jsonl`: every task's question, answer and image hash, checked against the pre-registered fingerprint, so a key with even one changed answer is refused. Anyone can grade the replies again from a fresh clone in seconds:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.teach --grade submission/teach-v1/predictions.jsonl   # writes teach-results.json and TEACH-A-MODEL-FINDINGS.md
+```
+
+The training images were exported once, as a Kaggle dataset, and are not in the repository. `--export` refuses to run while `benchmarks/teach-v1.json` exists, because task ids are random and a new export would be a different study. The notebook is `kaggle/teach_a_model.py`.
+
+The results are in [Results at a glance](#results-at-a-glance), on the **Teach a Model** page and in `submission/TEACH-A-MODEL-FINDINGS.md`. The page also shows each held-out family's most common reply before and after training, the tasks the training changed and the loss curve. Limits: one model, one training run and about 30 tasks per held-out family. The electricity family scores zero for both models because every reply gave a clock time instead of the requested number.
+
+### Trust Audit
+
+Every score in this project comes from one grader, so the Trust Audit tests the grader itself:
+
+1. **Tricky replies.** 84 generated tasks across all 41 question types, plus the network benchmark's own grading mode, are graded with clean right answers, with replies that commit to no single answer ("Yes, No", "A or B", "Maybe A, maybe B", "Yes. Actually, No.") and with right answers in the wrong format. None of the 756 tricky replies is graded correct, and all 336 clean answers are. The audit found one weakness, now fixed: the benchmark mode accepted a leading Yes even when the reply went on to say No. No saved grade changed.
+2. **Saved grades.** Every saved reply is graded again: 3,215 of 3,216 reproduce. The one change is a described-scene test from before a grading rule was added, outside the published studies.
+3. **Guessing from the words.** A word-count model trained on the Teach a Model training questions, with no image, scores exactly what always giving the most common answer scores (125/401).
+4. **Rules that never look.** Every saved run is compared with always Yes and always No on the network benchmark, and with the best fixed answer per row in the cross-family study and the difficulty sweep.
+5. **Human agreement.** A blind sheet of 100 saved replies (`submission/trust-audit/labelling-sheet.csv`) for a person to label; `--kappa` compares those labels with the grader. Not labelled yet.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.trust_audit            # writes submission/trust-audit.json and TRUST-AUDIT.md
+.\backend\.venv\Scripts\python.exe -m backend.trust_audit --kappa submission/trust-audit/labelling-sheet.csv
+```
+
+Start the backend once before the first audit: it fills `backend/data` from the seed, and the audit opens that store read-only. The words-only check needs the local Teach a Model export and is skipped without it. The results are on the **Method** page under *Can the grader be trusted?* and in `submission/TRUST-AUDIT.md`.
+
 ### Synthetic generator registry
 
 The dispatch table in `backend/generation.py` maps 25 families to 41 family/question combinations. Custom monthly sales, described scenes and reviewed uploads have separate entry points. The saved 20-family model study predates the five technical families (house blueprints, vehicle blueprints, circuit schematics, mechanical CAD drawings and inventory reports), so they have no saved model scores. These five ask a model to read printed labels or numbers on a clean sheet. Easy, medium and hard narrow the numeric margins for house, CAD and inventory sheets, and do not change the structure of the vehicle or circuit tasks. They regenerate with identical pixels on Windows and in the Linux container (60 of 60 images checked); the PNG file bytes differ between the two.
@@ -371,7 +417,7 @@ Generated from the running FastAPI schema. GET reads data, POST submits a job or
 | Method | Path | Operation |
 |---|---|---|
 | GET | `/api/submission/evidence` | Submission Evidence |
-| GET | `/api/studies/{cross-family, difficulty-sweep or understanding}` | Saved study scorecard |
+| GET | `/api/studies/{cross-family, difficulty-sweep, understanding, teach or trust-audit}` | Saved study scorecard or report |
 | GET | `/api/health` | Health |
 | GET | `/api/evaluation/options` | Evaluation Options |
 | GET | `/api/models` | Models |
@@ -864,7 +910,8 @@ ekayantra/
 ├── next.config.ts            # Next.js config (/api rewrite + standalone output)
 ├── package.json              # Frontend dependencies and scripts
 ├── pytest.ini                # Test discovery limited to backend/tests
-├── benchmarks/               # Frozen manifests: network benchmark, holdout, comparison, cross-family, understanding
+├── benchmarks/               # Frozen manifests: network benchmark, holdout, comparison, cross-family, understanding, teach-v1
+├── kaggle/                   # teach_a_model.py: the Kaggle notebook that fine-tunes SmolVLM for Teach a Model
 ├── submission/               # Problem brief, audits, evidence JSON, and judge ZIPs
 ├── backend/
 │   ├── Dockerfile            # Python 3.12 FastAPI + NetworkX + Pillow container
@@ -886,6 +933,8 @@ ekayantra/
 │   ├── investigations.py, challenge.py  # Blind vs. Sighted, Show Me the Route, Judge's Challenge
 │   ├── views.py              # Family-aware redraws, re-verified before display or saving
 │   ├── understanding.py      # Understanding study: redraw tasks, repeat ask, text only, report
+│   ├── teach.py, teach_card.py  # Teach a Model: frozen split, Kaggle export, grading, dataset card
+│   ├── trust_audit.py        # Trust Audit: tricky replies, saved-grade replay, no-look rules, kappa
 │   ├── text_inputs.py        # The image's facts as text, with no answer fields
 │   ├── described_scenes.py, imports.py  # FLUX scenes with human review; Excel and image uploads
 │   ├── judge_package.py, visual_readback.py  # Offline review pages and verifier
@@ -897,7 +946,7 @@ ekayantra/
 │   │                         # network_pixels.py (reads network answers from the PNG alone)
 │   └── tests/                # pytest suite, plus mock_app.py for offline rehearsal
 └── src/
-    ├── app/                  # App Router pages: /, /experiments/new, /experiments/[id], /tasks, /method, /models
+    ├── app/                  # App Router pages: /, /experiments/new, /experiments/[id], /tasks, /method, /teach, /models
     ├── components/           # Workspace, generator forms, evaluation, investigations, Method evidence
     ├── data/fixtures.ts      # Built-in sample fixture examples and family metadata
     ├── lib/                  # Backend API client, hooks, and localStorage helpers

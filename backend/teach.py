@@ -2,6 +2,7 @@
 
     python -m backend.teach --export           # generate the frozen split, write the dataset and the manifest
     python -m backend.teach --grade FILE       # grade predictions.jsonl from the Kaggle notebook, write the report
+    python -m backend.teach --key              # save the split's answer key, so a fresh clone can grade without the local store
 
 The split and the success criteria are written to benchmarks/teach-v1.json before any training happens.
 Training runs on a free Kaggle GPU with kaggle/teach_a_model.py; grading runs here with the project's own grader.
@@ -31,6 +32,7 @@ MANIFEST = ROOT / "benchmarks" / f"{STUDY}.json"
 NOTEBOOK_SOURCE = ROOT / "kaggle" / "teach_a_model.py"
 REPORT = ROOT / "submission" / "teach-results.json"
 FINDINGS = ROOT / "submission" / "TEACH-A-MODEL-FINDINGS.md"
+KEY = ROOT / "submission" / STUDY / "tasks.jsonl"  # the frozen split as grading needs it
 EXAMPLES = ROOT / "public" / "teach-examples"
 MODEL = "HuggingFaceTB/SmolVLM-500M-Instruct"
 
@@ -144,6 +146,8 @@ def notebook(source: str) -> dict:
 
 
 def export():
+    if MANIFEST.exists():  # task ids are random, so exporting again would be a different study
+        raise SystemExit(f"{MANIFEST} is the pre-registered split; delete it only to start a new study.")
     store = Store(WORK / "store")
     rows = build(store)
     dropped = drop_overlap(rows)
@@ -256,11 +260,14 @@ def examples(tasks, replies, outcomes, split="held-out", gains=4, losses=2):
             picked.append(dict(id=i, change=wanted, family=tasks[i]["family"], question=tasks[i]["question"],
                                answer=str(tasks[i]["referenceAnswer"]), baseReply=replies[(split, "base", i)],
                                tunedReply=replies[(split, "tuned", i)], image=f"/teach-examples/{i}.png"))
+    images = WORK / "store" / "images"
+    if not images.is_dir():  # a fresh clone: the committed example pictures stay as they are
+        return picked
     if EXAMPLES.exists():
         shutil.rmtree(EXAMPLES)
     EXAMPLES.mkdir(parents=True)
     for example in picked:
-        shutil.copyfile(WORK / "store" / "images" / f"{example['id']}.png", EXAMPLES / f"{example['id']}.png")
+        shutil.copyfile(images / f"{example['id']}.png", EXAMPLES / f"{example['id']}.png")
     return picked
 
 
@@ -274,9 +281,41 @@ def training(path):
                 loss=[[entry.get("step"), entry["loss"]] for entry in info.get("log", []) if "loss" in entry])
 
 
+TEST_FIELDS = ("question", "configuration", "misconceptionAnswers")
+
+
+def write_key():
+    """Save what grading needs from every task of the frozen split, so a fresh clone can grade without the local store."""
+    store = {t["id"]: t for t in Store(WORK / "store").tasks()}
+    KEY.parent.mkdir(parents=True, exist_ok=True)
+    with KEY.open("w", encoding="utf-8", newline="\n") as out:
+        for split in ("train", "seen", "held-out"):
+            for line in (DATASET / f"{split}.jsonl").read_text(encoding="utf-8").splitlines():
+                task = store[json.loads(line)["id"]]
+                row = dict(id=task["id"], split=split, family=task["family"], questionType=task["questionType"],
+                           referenceAnswer=task["referenceAnswer"], imageSha256=task["imageSha256"])
+                if split != "train":
+                    row.update({field: task.get(field) for field in TEST_FIELDS})
+                out.write(json.dumps(row, sort_keys=True) + "\n")
+    print(f"Answer key: {KEY}")
+
+
+def _tasks(body):
+    """Tasks from the local store when it exists, otherwise from the committed answer key, checked against the manifest."""
+    if (WORK / "store" / "ekayantra.sqlite3").is_file():
+        return {t["id"]: t for t in Store(WORK / "store").tasks()}
+    rows = [json.loads(line) for line in KEY.read_text(encoding="utf-8").splitlines()]
+    by_split = defaultdict(list)
+    for row in rows:
+        by_split[row["split"]].append(row)
+    if fingerprint(by_split) != body["fingerprint"]:
+        raise SystemExit(f"{KEY} does not match the split fingerprint in {MANIFEST}.")
+    return {row["id"]: row for row in rows}
+
+
 def grade(path):
     body = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    tasks = {t["id"]: t for t in Store(WORK / "store").tasks()}
+    tasks = _tasks(body)
     outcomes = defaultdict(dict)  # (split, model) -> id -> status
     replies = {}
     families = {}
@@ -398,9 +437,12 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--export", action="store_true")
     group.add_argument("--grade", metavar="PREDICTIONS")
+    group.add_argument("--key", action="store_true")
     args = parser.parse_args()
     if args.export:
         export()
+    elif args.key:
+        write_key()
     else:
         grade(args.grade)
 

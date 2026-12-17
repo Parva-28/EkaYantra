@@ -227,6 +227,10 @@ def test_wilson_interval_brackets_the_rate(client):
     # The results page shows the rule fixed before training, before and after a run is graded.
     study = client.get("/api/studies/teach").json()
     assert study["status"] in ("pending", "graded") and study["preregistration"]["success"].startswith("Tuned is at least 5")
+    # The committed answer key is the pre-registered split, so the replies can be graded from a fresh clone.
+    key = [json.loads(line) for line in teach.KEY.read_text(encoding="utf-8").splitlines()]
+    splits = {name: [row for row in key if row["split"] == name] for name in ("train", "seen", "held-out")}
+    assert teach.fingerprint(splits) == json.loads(teach.MANIFEST.read_text(encoding="utf-8"))["fingerprint"]
     # The Method page reads the saved Trust Audit; nothing tricky may be graded correct.
     audit = client.get("/api/studies/trust-audit").json()
     assert audit["stress"]["falseAccepts"] == [] and audit["replay"]["reproduced"] > 0
