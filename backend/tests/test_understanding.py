@@ -227,6 +227,11 @@ def test_wilson_interval_brackets_the_rate(client):
     # The results page shows the rule fixed before training, before and after a run is graded.
     study = client.get("/api/studies/teach").json()
     assert study["status"] in ("pending", "graded") and study["preregistration"]["success"].startswith("Tuned is at least 5")
+    # Every headline the README quotes is the one the saved results give, so the numbers cannot drift apart.
+    from backend import headline
+    items, _ = headline.facts()
+    assert headline.check(headline.README.read_text(encoding="utf-8"), items) == []
+    assert headline.check("nothing quoted", items), "the check must catch a missing figure"
     # The committed answer key is the pre-registered split, so the replies can be graded from a fresh clone.
     key = [json.loads(line) for line in teach.KEY.read_text(encoding="utf-8").splitlines()]
     splits = {name: [row for row in key if row["split"] == name] for name in ("train", "seen", "held-out")}

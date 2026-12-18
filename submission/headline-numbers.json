@@ -1,0 +1,100 @@
+{
+  "facts": [
+    {
+      "key": "always-yes",
+      "label": "Answering Yes to every network diagram",
+      "value": "12/16, 0 of 4 outages caught",
+      "interval": null,
+      "source": "trust-audit.json",
+      "readme": "12/16"
+    },
+    {
+      "key": "smolvlm-network",
+      "label": "SmolVLM 0.5B on the network diagrams, graded exactly like always Yes",
+      "value": "12/16, 0 of 4 outages caught",
+      "interval": "50–90%",
+      "source": "trust-audit.json",
+      "readme": "0 of the 4 essential-link outages"
+    },
+    {
+      "key": "mistral-network",
+      "label": "Mistral Large 4 on the frozen diagrams and the unseen holdout",
+      "value": "16/16 and 16/16, 4 of 4 outages caught",
+      "interval": "81–100%",
+      "source": "trust-audit.json",
+      "readme": null
+    },
+    {
+      "key": "cross-family-best",
+      "label": "Best model in the cross-family study (144 tasks)",
+      "value": "137/138 graded",
+      "interval": "96–100%",
+      "source": "cross-family-results.json",
+      "readme": "137/138"
+    },
+    {
+      "key": "cross-family-baseline",
+      "label": "Always giving the most common answer in the cross-family study",
+      "value": "70/144",
+      "interval": null,
+      "source": "cross-family-results.json",
+      "readme": "70/144"
+    },
+    {
+      "key": "teach-seen",
+      "label": "Teach a Model: New pictures from the trained families",
+      "value": "145/401 → 253/401 (+26.9 pts, p = 3.7e-20)",
+      "interval": "base 32–41%, trained 58–68%",
+      "source": "teach-results.json",
+      "readme": "+26.9 pts"
+    },
+    {
+      "key": "teach-held-out",
+      "label": "Teach a Model: Families never trained on",
+      "value": "56/180 → 44/180 (−6.7 pts, p = 0.088)",
+      "interval": "base 25–38%, trained 19–31%",
+      "source": "teach-results.json",
+      "readme": "−6.7 pts"
+    },
+    {
+      "key": "teach-chartqa",
+      "label": "Teach a Model: ChartQA real charts (harm if it drops more than 2 points)",
+      "value": "93/250 → 85/250 (−3.2 pts)",
+      "interval": null,
+      "source": "teach-results.json",
+      "readme": "−3.2 pts"
+    },
+    {
+      "key": "teach-verdict",
+      "label": "Teach a Model verdict, by the rule fixed before training",
+      "value": "Held-out families: -6.7 points (p = 0.0884). No measured transfer by the pre-registered rule. ChartQA real charts: -3.2 points (harm).",
+      "interval": null,
+      "source": "teach-results.json",
+      "readme": null
+    },
+    {
+      "key": "tricky",
+      "label": "Tricky replies (hedges, two answers, self-corrections) graded correct",
+      "value": "0 of 756",
+      "interval": null,
+      "source": "trust-audit.json",
+      "readme": "None of 756 tricky replies"
+    },
+    {
+      "key": "replay",
+      "label": "Saved grades that reproduce when every reply is graded again",
+      "value": "3,215 of 3,216",
+      "interval": null,
+      "source": "trust-audit.json",
+      "readme": "3,215 of 3,216"
+    },
+    {
+      "key": "words-only",
+      "label": "Question words alone, no image, against always giving the most common answer",
+      "value": "125/401 vs 125/401",
+      "interval": null,
+      "source": "trust-audit.json",
+      "readme": "125/401"
+    }
+  ]
+}
