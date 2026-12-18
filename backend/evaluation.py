@@ -9,7 +9,7 @@ import time
 from uuid import uuid4
 
 import httpx
-from .described_scenes import SCENE_MODE, scene_color_subject
+from .described_scenes import SCENE_MODE, scene_color_subject, scene_reply_commits_to
 
 from .families.monthly_sales import QUESTIONS as SALES_QUESTIONS
 from .settings import read_settings
@@ -362,6 +362,10 @@ def score_answer(task, prediction):
         return "unscorable", answer, []
     if answer == expected:
         return "correct", answer, []
+    if kind == SCENE_MODE and scene_reply_commits_to(task["question"], task["referenceAnswer"], answer):
+        # A reviewed scene question has no fixed label list, so a descriptive reply that reaches the reviewed
+        # answer, and offers nothing competing with it, is correct ("They appear to be female" for "female").
+        return "correct", expected, []
     diagnostics = task.get("misconceptionAnswers")
     if diagnostics is None:
         diagnostics = misconception_answers(task["diagram"]) if task["family"] == "network-diagrams" else []

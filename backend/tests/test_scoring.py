@@ -50,6 +50,25 @@ def test_free_form_scene_answers_are_not_limited_by_the_label_rule():
     assert len(reference) > 80
     assert score_answer(task, reference)[0] == "correct"
 
+    # A descriptive reply counts when it reaches the reviewed answer and offers nothing competing with it.
+    def grade(question, answer, reply):
+        return score_answer(dict(task, question=question, referenceAnswer=answer), reply)[0]
+    person = "Is the person male or female?"
+    assert grade(person, "female", "Based on their appearance, they appear to be female. They have long hair.") == "correct"
+    assert grade(person, "female", "The person appears to be male.") == "incorrect"  # "male" never matches inside "female"
+    assert grade(person, "female", "A woman is sitting on the bench.") == "correct"  # synonyms count
+    assert grade(person, "female", "A woman sitting next to a man.") == "incorrect"
+    assert grade("Who is on the bench?", "woman", "A girl is on the bench.") == "incorrect"  # narrower is not the same
+    for hedge in ("It could be male or female.", "The person is not female.", "Maybe female.", "Female, or possibly male."):
+        assert grade(person, "female", hedge) == "incorrect", hedge
+    shirt = "What colour t-shirt is the boy wearing?"
+    assert grade(shirt, "Yellow", "The boy has a full sleeve yellow t-shirt.") == "correct"
+    assert grade(shirt, "Yellow", "A yellow and blue t-shirt.") == "incorrect"
+    assert grade(shirt, "Yellow", "The t-shirt isn't yellow, it is green.") == "incorrect"
+    dogs = "How many dogs are in the picture?"
+    assert grade(dogs, "2", "There are two dogs on the grass.") == "correct"
+    assert grade(dogs, "2", "I count 2 dogs, maybe 3.") == "incorrect"
+
 
 @pytest.mark.parametrize("reply, status", [
     ("Alpha", "correct"), ("alpha.", "correct"), ("Series Alpha", "correct"),
