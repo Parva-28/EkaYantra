@@ -664,6 +664,8 @@ flow. Evaluation receives the image and reviewed question, while the reference
 answer stays in SQLite for grading. Generating another image creates a new
 scene and review.
 
+A reviewed question has no fixed list of answers, so a reply may be a sentence. It is correct when it contains the reviewed answer as whole words and nothing competing with it: "They appear to be female, with long hair" answers "female". A reply that names both options of an "A or B" question, a second colour or count, a negation ("not female") or a hedge ("maybe") is not. Common synonyms count: "woman", "girl" or "lady" answers "female", "gray" answers "grey", and "two" answers "2". The broad answer accepts the narrower word, not the other way round, so "girl" does not answer "woman"; and a reply that also names the opposite ("a woman next to a man") is not counted.
+
 ### Configure Cloudflare locally
 
 Use a rotated token scoped to the account with Workers AI access.

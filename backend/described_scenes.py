@@ -166,6 +166,109 @@ def generate_described_scene(store, provider, prompt, request_key, *, original=N
     return record
 
 
+COLOURS = frozenset(
+    "red orange yellow green blue purple violet pink brown black white grey gray silver gold golden beige maroon "
+    "navy teal cyan turquoise magenta tan cream khaki olive lavender indigo".split()
+)
+NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                "sixteen seventeen eighteen nineteen twenty").split()
+HEDGES = re.compile(
+    r"\b(?:maybe|perhaps|possibly|unsure|uncertain|unclear|not (?:sure|certain|clear)|hard to (?:tell|say)"
+    r"|can(?:not|['’]t) (?:be )?(?:tell|say|determine|determined|confirm)|impossible to)\b"
+)
+NEGATED = re.compile(r"\b(?:not|no|never|neither|nor|without|\w+n['’]t)\W+(?:\w+\W+){0,2}$")
+ARTICLE = re.compile(r"^(?:a|an|the)\s+")
+
+
+def _phrase(text):
+    """A whole-word pattern for a phrase, so "male" never matches inside "female"."""
+    words = re.findall(r"[\w'’]+", text)
+    return re.compile(r"(?<![\w-])" + r"\W+".join(map(re.escape, words)) + r"(?![\w-])") if words else None
+
+
+def _options(question):
+    """The two answers an "A or B?" question offers, e.g. male and female."""
+    match = re.search(r"([\w'’ -]+?)\s+or\s+([\w'’ -]+?)\W*$", question)
+    if not match:
+        return []
+    after = ARTICLE.sub("", match.group(2).strip())
+    before = match.group(1).split()[-len(after.split()):]
+    return [ARTICLE.sub("", " ".join(before)), after]
+
+
+# Words that give the same answer. The broad answer accepts the narrower words ("female" accepts "girl"),
+# not the other way round: a reviewer who wrote "woman" did not mean "girl".
+SAME_ANSWER = {
+    "female": ("woman", "women", "girl", "girls", "lady", "ladies"),
+    "male": ("man", "men", "boy", "boys", "gentleman", "gentlemen", "guy", "guys"),
+    "woman": ("female", "lady"),
+    "women": ("females", "ladies"),
+    "man": ("male", "gentleman", "guy"),
+    "men": ("males", "gentlemen", "guys"),
+    "grey": ("gray",), "gray": ("grey",),
+    "gold": ("golden",), "golden": ("gold",),
+}
+# Answers that contradict each other even when the question does not list them ("What is the gender?").
+OPPOSITE = {"female": "male", "male": "female", "woman": "man", "man": "woman", "women": "men", "men": "women",
+            "girl": "boy", "boy": "girl", "girls": "boys", "boys": "girls", "lady": "gentleman", "gentleman": "lady"}
+
+
+def _forms(answer):
+    """Every way of writing an answer: its synonyms and, for a count, the digit or the word."""
+    forms = [answer, *SAME_ANSWER.get(answer, ())]
+    if answer.isdigit() and int(answer) < len(NUMBER_WORDS):
+        forms.append(NUMBER_WORDS[int(answer)])
+    elif answer in NUMBER_WORDS:
+        forms.append(str(NUMBER_WORDS.index(answer)))
+    return forms
+
+
+def _competitors(question, reference):
+    """Answers that would contradict the reference: the other option, another colour, another count, the opposite."""
+    own = set(_forms(reference))
+    if " or " in question:
+        rivals = [option for option in _options(question) if option and option != reference and option not in reference.split()]
+    elif re.search(r"\bcolou?rs?\b", question):
+        rivals = sorted(COLOURS - set(reference.split()))
+    elif reference.isdigit() or reference in NUMBER_WORDS:
+        value = reference if reference.isdigit() else str(NUMBER_WORDS.index(reference))
+        rivals = [str(n) for n in range(100) if str(n) != value]
+        rivals += [word for index, word in enumerate(NUMBER_WORDS) if str(index) != value]
+    else:
+        rivals = []
+    if reference in OPPOSITE:
+        rivals.append(OPPOSITE[reference])
+    return [form for rival in rivals for form in _forms(rival) if form not in own]
+
+
+def scene_reply_commits_to(question, reference, reply):
+    """True when a descriptive reply gives the reviewed answer and nothing that competes with it.
+
+    "They appear to be female, with long hair" answers "female"; "male or female", "not female", "maybe female"
+    and "female ... or male" do not. Synonyms count ("a woman" answers "female"). A colour question also refuses a
+    second colour, a count question a second number, and a name question a name given for someone else.
+    """
+    question = " ".join(question.casefold().split()).rstrip(" ?.!")
+    reference = ARTICLE.sub("", " ".join(reference.casefold().split()).rstrip("."))
+    pattern = _phrase(reference) and re.compile("|".join(_phrase(form).pattern for form in _forms(reference)))
+    hits = list(pattern.finditer(reply)) if pattern else []
+    if not hits or HEDGES.search(reply):
+        return False
+    for hit in hits:
+        before, after = reply[:hit.start()], reply[hit.end():]
+        if NEGATED.search(before) or re.search(r"\bor\W+(?:\w+\W+){0,3}$", before) or re.match(r"\W+(?:\w+\W+){0,2}or\b", after):
+            return False
+    rest = pattern.sub(" ", reply)
+    if any(_phrase(other).search(rest) for other in _competitors(question, reference) if _phrase(other)):
+        return False
+    role = re.fullmatch(r"what is (?:the )?name of (?:the )?([\w-]+)", question)
+    if role:
+        named = re.findall(r"\bname of (?:the )?([\w-]+)|\b([\w-]+)['’]s name\b", reply)
+        if any((a or b) != role.group(1) for a, b in named):
+            return False
+    return True
+
+
 def scene_color_subject(question):
     match = re.fullmatch(r"what colou?r is (?:the |a |an )?(.+?)[?.!]*", question.strip(), re.I)
     return match.group(1).strip() if match else None
