@@ -2,6 +2,8 @@
 
 EkaYantra is a visual reasoning task factory and evaluation workspace built for the **Innodata AI Hackathon — Track 2 (Visual Task Factory)**.
 
+**In one line:** a 0.5B vision model scores 12/16 on our network diagrams, exactly what answering Yes every time scores, and catches 0 of the 4 real outages. EkaYantra builds verified visual questions that expose that, and checks its own grader before trusting any score.
+
 The primary study tests whether vision models can read network diagrams and distinguish an essential-link outage from a failure with a surviving backup route. Its frozen 16-diagram benchmark controls layout and link-state changes. NetworkX and a separately implemented BFS validate the answers independently of evaluated models. Additional synthetic families, human-reviewed images and custom charts are available through the generator. A [cross-family study](#cross-family-study-and-difficulty-sweep) runs 20 of the 25 image families (36 question types) through five vision models from 0.5B to about 1T parameters, and a difficulty sweep shows where each one starts to fail. An [Understanding study](#understanding-study) then asks whether a right answer survives when the same task is redrawn: 256 verified redraws of those tasks, a repeat-ask noise floor, and a text-only condition that separates misreading the image from failing to reason. [Teach a Model](#teach-a-model) trains a small model on 3,400 of the factory's verified tasks under rules fixed before training, and a [Trust Audit](#trust-audit) tests the grader that every score depends on. [Results at a glance](#results-at-a-glance) summarises them all.
 
 ## Start here
@@ -9,7 +11,7 @@ The primary study tests whether vision models can read network diagrams and dist
 - **Live demo:** https://ekayantra.onrender.com. Every saved study, run, proof and image opens in the browser. It runs on Render's free plan, built from `deploy/Dockerfile`, with free-tier keys for Nemotron 3.5 Super VL (OpenRouter), Mistral Large 4 (NVIDIA Build) and FLUX scenes (Cloudflare). The first visit after 15 idle minutes can take up to a minute while it wakes. **The saved runs are the evidence.** A new live run on this small free server can stop part-way if the server restarts, and anything generated there is cleared when it does.
 - **Read without installing:** download `EkaYantra-submission.zip` from the [v1.0 release](https://github.com/Parva-28/EkaYantra/releases/tag/v1.0), extract it and open `READ-IN-2-MINUTES.html`. Its pages work offline in a browser with no API keys.
 - **Run the app:** follow the [Quickstart](#quickstart) or `docker compose up --build`. The saved studies and sample sets for all 25 image families load on first start.
-- **Check the claims:** see [Results at a glance](#results-at-a-glance), [the requirement audit](submission/REQUIREMENTS-AUDIT.md) and [the problem and solution note](submission/PROBLEM-AND-SOLUTION.md).
+- **Check the claims:** every number worth quoting, with its 95% interval and answers to the hard questions, is in [the headline numbers](submission/HEADLINE-NUMBERS.md), generated from the saved results by `python -m backend.headline`. See also [Results at a glance](#results-at-a-glance), [the requirement audit](submission/REQUIREMENTS-AUDIT.md) and [the problem and solution note](submission/PROBLEM-AND-SOLUTION.md).
 
 ## Quickstart
 
@@ -937,6 +939,7 @@ ekayantra/
 │   ├── understanding.py      # Understanding study: redraw tasks, repeat ask, text only, report
 │   ├── teach.py, teach_card.py  # Teach a Model: frozen split, Kaggle export, grading, dataset card
 │   ├── trust_audit.py        # Trust Audit: tricky replies, saved-grade replay, no-look rules, kappa
+│   ├── headline.py           # Headline numbers and hard questions, generated from saved results; --check guards the README
 │   ├── text_inputs.py        # The image's facts as text, with no answer fields
 │   ├── described_scenes.py, imports.py  # FLUX scenes with human review; Excel and image uploads
 │   ├── judge_package.py, visual_readback.py  # Offline review pages and verifier
