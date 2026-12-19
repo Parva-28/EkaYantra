@@ -102,7 +102,13 @@ def facts():
     add("words-only", "Question words alone, no image, against always giving the most common answer",
         f"{words['textOnly']}/{words['tasks']} vs {words['majority']}/{words['tasks']}", "trust-audit.json",
         f"{words['textOnly']}/{words['tasks']}")
-    return out, dict(frozen=frozen, holdout=holdout, teach=teach)
+    human = audit.get("humanCheck")
+    if human:
+        agreed = f"{human['agreed']} of {human['items']}"
+        add("human-check", "A person's blind labels against the grader on saved replies (one rater)",
+            f"{agreed} agree, kappa {human['kappa']:.2f}; grader credit the person withheld: {human['graderOnlyCredit']}",
+            "trust-audit.json", agreed)
+    return out, dict(frozen=frozen, holdout=holdout, teach=teach, human=human)
 
 
 def check(text, items):
@@ -131,12 +137,21 @@ NetworkX and a separate breadth-first search must agree, or the batch is rejecte
 alone (`backend/families/network_pixels.py`), so a drawing that does not show its answer is caught.
 
 **Who checks the grader?** The Trust Audit attacks it with tricky replies, replays every saved grade and compares every
-run with rules that never look at the image. Human agreement comes from a blind sheet of 100 saved replies with the
-grader's verdicts hidden. It is labelled by one person, so say so when quoting the agreement.
+run with rules that never look at the image. {human_line}
 
 **What did it cost?** Nothing. Free tiers for every hosted model, local models on a laptop and a free Kaggle T4 for
 training.
 """
+
+
+def _human_line(human):
+    if not human:
+        return ("Human agreement comes from a blind sheet of 100 saved replies with the grader's verdicts hidden; "
+                "it has not been labelled yet.")
+    return (f"A person labelled {human['items']} saved replies blind and agreed with the grader on {human['agreed']} "
+            f"(Cohen's kappa {human['kappa']:.2f}). Times the grader gave credit the person withheld: "
+            f"{human['graderOnlyCredit']}. {human['formatRule']} of the disagreements are replies the grader "
+            "refused because they were not a bare answer. It is one rater, so say so when quoting the agreement.")
 
 
 def write(items, context):
@@ -156,7 +171,8 @@ def write(items, context):
         holdout_smol=f"SmolVLM {holdout['smolvlm']['correct']}/{holdout['smolvlm']['tasks']} with "
                      f"{holdout['smolvlm']['outages'][0]} outages caught",
         held_p=f"{teach['results']['held-out']['test']['p']:.2g}",
-        chart_drop=f"{(chart['base']['accuracy'] - chart['tuned']['accuracy']) * 100:.1f}")]
+        chart_drop=f"{(chart['base']['accuracy'] - chart['tuned']['accuracy']) * 100:.1f}",
+        human_line=_human_line(context["human"]))]
     SHEET.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 

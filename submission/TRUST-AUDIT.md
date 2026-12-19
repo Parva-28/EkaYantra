@@ -112,3 +112,17 @@ The best fixed answer gives one answer to every task in a row (family, question 
 | local/Qwen3VL-2B-Instruct-Q4_K_M | 43/72 | 33/72 | 11 of 18 |
 | local/SmolVLM-500M-Instruct-Q8_0 | 37/72 | 33/72 | 13 of 18 |
 
+## 5. A person against the grader
+
+One person labelled the 100 saved replies in `trust-audit/labelling-sheet.csv` without seeing the grader's verdicts (`trust-audit/labels-parva.csv`). They agreed on 83 of 100: Cohen's kappa 0.73, and 0.72 for correct against not correct.
+
+**The grader gave credit the person did not: 0 times.** In 14 disagreements the grader marked unscorable a reply the person graded: the grader requires a bare answer, so most of these are the cost of the format rule rather than a misread answer.
+
+| Person | Grader | Replies |
+|---|---|---|
+| correct | unscorable | 11 |
+| incorrect | unscorable | 3 |
+| correct | incorrect | 3 |
+
+One rater, labelling once; the labels were not revised after the comparison.
+

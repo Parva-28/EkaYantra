@@ -20,6 +20,8 @@ interface TrustAuditReport {
   replay: { replies: number; reproduced: number; changedCount: number };
   textOnly: { tasks: number; textOnly: number; majority: number } | null;
   benchmarkRules: { set: string; experiment: string; rows: RuleRow[] }[];
+  humanCheck?: { items: number; agreed: number; kappa: number; graderOnlyCredit: number; formatRule: number;
+    disagreements: unknown[] } | null;
 }
 
 const total = (outcomes: Record<string, Outcome>) =>
@@ -60,6 +62,21 @@ function RuleTable({ sets }: { sets: TrustAuditReport["benchmarkRules"] }) {
   </table></div>;
 }
 
+function HumanCheck({ human }: { human: NonNullable<TrustAuditReport["humanCheck"]> }) {
+  const others = human.disagreements.length - human.formatRule;
+  return <div className="space-y-2">
+    <h3 className="font-semibold">Does a person agree with the grader?</h3>
+    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <Fact value={`${human.agreed}/${human.items}`}
+        text={`saved replies where a person, labelling blind, gave the same verdict as the grader (Cohen's kappa ${human.kappa.toFixed(2)})`} />
+      <Fact value={`${human.graderOnlyCredit}`} text="times the grader gave a reply credit that the person withheld" />
+    </div>
+    <p>Of the {human.disagreements.length} disagreements, {human.formatRule} are replies the grader marked unscorable because
+      they were not a bare answer{others > 0 ? `, and in ${others} the person gave credit the grader did not` : ""}. One person
+      labelled the sheet once, so this is one rater&apos;s agreement, not a panel&apos;s.</p>
+  </div>;
+}
+
 export function TrustAudit() {
   const { data } = useBackend<TrustAuditReport>("/studies/trust-audit");
   if (!data) return null;
@@ -78,6 +95,7 @@ export function TrustAudit() {
       {textOnly && <Fact value={`${textOnly.textOnly}/${textOnly.tasks}`}
         text={`answered from the question words alone, with no image: the same as always giving the most common answer (${textOnly.majority})`} />}
     </div>
+    {data.humanCheck && <HumanCheck human={data.humanCheck} />}
     <h3 className="font-semibold">A score that looks good is not proof of reading</h3>
     <p>Twelve of the sixteen benchmark answers are Yes, so a rule that always says Yes scores 12/16 without opening a single
       image. The paired diagrams are what catch it: when an essential link fails the answer flips to No, and a constant answer

@@ -95,6 +95,14 @@
       "interval": null,
       "source": "trust-audit.json",
       "readme": "125/401"
+    },
+    {
+      "key": "human-check",
+      "label": "A person's blind labels against the grader on saved replies (one rater)",
+      "value": "83 of 100 agree, kappa 0.73; grader credit the person withheld: 0",
+      "interval": null,
+      "source": "trust-audit.json",
+      "readme": "83 of 100"
     }
   ]
 }
