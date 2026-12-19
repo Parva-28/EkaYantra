@@ -214,6 +214,10 @@ def test_wilson_interval_brackets_the_rate(client):
     assert teach.reading(dict(f=fixed)) == dict(threshold=0.7, families=1, fixedBase=1, fixedTuned=0, neverInFormat=["f"])
     # The Trust Audit: Cohen's kappa, and a word model that cannot beat the most common answer on uninformative words.
     assert trust_audit.kappa(list("aabb"), list("aabb")) == 1.0 and trust_audit.kappa(list("abab"), list("aabb")) == 0.0
+    # The stored human agreement is what the committed labels give, so it cannot be edited by hand.
+    human = trust_audit.compare_labels(trust_audit.HUMAN_LABELS)
+    assert json.loads(trust_audit.REPORT.read_text(encoding="utf-8"))["humanCheck"] == human
+    assert human["agreed"] + len(human["disagreements"]) == human["items"] == 100
     rows = [dict(family="f", questionType="q", prompt="Same words", answer=a) for a in "AAB"]
     # A run that says Yes to everything is graded exactly like the always-Yes rule.
     mode = dict(mode=trust_audit.CONTROLLED_MODE)

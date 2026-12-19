@@ -3,6 +3,7 @@
     python -m backend.trust_audit                # stress test, saved-grade replay and text-only shortcut check
     python -m backend.trust_audit --labels       # also write a blind sheet of 100 saved replies for a person to grade
     python -m backend.trust_audit --kappa FILE   # compare the person's labels with the grader (Cohen's kappa)
+    python -m backend.trust_audit --kappa FILE --save   # ...and store the result in the report and findings
 
 Nothing here changes a saved grade: the saved store is opened read-only.
 """
@@ -30,6 +31,7 @@ TEACH = ROOT / ".runtime" / TEACH_STUDY / "dataset"
 REPORT = ROOT / "submission" / "trust-audit.json"
 FINDINGS = ROOT / "submission" / "TRUST-AUDIT.md"
 SHEETS = ROOT / "submission" / "trust-audit"
+HUMAN_LABELS = SHEETS / "labels-parva.csv"  # one person's blind labels of the sheet
 STUDIES = {"cross-family": ROOT / "submission" / "cross-family-results.json",
            "difficulty-sweep": ROOT / "submission" / "difficulty-sweep-results.json"}
 TASKS_PER_TYPE = 6
@@ -253,11 +255,23 @@ def compare_labels(path):
     person = [row[LABEL_COLUMN].strip().casefold() for row in rows]
     grader = [key[int(row["item"])] for row in rows]
     binary = lambda labels: ["correct" if label == "correct" else "not correct" for label in labels]
-    result = dict(items=len(rows), agreement=sum(a == b for a, b in zip(person, grader)) / len(rows),
-                  kappa=kappa(person, grader), kappaCorrectVsNot=kappa(binary(person), binary(grader)),
-                  disagreements=[dict(item=int(r["item"]), person=p, grader=g) for r, p, g in zip(rows, person, grader) if p != g])
-    print(json.dumps(result, indent=1))
-    return result
+    pairs = list(zip(person, grader))
+    return dict(items=len(rows), raters=1, agreed=sum(p == g for p, g in pairs), agreement=sum(p == g for p, g in pairs) / len(rows),
+                kappa=kappa(person, grader), kappaCorrectVsNot=kappa(binary(person), binary(grader)),
+                # The grader gave credit the person did not: the failure that would inflate a score.
+                graderOnlyCredit=sum(g == "correct" != p for p, g in pairs),
+                # The grader withheld a grade because the reply was not a bare answer: the cost of the format rule.
+                formatRule=sum(g == "unscorable" != p for p, g in pairs),
+                disagreements=[dict(item=int(r["item"]), person=p, grader=g) for r, p, g in zip(rows, person, grader) if p != g])
+
+
+def save_human_check(result):
+    """Store the human agreement in the audit report and its findings, without re-running the rest of the audit."""
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report["humanCheck"] = result
+    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    FINDINGS.write_text(markdown(report), encoding="utf-8")
+    return report
 
 
 def _benchmark_row(name, tasks, results):
@@ -316,6 +330,7 @@ def run_audit():
                   benchmarkRules=benchmark_rules(saved_tasks, runs), studyRules=study_rules())
     train, test = _read("train"), _read("seen")
     report["textOnly"] = text_only(train, test) if train and test else None
+    report["humanCheck"] = compare_labels(HUMAN_LABELS) if HUMAN_LABELS.is_file() else None
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     FINDINGS.write_text(markdown(report), encoding="utf-8")
     return report
@@ -366,7 +381,23 @@ def markdown(report):
                   f"answered {text['textOnly']}/{text['tasks']} of the new-seed test questions. Always giving each type's most "
                   f"common answer gets {text['majority']}/{text['tasks']}.",
                   f"Question types where the words alone beat the most common answer by a wide margin: {flagged}."]
-    return "\n".join(lines + _rule_lines(report)) + "\n"
+    return "\n".join(lines + _rule_lines(report) + _human_lines(report.get("humanCheck"))) + "\n"
+
+
+def _human_lines(human):
+    if not human:
+        return []
+    by_kind = Counter((d["person"], d["grader"]) for d in human["disagreements"])
+    return ["## 5. A person against the grader", "",
+            f"One person labelled the {human['items']} saved replies in `trust-audit/labelling-sheet.csv` without seeing the "
+            f"grader's verdicts (`trust-audit/{HUMAN_LABELS.name}`). They agreed on {human['agreed']} of {human['items']}: "
+            f"Cohen's kappa {human['kappa']:.2f}, and {human['kappaCorrectVsNot']:.2f} for correct against not correct.", "",
+            f"**The grader gave credit the person did not: {human['graderOnlyCredit']} times.** "
+            f"In {human['formatRule']} disagreements the grader marked unscorable a reply the person graded: the grader "
+            "requires a bare answer, so most of these are the cost of the format rule rather than a misread answer.", "",
+            "| Person | Grader | Replies |", "|---|---|---|"] + [
+            f"| {person} | {grader} | {n} |" for (person, grader), n in sorted(by_kind.items(), key=lambda kv: -kv[1])] + [
+            "", "One rater, labelling once; the labels were not revised after the comparison.", ""]
 
 
 def _rule_lines(report):
@@ -398,9 +429,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--labels", action="store_true")
     parser.add_argument("--kappa", metavar="FILE")
+    parser.add_argument("--save", action="store_true", help="with --kappa: store the result in the audit report")
     args = parser.parse_args()
     if args.kappa:
-        compare_labels(args.kappa)
+        result = compare_labels(args.kappa)
+        print(json.dumps(result, indent=1))
+        if args.save:
+            save_human_check(result)
+            print(f"Stored in {REPORT} and {FINDINGS}")
         return
     report = run_audit()
     stress = report["stress"]

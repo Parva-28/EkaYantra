@@ -571,5 +571,102 @@
     "textOnly": 125,
     "majority": 125,
     "flagged": []
+  },
+  "humanCheck": {
+    "items": 100,
+    "raters": 1,
+    "agreed": 83,
+    "agreement": 0.83,
+    "kappa": 0.7318611987381702,
+    "kappaCorrectVsNot": 0.7244094488188976,
+    "graderOnlyCredit": 0,
+    "formatRule": 14,
+    "disagreements": [
+      {
+        "item": 12,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 24,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 30,
+        "person": "incorrect",
+        "grader": "unscorable"
+      },
+      {
+        "item": 34,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 35,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 39,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 40,
+        "person": "incorrect",
+        "grader": "unscorable"
+      },
+      {
+        "item": 44,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 51,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 66,
+        "person": "correct",
+        "grader": "incorrect"
+      },
+      {
+        "item": 71,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 75,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 81,
+        "person": "correct",
+        "grader": "unscorable"
+      },
+      {
+        "item": 83,
+        "person": "correct",
+        "grader": "incorrect"
+      },
+      {
+        "item": 89,
+        "person": "incorrect",
+        "grader": "unscorable"
+      },
+      {
+        "item": 94,
+        "person": "correct",
+        "grader": "incorrect"
+      },
+      {
+        "item": 96,
+        "person": "correct",
+        "grader": "unscorable"
+      }
+    ]
   }
 }
